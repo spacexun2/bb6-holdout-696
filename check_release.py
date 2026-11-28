@@ -68,6 +68,16 @@ def relative_link(file, target, errors, headings):
     return 1
 
 
+def payload_files():
+    for entry in ROOT.iterdir():
+        if entry.name == ".git":
+            continue
+        if entry.is_dir():
+            yield from (file for file in entry.rglob("*") if file.is_file())
+        elif entry.is_file():
+            yield entry
+
+
 def manifest(errors):
     table = ROOT / "paper" / "app-artifacts.tex"
     expected = {}
@@ -83,7 +93,7 @@ def manifest(errors):
             errors.append(f"Duplicate manifest path: {name}")
         expected[name] = "".join(fields[-2:])
     actual = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in ROOT.rglob("*.lean")}
+              for p in payload_files() if p.suffix == ".lean"}
     if len(expected) != 93 or len(actual) != 93:
         errors.append(f"Expected 93 Lean files, appendix has {len(expected)}, disk has {len(actual)}")
     for name in sorted(set(expected) | set(actual)):
@@ -96,9 +106,7 @@ def scan(errors, require_pdf):
     text_count = link_count = 0
     headings = {}
     pdf = []
-    for file in sorted(ROOT.rglob("*")):
-        if not file.is_file():
-            continue
+    for file in sorted(payload_files()):
         label = file.relative_to(ROOT).as_posix()
         public_text("filename", label, errors)
         if file.suffix == ".pdf":
@@ -145,8 +153,12 @@ def scan(errors, require_pdf):
                 public_text(f"{label} metadata", str(document.metadata), errors)
                 for page in document:
                     public_text(f"{label} page {page.number + 1}", page.get_text(), errors)
-    if len(pdf) != 1 or not (ROOT / "paper" / "build" / "main.pdf").is_file():
-        errors.append("Expected exactly one built PDF, paper/build/main.pdf.")
+    root_pdf = ROOT / "bb6-holdout-696.pdf"
+    built_pdf = ROOT / "paper" / "build" / "main.pdf"
+    if set(pdf) != {root_pdf, built_pdf}:
+        errors.append("Expected bb6-holdout-696.pdf and paper/build/main.pdf.")
+    elif root_pdf.read_bytes() != built_pdf.read_bytes():
+        errors.append("The repository-root PDF differs from the built paper.")
     return text_count, link_count, pdf_pages
 
 
@@ -164,6 +176,7 @@ def main():
     print(f"Lean hashes: {lean_files}/{lean_files} match paper/app-artifacts.tex.")
     print(f"Relative links: {links} resolved.")
     print(f"Forbidden text: 0 matches across {texts} files.")
+    print("PDF copies: byte-identical.")
     if pages:
         print(f"PDF: {pages} pages checked, 0 forbidden matches.")
     else:

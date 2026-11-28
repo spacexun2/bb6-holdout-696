@@ -1,6 +1,8 @@
 # The BB(6) Holdout #696
 
-This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates*, by **spacexun2** (Independent researcher).
+This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates*, by **Xiang Qiu** (Independent researcher; GitHub: spacexun2).
+
+**[Read the paper (PDF)](bb6-holdout-696.pdf)**
 
 We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB`, index 696 in Shawn Ligocki's BB(6) database. Its halting status from the blank tape remains open.
 
@@ -12,6 +14,12 @@ We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_-
 | A protected template coefficient determines the next retreat between stable ordinary contacts. It excludes packing at a contact with preceding gap four. Particular local projections lose information needed for induction. | Lean kernel for coefficient identities and concrete obstructions, written tape geometry and finite replays for the stated extensions (696-61, 696-69, 696-73, 696-74, 696-80). |
 | A tagged blank-run replay reaches 12,000,000 trips, or 75,591,826,694,092 defined transitions, with no halt in that prefix. | Finite computation (696-58). |
 
+## Prior work
+
+Most of the local theory of this machine is due to the [busy-beaver-explorer notes on #696](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447/holdouts/1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB), which we cite at commit `51eea2e` (25 November 2026). In Lean, those notes prove that a round trip acts as Rule 102 on hole bits with an exact step count, also on the filled tape when isolated 1s occur. They also prove that the danger pattern halts, with its cost from the first F, and where any halt must come from. They develop the power-series algebra of the gap between an isolated 1 and the next wall: masks, prefix agreement, periodicity and the jump clock. By script and observation they enumerate the 12-window cycle of the right end, describe the wall countdown and the birth of isolated 1s, and replay the run to 5.2·10^13 steps.
+
+Our trip transducer, stencil and ordinary step count are independent reproofs of those results, in atom coordinates. The results in the table above and the contributions listed in the paper's introduction are new. The last column of the [lemma ledger](LEMMAS.md) gives the attribution of each entry.
+
 ## Build
 
 Install Python 3.10 or later and [elan](https://github.com/leanprover/elan) with Lean 4.34.0. From the repository root run:
@@ -22,9 +30,11 @@ python build.py
 
 Use `python3` on hosts where that is the Python command. The script compiles all 93 Lean sources against the Lean standard library, starts from a fresh build directory, prints the axioms of the paper-cited formal declarations, and fails on admissions, compiled decision tactics, added axioms or unexpected cited axiom dependencies. No Mathlib is required. Use `--jobs 1` for a machine with limited memory or `--output PATH` to keep compiled modules and their logs in a directory of your choice.
 
+With `--jobs 1`, a single Lean 4.34.0 process compiling `BoundaryGuard.lean` with cached imports on Windows reached a peak working set of **9.329 GiB** and a peak process commit charge of **9.731 GiB**. A smaller review host terminated this module with SIGKILL before Lean emitted a diagnostic. [Single-module measurement](build-records/boundary-guard-windows.log) · [Earlier full cold build and axiom audit](build-records/lean-4.34.0-cold-build.log)
+
 `python check_release.py` checks relative artifact links, source text and the 93 hashes against the paper appendix. With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also requires a scan of the rendered PDF text.
 
-The [paper PDF](paper/build/main.pdf) is included. To regenerate it, run `tectonic --keep-intermediates --keep-logs main.tex` from `paper/`. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
+The [paper PDF](bb6-holdout-696.pdf) is at the repository root; `paper/build/main.pdf` is the same file as built. To regenerate it, run `tectonic --keep-intermediates --keep-logs main.tex` from `paper/`. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
 
 ## Contents
 
@@ -54,16 +64,20 @@ The formal results are checked against the Lean definitions of the transition ta
 
 Code and project data are licensed under [Apache-2.0](LICENSE). Paper text, figures and tables are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External sources are cited at the relevant claims.
 
+## Changes in v1.1
+
+v1.1 corrects the attribution of prior work by busy-beaver-explorer in the paper, the ledger and the #696 dossier, and places the PDF at the repository root. It also completes the written argument for the handoff family of every endpoint width (Section 8), clarifies that a summary certificate asks each accepted configuration to have a defined next step, records the generator's convention for visits that enter in state A, fixes a missing plus sign in the cumulative congruence of `696-global-2026-11-28T1057/RESETS.md`, and makes `check_release.py` and the replay comparison in `696-campaign-2026-11-28T0710/verify.py` work on a plain Git clone and across line endings. No theorem statement changed.
+
 ## Citation
 
-Use [the v1.0 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.0) for the release version.
+Use [the v1.1 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.1) for the release version.
 
 ```bibtex
-@misc{spacexun2bb6696,
-  author = {spacexun2},
+@misc{qiu2026bb6696,
+  author = {Qiu, Xiang},
   title = {The {BB(6)} Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates},
   year = {2026},
-  howpublished = {GitHub, tag v1.0},
+  howpublished = {GitHub, tag v1.1},
   url = {https://github.com/spacexun2/bb6-holdout-696}
 }
 ```

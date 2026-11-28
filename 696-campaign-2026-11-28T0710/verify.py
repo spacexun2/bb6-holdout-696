@@ -58,7 +58,9 @@ def main():
         output = run([str(args.simulator.resolve()), band, str(prefix), "12000000", "900"], env, 915)
         assert output == (HERE / "replay.log").read_text(encoding="ascii")
         for name in ("replay-old.tsv", "replay-handoffs.tsv"):
-            assert (build / name).read_bytes() == (HERE / name).read_bytes()
+            # Compare line content; the recorded tables use CRLF, a Linux build writes LF.
+            assert (build / name).read_bytes().replace(b"\r\n", b"\n") == (
+                HERE / name).read_bytes().replace(b"\r\n", b"\n")
     print("\nFifth-segment verification passed.")
 
 

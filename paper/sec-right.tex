@@ -15,9 +15,10 @@ because the only transition that moves right into A is D reading~$1$, which writ
 
 \subsection{The ordinary cycle}
 
-Explorer~\cite{explorer} observed, by a script, that the last 100 cells of the blank run
-eventually follow a cycle of 12 windows. We first prove the cycle and determine its behaviour
-under entry in state~F.
+A script of~\cite{explorer} enumerates a closed cycle of twelve 100-cell windows under ordinary
+arrivals, identifies window~7 as the only one with a halting token-mode arrival, and observes that
+the last 100 cells of the blank run enter this cycle. We certify the ordinary cycle in Lean and give
+the complete classification of entries in state~F, including the time and offset of the halt.
 
 \begin{proposition}[{\led{696-05}}]\label{prop:cycle12}
 The 12 windows of width 100 in the cycle of~\cite{explorer} are closed under visits entering in
@@ -61,7 +62,11 @@ a proved equivalence.
 
 \begin{proof}[Proof outline]
 A finite generator starts from $w$ and simulates each visit to the current last 119 cells for each
-of the four admissible entry states, with the guard bit for state~A. A visit either leaves to the
+of the four admissible entry states, with the guard bit for state~A. When state~A enters on a~$1$
+at the cut, the machine steps onto the guard cell in state~B and returns to the cut in state~D two
+steps later. The generator counts this forced detour as part of the same visit, so at such windows
+the edges for A and for D coincide; the step count below follows this convention. A visit either
+leaves to the
 left or halts. When it leaves, it has grown the right record by $0$ or $2$, and the new last
 119 cells form a window that is added to the table. The process closes with 510 windows and
 2{,}040 edges. Of these visits, 1{,}900 leave and 140 halt, all at most 12 cells right of the

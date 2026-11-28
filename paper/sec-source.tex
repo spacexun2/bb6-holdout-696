@@ -48,7 +48,8 @@ the right record grows by four cells, in two visits that each cede the word $11$
 \end{proposition}
 
 The table and the ceded words are kernel-checked. The restriction of entries derived from (O) is
-a written proof with finite checks.
+a written proof with finite checks. A periodic regime of the right end with a growth of four cells
+was observed in~\cite{explorer}; \cref{prop:121} proves a closed cycle of this kind under (O).
 
 Write $L(X)=\sum_{j\ge0}z(P-1-j)X^j$ for the holes left of the cut. By \cref{lem:stencil}, a visit
 that grows the record by $g$ cells changes $L$ to $X^g\bigl((1+X^3)L+J\bigr)$, where $J$ depends
@@ -107,6 +108,7 @@ completes two full source periods by step 4{,}161{,}556{,}628{,}850.
 
 The replay uses the C\texttt{++} trip simulator of \cref{sec:repro}. It applies the ordinary
 stencil and its exact cost where the ordinary parser applies, and executes the instructions
-literally on trips that contain tokens. These identities are kernel-checked, but the long replay and
+literally on trips that contain tokens, the same design as the simulator of~\cite{explorer}, which
+reached $5.2\times10^{13}$ steps without a halt. These identities are kernel-checked, but the long replay and
 its checkpoints are finite computations. It was continued to 12{,}000{,}000 trips and $7.56\times10^{13}$ steps without a
 halt \led{696-58}.

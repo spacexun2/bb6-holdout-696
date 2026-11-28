@@ -40,11 +40,11 @@ U^{T_t}J_0+
 \sum_{i<t,j}X^{R_i+d_{ij}}U^{T_t-T_i-a_{ij}} .
 \]
 
-The two sums record the constants introduced by right cuts and the monomials erased by left clips. For a putative packed contact in epoch \(t\), 696-61 requires agreement between \(J_t\) and \(f_{B_t}\) below \(\deg J_t\). Let \(D=\min_{i<t,j}(R_i+d_{ij})\), or \(+\infty\) if there were no such clips. Below \(L=\min(D,R_t+\deg J_t)\) the left terms have zero coefficients. Dividing by the power-series unit \(U^{T_t}\) gives the necessary congruence
+The two sums record the constants introduced by right cuts and the monomials erased by left clips. For a putative packed contact in epoch \(t\), 696-61 requires agreement between \(J_t\) and \(f_{B_t}\) below \(\deg J_t\). Let \(D=\min_{i<t,j}(R_i+d_{ij})\), or \(+\infty\) if there were no such clips. Below \(L=\min(D,R_t+\deg J_t)\) the left terms have zero coefficients. Dividing by the power-series unit \(U^{T_t}\), with \(U^{-T_t}f_{B_t}=f_{T_t+B_t}\) and \(U^{-T_{i+1}}=f_{T_{i+1}-1}\), gives the necessary congruence
 
 \[
 J_0 \equiv X^{R_t} f_{T_t+B_t}
- \sum_{i<t} X^{R_i}f_{T_{i+1}-1} \pmod {X^L}.
+ +\sum_{i<t} X^{R_i}f_{T_{i+1}-1} \pmod {X^L}.
 \]
 
 For a history that actually has the displayed retreat and age values, the same steps are reversible below \(L\). This is an equivalence on that retained comparison domain. When \(L<R_t+\deg J_t\), it leaves part of the current root undecided. It is a test of the cumulative history in one congruence. The right clock \(B_t\) still reads the live successor word.

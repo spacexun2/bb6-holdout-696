@@ -1,0 +1,187 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+BandExtension                    1.19 s
+BirthImage                       4.95 s
+BoundaryGuardData                0.48 s
+CutComposition                   1.53 s
+DyadicClock                      1.50 s
+EndpointRule102                  0.70 s
+HistoryClocks                    1.62 s
+AfterShared                      1.50 s
+InteriorZeros                    1.52 s
+RepairCongruence                 1.73 s
+RootTemplate                     2.12 s
+Rule102Cyclic9                   5.34 s
+PairedClocks                     1.39 s
+TemplateRetime                   1.36 s
+TemplateResidue                  1.38 s
+RightCycle                      50.83 s
+TripTransducer                   1.91 s
+TapeParse                        0.77 s
+TapeEquiv                        0.95 s
+AnchorTripKernel                 1.27 s
+CutWitness                       6.64 s
+AnchorCost                       0.80 s
+DeepRepairPrefix                 0.95 s
+FirstFEpisode                    1.62 s
+LeadingMarker                    0.75 s
+LeftWitness                      0.91 s
+MarkerWitness                    9.20 s
+OrdinaryObstruction              0.89 s
+OrdinaryStencil                  0.92 s
+JumpLaw                          0.76 s
+PairRaceWitness                 10.88 s
+PositiveWitness                 10.58 s
+ResetWitness                    19.38 s
+ReturnSafety                     0.98 s
+ForwardVisits                    1.03 s
+TapeShape                        1.02 s
+WideFast                         1.01 s
+WideCertificate                  0.94 s
+WideData                         1.84 s
+LateWindowData                   0.77 s
+LateInterface                   73.39 s
+LateWindow                     178.45 s
+LateExport                      88.80 s
+OrientedData                     0.73 s
+AnchorTripData                 498.86 s
+WideBatch000                   138.73 s
+WideBatch050                   146.98 s
+WideBatch100                   159.42 s
+WideBatch150                   163.00 s
+WideBatch200                   150.61 s
+WideBatch250                   160.06 s
+WideBatch300                   163.12 s
+WideBatch350                   150.14 s
+WideBatch400                   144.45 s
+WideBatch500                    29.12 s
+WideFrame                        0.89 s
+WideSemantics                    0.98 s
+WideBatch450                   146.76 s
+WideInvariant                    1.16 s
+WideChecked                      2.42 s
+AnchorInterface                  0.72 s
+Anchor119                        2.08 s
+Oriented121                     82.19 s
+DoubleRepairWitness              4.03 s
+BlankAnchor                     10.16 s
+SyntheticCascade                20.69 s
+RightPackets                    22.53 s
+SyntheticGate                   11.34 s
+WindowData                       0.78 s
+BoundaryFeed                    21.73 s
+BoundaryGuard                   48.62 s
+WideBandTypes                    1.64 s
+WideBand96Data                   3.62 s
+WideBandCheck                    0.86 s
+ExtendedWindow                  99.77 s
+WideBandBatch0                 188.45 s
+WideBandBatch1                 189.22 s
+WideBandBatch3                 141.31 s
+WideBandBatch2                 198.72 s
+WideBand96                       4.92 s
+Progress                         0.92 s
+FrontierRank                     0.89 s
+GroupOrder                       0.83 s
+RawGroupCount                    1.66 s
+RawFrontierMove                  1.58 s
+NoBoundedRun                     1.08 s
+SteadyFeed                       8.91 s
+SourceOutlet                     2.41 s
+CohortCertificate                2.61 s
+SixPassInverse                   3.14 s
+ProtectedRetreat                 0.80 s
+Columns                         56.14 s
+Indistinguishable               35.59 s
+Compiled all 93 sources in 1929.39 s. Checking axioms.
+58953-02 Pascal58953.recreateGrowthImage: [propext, Quot.sound]
+58953-02 Pascal58953.integrateDifferences: [propext]
+58953-03 Pascal58953.concreteBirthImages: [propext, Classical.choice, Quot.sound]
+696-01 Holdout696.TripTransducer.run_atom: [propext, Classical.choice, Quot.sound]
+696-01 Holdout696.TripTransducer.run_trip: [propext, Classical.choice, Quot.sound]
+696-01 Holdout696.TripTransducer.return_never_f: [propext, Quot.sound]
+696-02 Holdout696.TripTransducer.parses_with_blanks: [propext, Quot.sound]
+696-02 Holdout696.TripTransducer.fresh_trip_ends: [propext, Classical.choice, Quot.sound]
+696-02 Holdout696.TripTransducer.ordinary_first_a: [propext, Classical.choice, Quot.sound]
+696-03 Holdout696.TripTransducer.exposed: [propext, Quot.sound]
+696-03 Holdout696.TripTransducer.two_trip_obstruction: [propext, Classical.choice, Quot.sound]
+696-05 Holdout696.kernel_table: [propext, Classical.choice, Quot.sound]
+696-05 Holdout696.token_table: [propext, Classical.choice, Quot.sound]
+696-05 Holdout696.cycle_visit_a: [propext, Classical.choice, Quot.sound]
+696-05 Holdout696.danger_visit: [propext, Classical.choice, Quot.sound]
+696-07 Holdout696.Wide.certified119: [propext, Classical.choice, Quot.sound]
+696-07 Holdout696.Wide.anchored_halt_left: [propext, Classical.choice, Quot.sound]
+696-07 Holdout696.Wide.anchored_no_f_at_current100: [propext, Classical.choice, Quot.sound]
+696-08 Holdout696.RouteA.split154: [propext, Classical.choice, Quot.sound]
+696-08 Holdout696.RouteA.obstruction155: [propext, Classical.choice, Quot.sound]
+696-09 Holdout696.Wide.checked121: [propext, Classical.choice, Quot.sound]
+696-09 Holdout696.Wide.actual121: [propext, Quot.sound]
+696-09 Holdout696.Wide.cycle121_length_and_growth: []
+696-09 Holdout696.Wide.recurrent_packet: [propext, Quot.sound]
+696-13 Rule102.cyclic_reduce: [propext, Quot.sound]
+696-13 Rule102.solid_reduce: [propext, Quot.sound]
+696-18 Holdout696.SidecarB.marker_swap_and_singleton: [propext]
+696-18 Holdout696.PairedClocks.two_passes_expose_distinct_replacements: [propext]
+696-19 Holdout696.FirstFEpisode.first_end_from_block: [propext, Quot.sound]
+696-19 Holdout696.FirstFEpisode.raw_gap_two_halts_iff: [propext, Classical.choice, Quot.sound]
+696-20 Holdout696.PairedClocks.oriented_seed_halts_after_first_merge: [propext]
+696-22 Holdout696.PairedClocks.everyRow96: [propext, Classical.choice, Quot.sound]
+696-22 Holdout696.PairedClocks.rankOfSeed96: []
+696-22 Holdout696.PairedClocks.activePrefixAfterRank96: [propext, Classical.choice, Quot.sound]
+696-24 Holdout696.PairedClocks.normalizeLeading: [propext, Classical.choice, Quot.sound]
+696-24 Holdout696.PairedClocks.markerDistance: [propext, Quot.sound]
+696-26 Holdout696.PairedClocks.noPhysicalFringe: [propext, Classical.choice, Quot.sound]
+696-26 Holdout696.PairedClocks.canonicalPath: [propext, Classical.choice, Quot.sound]
+696-26 Holdout696.PairedClocks.cycleData: [propext, Classical.choice, Quot.sound]
+696-27 Holdout696.PairedClocks.cycleData: [propext, Classical.choice, Quot.sound]
+696-27 Holdout696.PairedClocks.period_opens_prefix: [propext, Classical.choice, Quot.sound]
+696-28 Holdout696.PairedClocks.outgoingBlockData: [propext]
+696-28 Holdout696.PairedClocks.exactlyFourPackedAtOutlet: [propext, Classical.choice, Quot.sound]
+696-28 Holdout696.PairedClocks.partnerHistory: [propext]
+696-29 Holdout696.PairedClocks.ordinary_raw_stencil: [propext, Classical.choice, Quot.sound]
+696-29 Holdout696.PairedClocks.painted_prefix_inside: [propext, Quot.sound]
+696-29 Holdout696.PairedClocks.ordinary_normalized_stencil: [propext, Classical.choice, Quot.sound]
+696-32 Holdout696.PairedClocks.rankZeroAfterMoves: [propext, Classical.choice, Quot.sound]
+696-32 Holdout696.PairedClocks.rankZeroContinues: [propext, Classical.choice, Quot.sound]
+696-33 Holdout696.PairedClocks.ordinaryDistanceCost: [propext, Quot.sound]
+696-35 Holdout696.PairedClocks.orderedCopiesReduceRuns: [propext, Quot.sound]
+696-35 Holdout696.PairedClocks.paintOrderedCopies: [propext, Quot.sound]
+696-35 Holdout696.PairedClocks.terminalErasureStrict: [propext, Quot.sound]
+696-36 Holdout696.PairedClocks.confinedReturnDropsRank: [propext, Classical.choice, Quot.sound]
+696-36 Holdout696.PairedClocks.frontierWalkBudget: [propext, Classical.choice, Quot.sound]
+696-37 Holdout696.PairedClocks.blankVisitsOrHalts: [propext, Classical.choice, Quot.sound]
+696-37 Holdout696.PairedClocks.infiniteBlankRunHasUnboundedRight: [propext, Classical.choice, Quot.sound]
+696-44 Holdout696.PairedClocks.growingAgreementGivesStability: [propext, Quot.sound]
+696-44 Holdout696.PairedClocks.orientationAndEntryAloneGiveNoGain: [propext, Classical.choice, Quot.sound]
+696-50 Holdout696.PairedClocks.sourceResidenceData: [propext]
+696-50 Holdout696.PairedClocks.packedFoldRequiresHistory: [propext, Classical.choice, Quot.sound]
+696-51 Holdout696.PairedClocks.mandatoryEarlyClipGivesDoubleTail: [propext]
+696-51 Holdout696.PairedClocks.noPredecessorAlternative: [propext]
+696-52 Holdout696.PairedClocks.protectedExtraColumnGivesExactlyTwo: [propext]
+696-55 Holdout696.PairedClocks.firstResetSameSummary: [propext, Classical.choice, Quot.sound]
+696-55 Holdout696.PairedClocks.sameSummaryDifferentNextWall: [propext, Classical.choice, Quot.sound]
+696-56 Holdout696.PairedClocks.onlyRegularSixPassHistory: [propext]
+696-56 Holdout696.PairedClocks.packedSixPassRequiresHistory: [propext, Classical.choice, Quot.sound]
+696-57 Holdout696.PairedClocks.earlyForcedCutData: [propext]
+696-57 Holdout696.PairedClocks.soleHistoryBlockedByProtectedPredecessor: [propext, Quot.sound]
+696-61 Holdout696.Global.sweepTemplate: [propext, Classical.choice, Quot.sound]
+696-61 Holdout696.Global.packedTraceForcesRoot: [propext, Classical.choice, Quot.sound]
+696-61 Holdout696.Global.firstMismatchIsNextRetreat: [propext, Classical.choice, Quot.sound]
+696-62 Holdout696.Global.binaryClockDigits: [propext, Classical.choice, Quot.sound]
+696-62 Holdout696.Global.gridOfExactDivision: [propext, Quot.sound]
+696-68 Holdout696.Global.templateRetime: [propext, Quot.sound]
+696-68 Holdout696.Global.discrepancyMovesOrCancels: [propext]
+696-69 Holdout696.GlobalReset.firstTwoRawRoots: [propext]
+696-69 Holdout696.GlobalReset.packedThenConsumed: [propext]
+696-73 Holdout696.PositiveWitness.mainWitness: [propext]
+696-73 Holdout696.PositiveWitness.lostProtectedMismatch: [propext]
+696-73 Holdout696.PositiveWitness.clockTwoSchedule: [propext, Classical.choice, Quot.sound]
+696-74 Holdout696.PositiveWitness.omittedNeighborChangesOutcome: [propext]
+696-76 Holdout696.Global.prefixClockResidue: [propext, Quot.sound]
+696-77 Holdout696.AnchorTrips.distanceCostWithTokens: [propext, Quot.sound]
+696-78 Holdout696.AnchorTrips.reached: [propext, Classical.choice, Quot.sound]
+696-78 Holdout696.Anchor119.blank119: [propext, Classical.choice, Quot.sound]
+696-78 Holdout696.blank_anchor: [propext, Classical.choice, Quot.sound]
+696-79 Holdout696.Anchor119.noFAtCurrent100FromBlank: [propext, Classical.choice, Quot.sound]
+696-79 Holdout696.Anchor119.haltLeftOfCurrent106FromBlank: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 90 cited declarations.
+Cold build and axiom audit: 93 sources, 1934.48 s.

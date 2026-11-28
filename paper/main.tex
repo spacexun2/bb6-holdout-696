@@ -26,7 +26,7 @@
 \title{The BB(6) Holdout \#696:\\
 Machine-Checked Right-Boundary Safety, Global Progress,\\
 and Obstructions to Local Certificates}
-\author{spacexun2\\ \small Independent researcher}
+\author{Xiang Qiu\\ \small Independent researcher}
 \date{Draft of \today}
 
 \begin{document}
@@ -38,6 +38,9 @@ two-symbol Turing machines have resisted every automated decider.
 We study holdout \#696 of the bbchallenge snapshot of 30~October~2026, the machine
 \begin{center}\texttt{1RB1LB\_1LC0RD\_0LE1LA\_0RF1RA\_1LE0LA\_---0RB},\end{center}
 whose behaviour combines a Rule~102 cellular automaton with moving turning points.
+Much of the local theory of this machine is due to the public busy-beaver-explorer notes, which
+prove in Lean that a round trip acts as Rule~102 on hole bits and develop the power-series algebra
+used below; we build on that work and re-prove what we use.
 We prove in Lean~4, from the blank tape, that at every time from step 2{,}594{,}120 on the head is
 not in state~F at the first cell of the current last 100 cells, and that any halt at such a time
 lies at least 106 cells left of the right record. We also prove, from the blank tape and without
@@ -50,12 +53,13 @@ fixed cycle of period~31 for as long as they continue. A finite replay of the bl
 both milestones.
 These results locate where a halt can occur, but they do not make the halting question weaker: a
 halt would have to start in the left region of the tape, where a forward pass enters a packed block
-of holes from a gap of length two. For a block between two contacts with stable neighbours we prove
-an exact retreat law. If its word first differs from the power series $(1+X)^{-(B+1)}$ over
+of holes from a gap of length two. Applying that algebra to a block between two contacts with stable
+neighbours, before any isolated~$1$ exists, we prove an exact retreat law. If its word first differs from the power series $(1+X)^{-(B+1)}$ over
 $\mathbb{F}_2$ strictly below its top coefficient, where $B$ is the clock of its right wall, the
 next right retreat equals the index of that difference, and with a preceding gap of four the block
 is not packed.
-We then show that several natural inductions cannot prove non-halting on their own. One completed
+We then show that several natural summaries cannot, on their own, carry the next step of an
+induction for non-halting. One completed
 ordinary trip is not an inductive invariant: an infinite family of inputs has a next trip that
 halts. Exact summaries of an exported word, including span, weight, clocks, endpoint bits of any
 fixed width and a cyclic signature, do not determine whether the next contact packs behind a gap

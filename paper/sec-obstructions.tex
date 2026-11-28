@@ -3,15 +3,21 @@
 The remaining statement (\cref{sec:left}) asks that no forward pass ever parses a fatal word in
 the bulk of the tape. Most non-halting proofs for small machines are \emph{local certificates}:
 an inductive invariant that inspects a bounded or otherwise coarse description of the tape.
-This section shows that several natural descriptions of the tape of $\TM_{696}$ cannot carry such
-an induction on their own. Some results exhibit an input whose next trip halts. Others exhibit
+For $\TM_{696}$, the $n$-gram, run-length and small tape-language searches of~\cite{explorer}
+found no non-halting certificate. Their reported outcomes include halting configurations in some
+abstractions, exhausted time or configuration budgets, and unsatisfiable SAT instances at the
+tested sizes. Explorer argues that safety is a condition over $\GF$ on gaps of any length that no
+fixed window can see. This section proves
+failures of this kind for specific summaries: several natural descriptions of the tape cannot carry
+such an induction on their own. Some results exhibit an input whose next trip halts. Others exhibit
 inputs that agree on a description but continue differently.
 
 The configurations constructed here are \emph{synthetic}. Each satisfies the hypotheses stated for
 its construction, which are local conditions taken from \cref{sec:machine,sec:left}, but we do not
 claim that it occurs on the blank run. The results therefore do not say that
-$\TM_{696}$ halts. They say that a proof of non-halting must use information that the
-corresponding description discards.
+$\TM_{696}$ halts. They say that a proof of non-halting cannot rest on the corresponding
+description alone. It must use information that the description discards, restrict attention to
+reachable tapes, or show that every successor the description admits is safe.
 
 \subsection{Summaries and certificates}
 
@@ -20,7 +26,8 @@ Let $\mathcal C$ be a set of configurations with a successor relation $\to$, for
 consecutive normalised trips, and let $c_0\in\mathcal C$. A \emph{summary} is a map
 $\sigma\colon\mathcal C\to\Sigma$. A \emph{$\sigma$-certificate} for $c_0$ is a set
 $S\subseteq\Sigma$ with $\sigma(c_0)\in S$ such that every $c\in\mathcal C$ with $\sigma(c)\in S$
-is non-halting and all its successors $c'$ satisfy $\sigma(c')\in S$.
+is not a halting configuration, that is, has a defined next step, and all its successors $c'$
+satisfy $\sigma(c')\in S$.
 \end{definition}
 
 A $\sigma$-certificate proves by induction that $c_0$ never halts. The following two observations
@@ -54,7 +61,9 @@ The first trip completes and is ordinary. The next trip halts, after $2k+1$ read
 state~F.
 \end{theorem}
 
-The proof is in Lean and quantifies over all parameters and tails. The second trip starts with an
+The proof is in Lean and quantifies over all parameters and tails. Its ingredients are rules of
+\cite{explorer}: an isolated~$1$ is born from a run of four ones, and the danger pattern halts. The
+theorem combines them into one family of two trips. The second trip starts with an
 ordinary run of length $3(m+1)$, followed by the word $(101)^{2k+1}100$. By
 \cref{lem:haltwitness}, any invariant that only asserts ``the previous trip was ordinary and
 completed'' fails. The parameters show more. The halt can be arbitrarily far from the marker and
@@ -85,18 +94,48 @@ leaves nine.
 Lean compares the specified raw checkpoints of both executions, through a representation proved
 equivalent to the raw semantics, at both reset points and both contacts.
 
-A separate construction extends this to every fixed endpoint width. Perturb the tracked word by
-$X^jU(1+X^9)$ at two interior positions~$j$. Modulo $X^9-1$ this term is zero, so the cyclic
-signature is unchanged. Placed strictly inside the word, it changes no inspected endpoint bit.
-The two positions are chosen so that one perturbation removes two holes and the other adds two,
-and the degree and both clocks stay exact. Six passes multiply the perturbation by $U^6$, which is
-injective on $\GF[X]$, so the two words still differ at the contact. The general family is a
-written construction. We checked it on the raw machine for endpoint widths 9, 24, 63 and 129.
+A separate construction extends this to every fixed endpoint width~$w$. Let $n=8m$ with $m$ odd,
+and put $H=U(1+X^8+\dots+X^{8(m-1)})$. Then
+\[
+U^6H=U^7\frac{1+X^{8m}}{1+X^8}=\frac{1+X^{n}}{U}=1+X+\dots+X^{n-1},
+\]
+the packed word of span~$n$. The first tape carries the word $J=H+X^{n-2}$ at the shared reset.
+Its top hole lies five lane positions above the top of~$H$, and the left neighbour retreats by
+two, so the immediate left cut erases $X^{n-2}$ and sets the left clock to seven. The second tape
+carries $J+\Delta$ with
+\[
+\Delta=(X^a+X^{a+25})\,U(1+X^9),\qquad a=8\bigl(\lceil w/8\rceil+1\bigr),
+\]
+where $m$ is odd with $8m\ge a+w+48$. The following holds.
+\begin{enumerate}
+\item $\Delta\equiv0\pmod{X^9-1}$, so the cyclic signatures agree. The exponents of~$\Delta$ lie in
+$[a,a+35]$, above the lowest $w$ and below the highest $w$ lane positions of~$J$, so the endpoint
+masks, the span and the top spacing agree. The holes of~$H$ are the exponents $\equiv0,1\pmod 8$;
+the first shift removes three holes and adds one, the second removes one and adds three, so the
+numbers of holes agree.
+\item During the interval $\Delta$ stays strictly inside the block: multiplication by~$U$ does not
+lower exponents, and after $k\le6$ passes the top exponent of $U^k\Delta$ is at most $a+41$, below
+the top hole. Holes of one block lie in one residue class modulo~3, so the perturbation creates no
+double zero, gap-two entry or token. Both tapes therefore perform the same trips: the same left
+cut, the same six passes and the same right contact with preceding gap four. By
+\cref{lem:stencil} these trips act linearly on the lane, so the difference of the two words after
+$k$ passes is $U^k\Delta$.
+\item At the contact the first word is $U^6H$, which is packed. The second is $U^6H+U^6\Delta$.
+Here $U^6\Delta=(X^a+X^{a+25})U^7(1+X^9)$ is non-zero, since $U$ is not a zero divisor, and its
+exponents lie in $[a,a+41]$, strictly between $0$ and $n-1$. So the second word keeps the holes at
+$0$ and $n-1$ and misses at least one hole between them, so it is not packed. A right contact
+replaces a word $W$ by $(UW+1)X^{-r}$, where $r$ is its retreat. For the packed word $UW+1=X^n$,
+and one hole remains. For the second word $UW+1=X^n+U^7\Delta$ has at least two terms, so at
+least two holes remain.
+\end{enumerate}
+This family is a written construction. We checked it on the raw machine for endpoint widths 9,
+24, 63 and 129; for $w=9$ it gives the pair of \cref{thm:handoff}.
 
 By \cref{lem:splitwitness}, no step that decides from these data whether the contact is a dangerous
 preparation is
-valid on all tapes that satisfy these hypotheses. A proof has to track interior bits of the exported words, or show that
-the perturbed words are not reachable.
+valid on all tapes that satisfy these hypotheses. A proof has to track interior bits of the
+exported words, show that the perturbed words are not reachable, or show that both continuations
+stay safe.
 
 \subsection{Template deviations are not inductive}
 
@@ -104,6 +143,9 @@ By \cref{thm:template}, a deviation of the current root from its template strict
 coefficient excludes a dangerous preparation at the next right contact. The natural induction would
 show that a deviation, once present, is passed on to the next root. It is not, even without left
 cuts or changes of neighbours.
+
+The following proposition generalises the observation of~\cite{explorer} that the mask of $L$
+first has a zero coefficient at index $2^{\nu_2(L)}$.
 
 \begin{proposition}[{\led{696-68}}]\label{prop:retime}
 If $k$ is the lowest binary place in which two clocks $B\ne B'$ differ, then $f_B$ and $f_{B'}$ first differ in

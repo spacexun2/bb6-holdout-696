@@ -1,0 +1,8 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Module: 696-campaign-2026-11-28T0015/wide/BoundaryGuard.lean
+One Lean process, cached imports, lean -j 1 --tstack=262144, as in build.py --jobs 1.
+Windows process high-water counters polled about every 100 ms while Lean was running.
+Peak working set: 10017366016 bytes (9.329 GiB).
+Peak process commit charge: 10448154624 bytes (9.731 GiB).
+Elapsed: 72.08 s. Lean exit status: 0.
+Only this module was compiled in the measurement.

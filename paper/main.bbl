@@ -35,7 +35,10 @@ Enan456.
 \newblock
   \url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer},
   2026.
-\newblock Machine directory for \#696 at commit \texttt{51eea2e}.
+\newblock Machine directory for \#696 at commit \texttt{51eea2e} (25 November
+  2026), including the Lean files \texttt{Trip}, \texttt{Token}, \texttt{Xor},
+  \texttt{XorLucas}, \texttt{Hop}, \texttt{Gaps}, \texttt{Danger} and
+  \texttt{Route}.
 
 \bibitem{lucas1878}
 {\'E}douard Lucas.

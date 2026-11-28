@@ -29,27 +29,53 @@ This paper is about holdout \#696,
 \[
 \TM_{696}=\texttt{1RB1LB\_1LC0RD\_0LE1LA\_0RF1RA\_1LE0LA\_---0RB},
 \]
-which halts exactly when it reads $0$ in state~F. Its behaviour was analysed in detail in the
-public notes of~\cite{explorer}. There, the ordinary part of each sweep updates every third cell by
-the Rule~102 cellular automaton, successive uninterrupted updates are described by binomial
-coefficients modulo two, and the last 100 cells of the simulated run eventually follow a cycle of
-12 windows, verified by a script. In the raw machine a halt needs an isolated~$1$ reached in
-state~B, together with the further conditions of \cref{lem:firstF}. The halting question was left
-open.
+which halts exactly when it reads $0$ in state~F.
+
+\paragraph{Prior work on this machine.}
+Most of the local theory of $\TM_{696}$ is due to the public notes of~\cite{explorer}, which we cite
+at commit \texttt{51eea2e} of 25~November~2026; much of it is proved there in Lean. Those notes
+prove that one round trip over a parsed list of ordinary runs is the cellular automaton
+$c'(p)=1\oplus c(p)\oplus c(p+3)$ up to the first double zero, with its exact step count, and that a
+round trip over runs and token chains acts in the same way on the filled tape, with an exact count
+for each token-chain sweep (files \texttt{Trip.lean} and \texttt{Token.lean}). They prove that the
+halting ``danger pattern'' halts for every length, at a cost of $3k$ transitions from the first~F
+over $k$ words~$110$, and that two steps before any halt the machine is in state~B on a~$1$
+followed by two zeros (\texttt{Token.lean}, \texttt{Danger.lean}, \texttt{Route.lean}). In the frame
+of an isolated~$1$ they prove that a shielded deep sweep multiplies the gap between the isolated~$1$
+and the next wall by $1+z$ on the coefficients that the old gap determines, that a jump replaces the
+surviving tail by its product with $1+z$, and that after a jump over $m$ slots exactly $m$ shielded
+sweeps intervene before the next unshielded contact. They also prove that after $t$ multiplications
+by $1+z$ the first $r$ coefficients of a gap are all ones exactly when they agree with
+$\mathrm{mask}_t=(1+z)^{-(t+1)}$, and that the mask is periodic in $t$ modulo $2^b$ on its first
+$2^b$ coefficients (\texttt{Hop.lean}, \texttt{Gaps.lean}). The notes compare the inherited prefix of
+the gap with a mask to predict the leading run at the next jump, and observe that words entering at
+the moving wall can extend or stop that run.
+With scripts, the notes enumerate a closed cycle of twelve 100-cell windows under ordinary
+arrivals, identify window~7 as the only one with a halting token-mode arrival, and observe that the
+blank run enters this cycle; they also observe that the right end repeats with a growth of four
+cells. They describe the countdown of a wall and the ordinary clipping operations: a full pass
+multiplies a segment by $1+u$, a turn at its left wall deletes its first zero, and a turn at its right
+wall multiplies and then deletes its last zero. They observe that an isolated~$1$ in the bulk is born
+exactly when a turn at the left wall of a segment finds a single zero left, that a packed segment
+clipped at its right wall leaves one zero, and that the immediate birth requires a three-cell
+wall~$111$ in front of that segment. A word-parallel trip simulator shows that the run does not
+halt within $5.2\times10^{13}$ steps. The $n$-gram, run-length and small tape-language searches
+reported there found no non-halting certificate; their outcomes include halting configurations in
+the abstraction, exhausted budgets and unsatisfiable SAT instances at the tested sizes. The notes
+argue that safety is a condition over $\GF$ on gaps of any length that no fixed window can see. The
+halting question is left open there.
 
 \paragraph{Contributions.}
-We give independent, machine-checked proofs of the following statements, together with
-clearly separated finite computations. Section~\ref{sec:prelim} fixes the verification levels used
-throughout.
+Relative to~\cite{explorer}, the new results of this paper are the following.
+Section~\ref{sec:prelim} fixes the verification levels used throughout.
 \begin{enumerate}
-\item \emph{Trip transducer.} A complete description of one left-to-right sweep and its return as
-an atom transducer, its exact Rule~102 stencil, and an exact step count
-(\cref{sec:machine}).
 \item \emph{Right-boundary safety.} From an explicit 119-cell configuration, no continuation places
 state~F at the first cell of the current last 100 cells, and every halt lies strictly left of the
 current last 106 cells (\cref{thm:right}). The configuration occurs on the blank run at step
 2{,}594{,}120, so the statement holds for the blank run from that step on, with a kernel-checked
-proof from the blank tape (\cref{cor:right}).
+proof from the blank tape (\cref{cor:right}). Along the way we certify in Lean the ordinary
+12-window cycle that~\cite{explorer} enumerates by script, and classify every entry in state~F,
+including the time and offset of the one halting entry (\cref{prop:cycle12}).
 \item \emph{No bounded run.} From the blank tape, for every integer cut the machine either halts or
 reaches that cut (\cref{thm:nobounded}). In particular a non-halting run has an unbounded right
 record. The proof uses a new well-founded rank on residue blocks.
@@ -57,29 +83,39 @@ record. The proof uses a new well-founded rank on residue blocks.
 right end with at least 955 non-stuttering moves has reached a closed rank-zero set. From the first
 later growth at phase~18, if it is reached while the hypothesis holds, the visible moves follow a
 fixed cycle of period~31 for as long as they continue, and each full period acts on the rest of the
-tape by an explicit affine map (\cref{thm:source}). A finite replay of the blank run reaches
-these two milestones after 1{,}034{,}458{,}255{,}009 and 1{,}658{,}474{,}837{,}286 steps.
-\item \emph{The left region.} An exact characterisation of the halting F episodes
-(\cref{lem:firstF}), and a retreat law: in a stable ordinary interval, if the word of a block first
-differs from the power series $(1+X)^{-(B+1)}$ strictly below its top coefficient, where $B$ is the
-clock of its right wall, then the next right retreat equals the index of that difference, and with
-a preceding gap of four the block is not packed (\cref{thm:template}). This turns one case of the
-remaining statement into an arithmetic condition on the binary digits of $B+1$.
+tape by an explicit affine map (\cref{thm:source}). A finite replay of the blank run reaches these
+two milestones after 1{,}034{,}458{,}255{,}009 and 1{,}658{,}474{,}837{,}286 steps.
+\item \emph{The left region.} A single necessary and sufficient classification of the F episode
+at a reached gap-two entry, in residue-block coordinates, including the two non-halting exits B0
+and D1 with their exact timings (\cref{lem:firstF}); the exact length of the gap that a deleted
+single-hole block leaves, and a three-case classification of how an ordinary trip leaves a single
+hole, with the resulting seam and gap lengths (\cref{prop:orientation}); and a retreat law for a block between
+two contacts with its right wall, before any isolated~$1$ exists (\cref{thm:template}). The law
+applies the series algebra of~\cite{explorer} in this new setting. What is new is that cuts at the
+left end of the block do not reach the coefficients that decide the retreat (\cref{lem:protect}),
+and that with a preceding gap of four the block is not packed. Further necessary conditions turn
+one case of the remaining statement into conditions on the binary digits of $B+1$.
 \item \emph{Obstructions.} An infinite family of tapes on which a completed ordinary trip is
-followed by a halt (\cref{thm:ordinaryfamily}), and pairs of tapes that agree on exact summaries of
+followed by a halt (\cref{thm:ordinaryfamily}); pairs of tapes that agree on exact summaries of
 the exported words, where the next contact packs behind a gap of four and leaves a single hole in
-one tape and leaves nine holes in the other (\cref{thm:handoff}), and tapes
-on which two neighbouring blocks agree exactly, clocks included, but receive different clocks
-because a third block differs (\cref{prop:thirdblock}). All of these are constructed tapes that
-satisfy the local hypotheses; we do not show that they occur on the blank run. They show that a
-proof of the remaining statement must use more information than these summaries carry, or must
-restrict which tapes are reachable. We record related obstructions for three other holdouts
-(\cref{sec:obstructions}).
+one tape and leaves nine holes in the other (\cref{thm:handoff}); and tapes on which two
+neighbouring blocks agree exactly, clocks included, but receive different clocks because a third
+block differs (\cref{prop:thirdblock}). These are proofs, for specific summaries, of the kind of
+failure that~\cite{explorer} observed with deciders. All of them are constructed tapes that satisfy
+the local hypotheses; we do not show that they occur on the blank run. We record related
+obstructions for three other holdouts (\cref{sec:obstructions}).
 \end{enumerate}
+We also give independent Lean proofs of the trip transducer, its Rule~102 stencil and its
+ordinary step count (\cref{sec:machine}), in an atom form that we need for the kernel-checked anchor
+and for the rank argument. These statements are due to~\cite{explorer}, and we do not claim them as
+new. Two pieces of that section go beyond them: a parser that brings every finite tape with implicit
+blanks to a delimiter or a fatal word, with the state of each first visit, and a uniform exact cost
+for a complete trip with isolated ones, which sums the component costs of~\cite{explorer}.
 
 \paragraph{What is not proved.}
 We do not decide whether $\TM_{696}$ halts. The remaining statement (R) of \cref{sec:left} is
 equivalent to non-halting. Our results restrict where and in what form a violation of (R) could
-occur, and our obstruction results show that several summary-based inductions cannot prove (R)
-without further information about reachable tapes. We therefore state (R) as open rather than
+occur, and our obstruction results show that several summaries cannot carry the next step of an
+induction for (R) on their own. Such an induction has to add information about reachable tapes,
+or show that every successor that the summary admits is safe. We therefore state (R) as open rather than
 attempting further case analysis.

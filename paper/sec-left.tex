@@ -21,7 +21,12 @@ the block is at distance one.
 \end{lemma}
 
 The lemma is kernel-checked. In atom terms it says that the halting words are $T^k100$, read
-starting at a gap-two entry. The open question for $\TM_{696}$ is therefore:
+starting at a gap-two entry. Explorer~\cite{explorer} proves that this ``danger pattern'' halts for
+every~$k$, at a cost of $3k$ transitions from the first~F, and that two steps before any halt the
+machine is in state~B on a~$1$ followed by two zeros (\texttt{Token.lean}, \texttt{Danger.lean},
+\texttt{Route.lean}); our F0 timing is an independent reproof. The lemma adds a single necessary
+and sufficient classification at a reached gap-two entry, in residue-block coordinates, with the
+two other exits B0 and D1 and their exact timings. The open question for $\TM_{696}$ is therefore:
 
 \begin{description}
 \item[(R)] On the blank run, no gap-two entry is followed by a packed block whose next hole is at
@@ -53,19 +58,29 @@ surviving block's endpoint retreats from $q$ to $q-3r$ and the next block starts
 $s\ge0$, the new gap has length $2+3(r+s)$.
 \end{proposition}
 
-This is a written proof with finite checks. When the tracked region grows with a moving cut,
+This is a written proof with finite checks. Explorer~\cite{explorer} describes the countdown of a wall and
+the ordinary clipping operations: a full pass multiplies a segment by $1+u$, a turn at its left wall
+deletes its first zero, and a turn at its right wall multiplies and then deletes its last zero. It
+observes that an isolated~$1$ in the bulk is born exactly when a turn at the left wall of a segment
+finds a single zero left. The proposition restates this in the language of blocks and adds the
+exact length of the new gap. When the tracked
+region grows with a moving cut,
 the gaps that newly enter it need their own interface check. To keep the region oriented, one has
 to exclude such deletions, and hence to understand how single-hole blocks arise.
 
 In the ordinary region, a single hole can be left as a whole block in three local ways
 \led{696-80}. A packed block in the bulk can be cut at its right end, behind a preceding gap of any
 length. A block of two holes can be cut at its left end. And at the leading edge, the fresh-marker
-correction can suppress the shifted first hole of the first block. Unclipped multiplication
+correction can suppress the shifted first hole of the first block. The first way is already
+in~\cite{explorer}, which notes that a packed segment clipped at its right wall leaves one zero;
+the classification into these three cases under the ordinary guard is ours. Unclipped multiplication
 by~$U$ keeps distinct extremal holes and never turns a block into a single hole. With stable walls,
 a surviving left neighbour cannot immediately consume a single hole produced in these ways, with
 one exception: a packed block in the bulk that meets its right wall behind a preceding gap of
 length four leaves the new single hole directly next to its left neighbour. We call such a packed
-block a \emph{dangerous preparation}, and the route below concentrates on it. The leading edge, the interface with the source, and singletons created by
+block a \emph{dangerous preparation}, and the route below concentrates on it. It is the birth
+condition of~\cite{explorer}, a packed segment that ends at a turn behind a three-cell wall, seen at
+the contact that prepares it. The leading edge, the interface with the source, and singletons created by
 token writes need separate hypotheses.
 
 \subsection{An exact law for the next right retreat}
@@ -90,7 +105,15 @@ This is a written argument from the clock arithmetic. Define
 f_B=\sum_{i\ge0,\ i\,\&\,B=0}X^i\ \in\GF[[X]],
 \]
 where $\&$ is bitwise conjunction. By Kummer's theorem, $\binom{B+i}{i}$ is odd exactly when
-$i\mathbin{\&}B=0$, so $f_B=(1+X)^{-(B+1)}=U^{-(B+1)}$.
+$i\mathbin{\&}B=0$, so $f_B=(1+X)^{-(B+1)}=U^{-(B+1)}$. This series is the mask of~\cite{explorer}
+(\texttt{Gaps.lean}), where it is proved that multiplication by $U^t$ preserves and reflects
+agreement on the first $r$ coefficients, so that the first $r$ coefficients become all ones after
+$t$ multiplications by $U$ exactly when they agree with $f_t$. There it is applied to the gap
+between an isolated~$1$ and the next wall, on the coefficients that the old gap determines: the
+inherited prefix is compared with a mask to predict the leading run at the next jump, and words
+entering at the moving wall can extend or stop that run. We
+apply the same algebra to a block before any isolated~$1$ exists, where cuts at the left end of the
+block can occur; \cref{lem:protect} is what makes this possible.
 
 \begin{theorem}[Template {\led{696-61}}]\label{thm:template}
 Suppose $J$ and $f_B$ first differ in the coefficient of $X^j$ with $j<\deg J$. Then at the next
@@ -124,7 +147,8 @@ leaves the single hole~21, a retreat of exactly two lane positions. Two independ
 reproduce this run \led{696-80}.
 
 The coefficient statements, including the template identity, injectivity of $U$ on every finite
-prefix and arbitrary edits above the protected prefix, are kernel-checked. The reading on the tape,
+prefix and arbitrary edits above the protected prefix, are kernel-checked in our development; the
+first two are also in~\cite{explorer}. The reading on the tape,
 \cref{lem:protect} and the degree bound are written arguments. Separately, an independent program
 checked the identity for $B<300$ and the coefficient statement on 20{,}000 random instances with
 random edits above the protected prefix (\cref{sec:repro}).
@@ -157,10 +181,16 @@ and the next clock is $r+s_{\mathrm{next}}$, where $s_{\mathrm{next}}$ is read f
 neighbour.
 \end{proposition}
 
+This plays the role of the jump map $W\mapsto(1+z)^LC$ of~\cite{explorer}, now for a block whose
+left end can be cut.
+
 Templates for different clocks are rigid in the following sense. If $2^k$ is the least power of
 two that is at least $L$, then $f_B$ and $f_C$ agree in their first $L$ coefficients exactly when
-$B\equiv C\pmod{2^k}$ \led{696-76}. Hence a protected prefix of length $L$ that matches some
-template determines the dangerous clock modulo $2^k$. This is kernel-checked.
+$B\equiv C\pmod{2^k}$ \led{696-76}. The ``if'' direction is the periodicity of the mask proved
+in~\cite{explorer} (\texttt{mask\_period}, \texttt{mask\_mod}), and the converse follows by reading
+the coefficient of $X^{2^i}$ in the mask, which is $1$ exactly when bit~$i$ of the clock is~$0$. We
+formalize the equivalence and use it as a necessary filter on clock residues. Hence a protected prefix of length $L$ that matches some template determines
+the dangerous clock modulo $2^k$. This is kernel-checked.
 
 A further necessary condition links a dangerous preparation to the preceding right contact. Let
 $W$ be the word just before the right cut that produced $J$, and let $r$ be the retreat of that cut.
@@ -173,8 +203,9 @@ pass the clock conditions, and the remaining 2{,}518 already fail the template \
 \begin{remark}
 \Cref{thm:template} cannot be upgraded to a statement about all oriented tapes. The synthetic pair
 of \cref{thm:handoff} contains a root that matches the template with an age-zero left cut and
-leads to a packed block. Any proof of (R) along these lines has to show that reachable roots keep
-a deviation from the template.
+leads to a packed block. A proof of (R) along these lines has to show, for every reachable root,
+that it deviates from its template or that the clock, left-cut itinerary and preceding gap that a
+dangerous preparation requires do not occur.
 \end{remark}
 
 \subsection{New blocks and finite evidence}

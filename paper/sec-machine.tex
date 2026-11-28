@@ -17,7 +17,16 @@ The only undefined transition is F reading~$0$.}
 
 The transition table is shown in \cref{tab:machine}. All results in this section are proved
 in Lean from this table alone, and all formal statements about \#696 in this paper share one
-definition of the raw semantics.
+definition of the raw semantics. The content of this section is due to~\cite{explorer}, whose files
+\texttt{Trip.lean} and \texttt{Token.lean} prove that a round trip over a parsed list of ordinary
+runs is the cellular automaton $c'(p)=1\oplus c(p)\oplus c(p+3)$ up to the first double zero, with
+its exact step count, and that a round trip over runs and token chains acts in the same way on the
+filled tape. There the cost of each token-chain sweep is exact, while the whole trip with token
+chains is stated with an unspecified number of steps. Our lemmas are independent reproofs in the
+atom form that the later sections use. Three parts go beyond them: the parser of
+\cref{lem:forward}, which brings every finite tape with implicit blanks to a delimiter or a fatal
+word and records the state of each first visit; the uniform cost of \cref{lem:stepstokens}; and the
+normalisation of \cref{lem:marker}.
 
 \subsection{Trips}
 
@@ -95,16 +104,20 @@ any ordinary prefix of a returning trip, independently of the later atoms.
 On the fully swept part of each lane, a completed ordinary trip therefore multiplies the lane
 polynomial by $U=1+X$. Near the delimiter the update has the boundary terms displayed above, and at
 the fresh marker it follows the marker rule of \cref{lem:return}. Cells right of the delimiter are
-unchanged. This is the Rule~102 behaviour observed in~\cite{explorer}. Our contribution here is a kernel proof for arbitrary raw tapes,
-including the exact boundary convention at the delimiter.
+unchanged. This is the Rule~102 behaviour of~\cite{explorer}, where the boundary is evaluated by appending a
+virtual word $110$ immediately after the first zero of the terminating pair.
 
 \begin{lemma}[Exact step count {\led{696-33}}]\label{lem:steps}
 A completed trip whose atoms are all ordinary, with $k$ atoms and delimiter at distance $L$ from
 the marker, uses exactly $4L-1-6k$ transitions.
 \end{lemma}
 
-This formula allows a simulator to process a whole ordinary trip in one word-parallel
-operation while counting raw steps exactly (\cref{sec:repro}). It extends to trips with tokens.
+This is an independent reproof of the ordinary step count of~\cite{explorer}, which is the same
+formula in other coordinates. It allows a simulator to process a whole ordinary trip in one
+word-parallel operation while counting raw steps exactly, as the simulator of~\cite{explorer} does
+(\cref{sec:repro}). For trips with tokens, \cite{explorer} gives the exact cost of each token-chain
+sweep. We state and check the cost of a complete mixed trip as one formula in atom coordinates,
+including the trip without atoms; it is the sum of those component costs.
 
 \begin{lemma}[{\led{696-77}}]\label{lem:stepstokens}
 A completed trip with $k$ ordinary atoms, $t$ tokens and delimiter at distance $L$ uses exactly
