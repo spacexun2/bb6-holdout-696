@@ -1,0 +1,23 @@
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  every node/.style={font=\footnotesize},
+  proofbox/.style={draw=blue!45!black,fill=blue!4,rounded corners=2pt,align=center,
+    minimum height=.96cm, inner xsep=4pt},
+  resultbox/.style={proofbox,fill=blue!10, text width=3.55cm}
+]
+  \node[proofbox,text width=2.3cm] (trip) at (1.42,-1.8) {Raw trip\\ transducer};
+  \node[proofbox,text width=4.06cm] (anchor) at (6.03,0) {119-cell certificate\\ and blank anchor};
+  \node[proofbox,text width=4.06cm] (rank) at (6.03,-1.2) {Ordered block\\ ownership and rank};
+  \node[proofbox,text width=4.06cm] (source) at (6.03,-2.4) {Window and band\\ projection with guard (O)};
+  \node[proofbox,text width=4.06cm] (prefix) at (6.03,-3.6) {Protected coefficients\\ and Explorer's mask algebra};
+  \node[resultbox] (right) at (11.63,0) {Right-boundary safety};
+  \node[resultbox] (progress) at (11.63,-1.2) {Global progress};
+  \node[resultbox] (period) at (11.63,-2.4) {Conditional\\ periodic source};
+  \node[resultbox] (retreat) at (11.63,-3.6) {Template retreat};
+  \draw[blue!55!black] (trip.east) -- (3.39,-1.8);
+  \draw[blue!55!black] (3.39,0) -- (3.39,-3.6);
+  \foreach \y/\a/\b in {0/anchor/right,-1.2/rank/progress,-2.4/source/period,-3.6/prefix/retreat} {
+    \draw[->,blue!55!black] (3.39,\y) -- (\a.west);
+    \draw[->,blue!55!black] (\a.east) -- (\b.west);
+  }
+\end{tikzpicture}

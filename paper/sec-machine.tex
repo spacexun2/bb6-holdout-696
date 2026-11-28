@@ -37,6 +37,17 @@ $m+1,m+2,\dots$ into words. The forward pass either reaches a delimiter, after w
 sweeps left until it stands in state~A at $m-1$, where the next trip starts, or it reaches a fatal
 word and the machine halts.
 
+\Cref{fig:trip} shows an ordinary trip with one atom.
+
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/trip}
+  \caption{A completed trip with one ordinary atom $O_2=110$. Circles show the head state at
+  each visited coordinate. The B0 delimiter at $d$ starts the return in C. The final state
+  is A at $m-1$. The boxed rows show the tape before and after the trip.}
+  \label{fig:trip}
+\end{figure}
+
 \begin{definition}[Atoms]
 Reading left to right from a cell where state B arrives, the following words are called
 \emph{atoms}: the \emph{ordinary atoms} $O_n=1^n0$ for $n\ge2$, the \emph{token} $T=101$, the

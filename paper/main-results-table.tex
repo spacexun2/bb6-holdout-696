@@ -1,0 +1,52 @@
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}
+    >{\raggedright\arraybackslash}p{.33\linewidth}
+    >{\raggedright\arraybackslash}p{.27\linewidth}
+    >{\raggedright\arraybackslash}p{.18\linewidth}
+    >{\raggedright\arraybackslash}p{.13\linewidth}@{}}
+    \toprule
+    Result & Scope or hypothesis & Verification & Ledger IDs \\
+    \midrule
+    Right-boundary safety (\cref{cor:right}). F is excluded at $R'-99$, and any halt has
+    head position at most $R'-106$.
+    & Blank start, at or after step $2{,}594{,}120$. $R'$ is the current right record.
+    & Lean kernel
+    & 696-78, 696-79 \\
+    Global progress (\cref{thm:nobounded}). The run halts or reaches each prescribed right cut.
+    & Blank start, arbitrary integer cut.
+    & Lean kernel
+    & 696-37 \\
+    Guarded right source (\cref{prop:band96,thm:source}). On an admitted path, 955
+    non-stuttering moves suffice for rank zero. The steady source has period 31
+    and an affine exterior update.
+    & Guard (O), stated projection seed and qualifying phase-18 growth.
+      The affine update is for an uninterrupted period.
+    & Lean kernel for the model, written raw-tape argument with finite checks
+    & 696-22, 696-26--28, 696-32 \\
+    Onset of the guarded source on the blank run (\cref{prop:replay}).
+    & The recorded prefix through the first guarded steady row.
+    & Finite computation
+    & 696-34, 696-47 \\
+    First F episode (\cref{lem:firstF}). Packing and a right gap of one characterize its fatal outcome.
+    & A reached gap-two entry in state B.
+    & Lean kernel
+    & 696-19 \\
+    Template retreat (\cref{thm:template}). A first protected mismatch gives the retreat
+    and excludes packing at preceding gap four.
+    & Stable ordinary contacts. The mismatch index lies below the initial top coefficient.
+    & Lean kernel for the coefficient law, written tape argument
+    & 696-60, 696-61, 696-80 \\
+    Handoff obstruction (\cref{thm:handoff}). Equal summaries can give different packing outcomes.
+    & Synthetic tapes under the stated handoff hypotheses, with every fixed endpoint width covered.
+    & Lean kernel for the concrete pair, written family with finite checks
+    & 696-55 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Main results, assumptions, and levels of verification. The conditional source uses
+  guard (O) in \cref{sec:source}. Ledger identifiers link the claims to \cref{app:ledger} and
+  the accompanying repository.}
+  \label{tab:main-results}
+\end{table}

@@ -112,6 +112,19 @@ new. Two pieces of that section go beyond them: a parser that brings every finit
 blanks to a delimiter or a fatal word, with the state of each first visit, and a uniform exact cost
 for a complete trip with isolated ones, which sums the component costs of~\cite{explorer}.
 
+\Cref{tab:main-results} lists the main results with their hypotheses and verification levels.
+\Cref{fig:proof-dependencies} shows how the raw trip theory enters four proofs.
+
+\input{main-results-table}
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/proof-dependencies}
+  \caption{Proof dependencies for the two blank-run theorems, the guarded source, and the template law.
+  Guard (O) enters the source proof in \cref{sec:source}. The template law uses the separate
+  stable ordinary interval of \cref{thm:template}.}
+  \label{fig:proof-dependencies}
+\end{figure}
+
 \paragraph{What is not proved.}
 We do not decide whether $\TM_{696}$ halts. The remaining statement (R) of \cref{sec:left} is
 equivalent to non-halting. Our results restrict where and in what form a violation of (R) could

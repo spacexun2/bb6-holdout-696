@@ -2,9 +2,11 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{xcolor}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise]{cleveref}
 
@@ -27,50 +29,26 @@
 Machine-Checked Right-Boundary Safety, Global Progress,\\
 and Obstructions to Local Certificates}
 \author{Xiang Qiu\\ \small Independent researcher}
-\date{Draft of \today}
+\date{28 November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The value of the sixth Busy Beaver number is open because several hundred six-state,
-two-symbol Turing machines have resisted every automated decider.
-We study holdout \#696 of the bbchallenge snapshot of 30~October~2026, the machine
-\begin{center}\texttt{1RB1LB\_1LC0RD\_0LE1LA\_0RF1RA\_1LE0LA\_---0RB},\end{center}
-whose behaviour combines a Rule~102 cellular automaton with moving turning points.
-Much of the local theory of this machine is due to the public busy-beaver-explorer notes, which
-prove in Lean that a round trip acts as Rule~102 on hole bits and develop the power-series algebra
-used below; we build on that work and re-prove what we use.
-We prove in Lean~4, from the blank tape, that at every time from step 2{,}594{,}120 on the head is
-not in state~F at the first cell of the current last 100 cells, and that any halt at such a time
-lies at least 106 cells left of the right record. We also prove, from the blank tape and without
-further assumptions, that the machine either halts or eventually reaches every right cut, so a
-non-halting run has an unbounded right record.
-Under an explicit hypothesis on how trips enter the right end, every projected path of the right
-boundary with at least 955 non-stuttering moves has reached a closed rank-zero set. From the first
-later growth at phase~18, if it is reached while the hypothesis holds, the visible moves follow a
-fixed cycle of period~31 for as long as they continue. A finite replay of the blank run reaches
-both milestones.
-These results locate where a halt can occur, but they do not make the halting question weaker: a
-halt would have to start in the left region of the tape, where a forward pass enters a packed block
-of holes from a gap of length two. Applying that algebra to a block between two contacts with stable
-neighbours, before any isolated~$1$ exists, we prove an exact retreat law. If its word first differs from the power series $(1+X)^{-(B+1)}$ over
-$\mathbb{F}_2$ strictly below its top coefficient, where $B$ is the clock of its right wall, the
-next right retreat equals the index of that difference, and with a preceding gap of four the block
-is not packed.
-We then show that several natural summaries cannot, on their own, carry the next step of an
-induction for non-halting. One completed
-ordinary trip is not an inductive invariant: an infinite family of inputs has a next trip that
-halts. Exact summaries of an exported word, including span, weight, clocks, endpoint bits of any
-fixed width and a cyclic signature, do not determine whether the next contact packs behind a gap
-of four and leaves a single hole. A deviation
-from the template is not preserved when a contact changes the clock, and the exact words and
-clocks of two neighbouring blocks do not determine the next clocks. These examples are constructed
-tapes that satisfy the stated local hypotheses; we do not show that they are reachable from the
-blank tape. We record related obstructions for the holdouts \#58953, \#55875 and \#36869.
-Each result states which of its parts are checked by the Lean kernel, which are written proofs with
-finite checks, and which are finite computations. The results about the right end and about
-progress are checked by the Lean kernel from the blank tape, without compiled evaluation.
+For the six-state Busy Beaver holdout 696, {\footnotesize \texttt{1RB1LB\char95{}1LC0RD\char95{}0LE1LA\char95{}0RF1RA\char95{}1LE0LA\char95{}{-}{-}{-}0RB}},
+we prove two results from the blank tape in the Lean 4 kernel. From step 2,594,120 onward, the head cannot be in state F at the first of the current last
+100 cells, and any halt is at least 106 cells left of the right record. The blank run either halts
+or reaches every right cut. We build on the busy-beaver-explorer notes, which formalize the Rule
+102 trip dynamics and develop the power-series algebra used here. Under an ordinary-entry guard,
+enough non-stuttering moves take the right projection to a closed rank-zero set. Under the same guard, after the specified growth event the visible moves
+follow a 31-move cycle for as long as they continue, with an explicit affine action for each
+uninterrupted period. For blocks between stable ordinary contacts, the first protected
+mismatch with a series template determines the next retreat and excludes packing when the
+preceding gap is four. We construct synthetic tapes whose reachability from blank has not been
+established. A completed ordinary trip can precede a halt, and two blocks with identical
+summaries, including endpoint bits of any fixed width, can yield different outcomes at their next
+contact. These summaries alone cannot carry the next step of a non-halting induction. Whether
+holdout 696 halts remains open.
 \end{abstract}
 
 \input{sec-intro}

@@ -34,7 +34,7 @@ With `--jobs 1`, a single Lean 4.34.0 process compiling `BoundaryGuard.lean` wit
 
 `python check_release.py` checks relative artifact links, source text and the 93 hashes against the paper appendix. With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also requires a scan of the rendered PDF text.
 
-The [paper PDF](bb6-holdout-696.pdf) is at the repository root; `paper/build/main.pdf` is the same file as built. To regenerate it, run `tectonic --keep-intermediates --keep-logs main.tex` from `paper/`. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
+The [paper PDF](bb6-holdout-696.pdf) is at the repository root; `paper/build/main.pdf` is the same file as built. To regenerate it, run `pdflatex -no-shell-escape main.tex` three times from `paper/` with a LaTeX installation that includes PGF/TikZ. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
 
 ## Contents
 
@@ -64,20 +64,24 @@ The formal results are checked against the Lean definitions of the transition ta
 
 Code and project data are licensed under [Apache-2.0](LICENSE). Paper text, figures and tables are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External sources are cited at the relevant claims.
 
+## Changes in v1.2
+
+v1.2 adds a main results table, three figures, and a concise abstract. The figures show a head trip, the gap-four preparation for a dangerous contact, and the dependencies among the main results. The theorem statements and Lean sources are unchanged.
+
 ## Changes in v1.1
 
 v1.1 corrects the attribution of prior work by busy-beaver-explorer in the paper, the ledger and the #696 dossier, and places the PDF at the repository root. It also completes the written argument for the handoff family of every endpoint width (Section 8), clarifies that a summary certificate asks each accepted configuration to have a defined next step, records the generator's convention for visits that enter in state A, fixes a missing plus sign in the cumulative congruence of `696-global-2026-11-28T1057/RESETS.md`, and makes `check_release.py` and the replay comparison in `696-campaign-2026-11-28T0710/verify.py` work on a plain Git clone and across line endings. No theorem statement changed.
 
 ## Citation
 
-Use [the v1.1 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.1) for the release version.
+Use [the v1.2 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.2) for the release version.
 
 ```bibtex
 @misc{qiu2026bb6696,
   author = {Qiu, Xiang},
   title = {The {BB(6)} Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates},
   year = {2026},
-  howpublished = {GitHub, tag v1.1},
+  howpublished = {GitHub, tag v1.2},
   url = {https://github.com/spacexun2/bb6-holdout-696}
 }
 ```

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[
+  x=.435cm,y=.75cm,
+  every node/.style={font=\small},
+  hole/.style={draw=black!75,fill=white,circle,minimum size=.18cm,inner sep=0pt},
+  tracked/.style={hole,draw=blue!60!black,fill=blue!10},
+  accent/.style={draw=orange!60!black,text=orange!60!black}
+]
+  \draw[black!25] (-.25,2.3) -- (17.3,2.3);
+  \draw[black!25] (-.25,.35) -- (17.3,.35);
+  \foreach \x in {0,...,17} {
+    \fill[black!45] (\x,2.3) circle (.022cm);
+    \fill[black!45] (\x,.35) circle (.022cm);
+  }
+  \foreach \x in {0,14,17} \node[hole] at (\x,2.3) {};
+  \foreach \x in {4,7,10,13} \node[tracked] at (\x,2.3) {};
+  \foreach \x in {0,17} \node[hole] at (\x,.35) {};
+  \node[tracked] at (1,.35) {};
+  \node[anchor=east,font=\footnotesize] at (-.48,2.3) {At contact};
+  \node[anchor=east,font=\footnotesize] at (-.48,.35) {After trip};
+  \draw[<->,blue!55!black] (0,2.73) -- node[above,font=\footnotesize] {preceding gap $4$} (4,2.73);
+  \draw[blue!55!black] (4,2.06) -- (4,1.92) -- node[below,font=\footnotesize] {packed block} (13,1.92) -- (13,2.06);
+  \draw[<->,accent] (13,2.73) -- (14,2.73);
+  \node[font=\footnotesize,text=orange!60!black] at (13.5,3.07) {right wall, gap $1$};
+  \draw[blue!55!black] (1,.55) -- (1,.78) -- (1.83,.78);
+  \node[anchor=west,font=\footnotesize,text=blue!55!black] at (1.87,.78) {single hole next to its predecessor};
+  \foreach \x in {0,1,4,7,10,13,14,17}
+    \node[font=\scriptsize,text=black!65] at (\x,-.02) {$\x$};
+\end{tikzpicture}
