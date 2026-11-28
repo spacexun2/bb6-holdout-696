@@ -7,31 +7,38 @@ For $\TM_{696}$, the $n$-gram, run-length and small tape-language searches of~\c
 found no non-halting certificate. Their reported outcomes include halting configurations in some
 abstractions, exhausted time or configuration budgets, and unsatisfiable SAT instances at the
 tested sizes. Explorer argues that safety is a condition over $\GF$ on gaps of any length that no
-fixed window can see. This section proves
-failures of this kind for specific summaries: several natural descriptions of the tape cannot carry
-such an induction on their own. Some results exhibit an input whose next trip halts. Others exhibit
-inputs that agree on a description but continue differently.
+fixed window can see. This section gives two kinds of obstruction for specific summaries.
+Some examples give an input whose next trip halts. In others, two inputs agree
+on a description, but the specified property of the next configuration differs.
 
 The configurations constructed here are \emph{synthetic}. Each satisfies the hypotheses stated for
 its construction, which are local conditions taken from \cref{sec:machine,sec:left}, but we do not
-claim that it occurs on the blank run. The results therefore do not say that
-$\TM_{696}$ halts. They say that a proof of non-halting cannot rest on the corresponding
-description alone. It must use information that the description discards, restrict attention to
-reachable tapes, or show that every successor the description admits is safe.
+claim that it occurs on the blank run. Whether $\TM_{696}$ halts remains open. For a
+splitting witness, a proof can refine the description, restrict attention to reachable tapes,
+or establish safety for every successor the description admits.
 
 \subsection{Summaries and certificates}
 
 \begin{definition}
-Let $\mathcal C$ be a set of configurations with a successor relation $\to$, for example
-consecutive normalised trips, and let $c_0\in\mathcal C$. A \emph{summary} is a map
-$\sigma\colon\mathcal C\to\Sigma$. A \emph{$\sigma$-certificate} for $c_0$ is a set
-$S\subseteq\Sigma$ with $\sigma(c_0)\in S$ such that every $c\in\mathcal C$ with $\sigma(c)\in S$
-is not a halting configuration, that is, has a defined next step, and all its successors $c'$
-satisfy $\sigma(c')\in S$.
+Let $\mathcal C$ be a domain of configurations containing $c_0$, with a successor relation
+$\to$ given by raw steps or by complete normalised trips.
+For raw steps, $\mathcal C$ includes the raw successor of each configuration with a
+defined transition. For normalised trips, $\mathcal C$ contains trip starts with finite support and halting
+outcomes. From each trip start there is an edge to the next trip start if the trip
+returns, or to the first halting configuration of that trip otherwise. The target of
+either edge belongs to $\mathcal C$. The forward parser and the return rule
+(\cref{lem:forward,lem:return}) ensure that the edge represents a finite, positive number
+of raw steps. Halting configurations have no outgoing edge.
+A \emph{summary} is a map $\sigma\colon\mathcal C\to\Sigma$.
+A \emph{$\sigma$-certificate} for $c_0$ is a set $S\subseteq\Sigma$ with
+$\sigma(c_0)\in S$ such that every $c\in\mathcal C$ with $\sigma(c)\in S$ has a defined
+raw next step and every successor $c'$ with $c\to c'$ satisfies $\sigma(c')\in S$.
 \end{definition}
 
-A $\sigma$-certificate proves by induction that $c_0$ never halts. The following two observations
-are immediate, but they separate two strengths of obstruction.
+Closure keeps every successor of $c_0$ in the certificate. In the trip relation,
+a halt during a trip would be an accepted halting outcome, contradicting the defined-raw-step
+condition. Each returning trip advances by at least one raw step, so induction on either relation
+proves that $c_0$ never halts.
 
 \begin{lemma}[Halting witness]\label{lem:haltwitness}
 If $c\in\mathcal C$ has $\sigma(c)=\sigma(c_0)$ and a halting configuration is reachable from $c$
@@ -39,15 +46,17 @@ within $\mathcal C$, then no $\sigma$-certificate for $c_0$ exists.
 \end{lemma}
 
 \begin{lemma}[Splitting witness]\label{lem:splitwitness}
-Let $\Pi$ be a property of configurations. If $c,d\in\mathcal C$ have $\sigma(c)=\sigma(d)$ but
-successors $c'$, $d'$ with $\Pi(c')$ and $\neg\Pi(d')$, then no argument that derives $\Pi$ of
-the successor from $\sigma$ alone is valid on $\mathcal C$.
+Let $\Pi$ be a property of configurations. Suppose $c\to c'$ and $d\to d'$, with
+$\sigma(c)=\sigma(d)$, $\Pi(c')$, and $\neg\Pi(d')$. Then there is no function
+$g\colon\Sigma\to\{0,1\}$ such that $g(\sigma(x))=\mathbf{1}_{\Pi}(y)$ for every
+edge $x\to y$ in $\mathcal C$. Indeed, $g$ would have to take both values on the
+same summary.
 \end{lemma}
 
-A splitting witness is weaker. It shows that one natural step of a proof cannot be carried out
-from the summary, without producing a halt. Two questions remain separate from both lemmas:
-whether the witnesses occur on the blank run, and whether a certificate that accepts several safe
-successors of one summary could avoid them.
+A splitting witness rules out a proof step that computes the specified property of the
+successor from the source summary alone. A certificate may still accept several safe
+successors of the same summary. Reachability of the witnesses from blank is a separate
+question.
 
 \subsection{One completed ordinary trip is not inductive}
 

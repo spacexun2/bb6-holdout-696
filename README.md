@@ -64,6 +64,10 @@ The formal results are checked against the Lean definitions of the transition ta
 
 Code and project data are licensed under [Apache-2.0](LICENSE). Paper text, figures and tables are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External sources are cited at the relevant claims.
 
+## Changes in v1.2.1
+
+v1.2.1 clarifies the summary-certificate definition in Section 8. A completed trip has an edge to its next trip start or to its halting outcome, so a halt during the trip cannot satisfy the certificate vacuously. The splitting-witness lemma and the abstract now state exactly what the summaries fail to determine. The Lean sources are unchanged.
+
 ## Changes in v1.2
 
 v1.2 adds a main results table, three figures, and a concise abstract. The figures show a head trip, the gap-four preparation for a dangerous contact, and the dependencies among the main results. The theorem statements and Lean sources are unchanged.
@@ -74,14 +78,14 @@ v1.1 corrects the attribution of prior work by busy-beaver-explorer in the paper
 
 ## Citation
 
-Use [the v1.2 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.2) for the release version.
+Use [the v1.2.1 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.2.1) for the release version.
 
 ```bibtex
 @misc{qiu2026bb6696,
   author = {Qiu, Xiang},
   title = {The {BB(6)} Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates},
   year = {2026},
-  howpublished = {GitHub, tag v1.2},
+  howpublished = {GitHub, tag v1.2.1},
   url = {https://github.com/spacexun2/bb6-holdout-696}
 }
 ```
