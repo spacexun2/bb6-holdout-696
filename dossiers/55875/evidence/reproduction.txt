@@ -1,0 +1,119 @@
+
+[scalar] python -B checks/synthesis/verify_scalar55875.py
+Even-to-even exclusion verified for v=6..28, bound base v=30, modular exceptions v=4 and v=5.
+P(6) startup 100 1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA
+P(6) startup 106 1RB0LB_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA
+80 fixtures, raw instructions 265058
+PASS scalar
+
+[bell] python -B checks/synthesis/bell_55875.py
+raw synthetic 3 4 C0 after 58
+raw synthetic 4 12 C0 after 259
+raw synthetic 5 28 C0 after 1044
+raw synthetic 6 60 C0 after 4149
+raw synthetic 7 124 C0 after 16502
+raw synthetic 8 252 C0 after 65783
+protected halving identity, exact synthetic cost, and 21 odd-factor continuations verified
+PASS bell
+
+[odd] python -B checks/synthesis/fold-odd/verify.py
+raw full     v= 3 u= 3 n=  20 m=  27 raw_steps=1077 whole_return_steps=1077
+raw full     v= 3 u= 5 n=  36 m=  47 raw_steps=3297 whole_return_steps=3297
+raw full     v= 3 u= 9 n=  68 m=  87 raw_steps=11337 whole_return_steps=11337
+raw full     v= 5 u= 3 n=  92 m= 111 raw_steps=16109 whole_return_steps=16109
+raw full     v= 5 u= 5 n= 156 m= 187 raw_steps=46593 whole_return_steps=46593
+raw recovery v= 7 u= 3 n= 380 m= 447 raw_steps=1656 whole_return_steps=259129
+raw recovery v= 9 u= 5 n=2556 m=2987 raw_steps=11076 whole_return_steps=11667945
+pass: 119 grouped cases, 7959 groups, 2662 exact tape checkpoints
+raw instructions: 91145 / 250000, original 1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA
+PASS odd
+
+[even] python -B checks/synthesis/fold-even/recovery.py --raw
+Compressed cross-check: all exact phase boundaries on 252 inputs.
+Arithmetic and phase calculations agree at v=8180, u=3.
+Raw protected tails: 320 fixtures, 18816 instructions.
+Raw first return: P(8) -> P(17) in 557 instructions.
+Raw first return: P(44) -> P(63) in 9705 instructions.
+Raw first return: P(76) -> P(103) in 26333 instructions.
+Raw first return: P(108) -> P(143) in 51073 instructions.
+Raw first return: P(188) -> P(290) in 138397 instructions.
+Total raw instructions executed: 244881.
+PASS even
+
+[affine] python -B checks/synthesis/affine55875.py --last 128
+381 successful symbolic cases across 127 valuations
+PASS affine
+
+[cosets] python -B checks/synthesis/no_periodic55875.py --power 1024 --samples 1000 --show 23040
+{"range_of_coeff_checks": [1, 1024], "samples": 1000, "coset_stages_seen": 9, "odd_power_offsets": {"3": 1, "5": 1, "11": 1, "23": 1}}
+{"modulus": 23040, "start": 10, "odd_part": 45, "residue": 26, "cosets": [[[9, 10, 10], 1, [8, 15, 15]], [[8, 15, 15], 0, [7, 23, 23]], [[7, 23, 23], 0, [6, 35, 35]], [[6, 35, 35], 0, [5, 21, 8]], [[5, 21, 8], 0, [4, 0, 35]], [[4, 0, 35], 5, [2, 3, 6]], [[2, 3, 6], 0, [1, 1, 32]], [[1, 1, 32], 0, [0, 0, 26]]]}
+PASS cosets
+
+[modulus] python -B checks/synthesis/modulus_witness.py --modulus 23040
+{"modulus": 23040, "true_seed": 10, "coset_steps": [[[9, 10, 10], 1, [8, 15, 15]], [[8, 15, 15], 0, [7, 23, 23]], [[7, 23, 23], 0, [6, 35, 35]], [[6, 35, 35], 0, [5, 21, 8]], [[5, 21, 8], 0, [4, 0, 35]], [[4, 0, 35], 5, [2, 3, 6]], [[2, 3, 6], 0, [1, 1, 32]], [[1, 1, 32], 0, [0, 0, 26]]], "odd_modulus": 45, "full_odd_cosets": [[26, "odd", 17]], "exponent": 81, "odd_residue": 17, "graph_nodes": 3}
+PASS modulus
+
+[valuation] python -B checks/forward/valuation.py --rounds 2048
+synthetic exact E evaluations: 32983
+CRT ties verified for (v, r)=[(3, 1), (4, 3), (9, 1)], a=2, 6 w values, 12 carry depths each
+finite high-even constants (v, a, w, B):
+6 0 1 6
+8 1 1 9
+10 1 1 9
+12 4 4 15
+14 0 2 12
+16 4 4 15
+18 4 4 15
+round 0: x=10, v=1, a=4, w=4, E(x)=80, r'=4, P'=5
+round 1: x=80, v=4, a=2, w=1, E(x)=242, r'=5, P'=7
+round 2: x=242, v=1, a=2, w=1, E(x)=818, r'=2, P'=10
+round 3: x=818, v=1, a=2, w=1, E(x)=2762, r'=2, P'=13
+round 4: x=2762, v=1, a=4, w=1, E(x)=20978, r'=4, P'=18
+round 5: x=20978, v=1, a=2, w=1, E(x)=70802, r'=2, P'=21
+round 6: x=70802, v=1, a=2, w=1, E(x)=238958, r'=2, P'=24
+round 7: x=238958, v=1, a=1, w=3, E(x)=537656, r'=1, P'=26
+round 8: x=537656, v=3, a=3, w=1, E(x)=2268242, r'=4, P'=29
+round 9: x=2268242, v=1, a=2, w=1, E(x)=7655318, r'=2, P'=32
+trajectory exact E rounds: 2048; last bit length=3298; P=5426
+trajectory SHA-256 (round:x_hex:v:a:w:b3:z_hex): dbc695ce1b94c5880c2f40786faf3cb9f3c37d966f592bdf17af587f0905f178
+branch counts: {'one': 1103, 'even-division': 111, 'high-odd': 320, 'triple': 514}
+input profile maxima (value, first round): {'v': (13, 1506), 'a': (10, 553), 'r': (10, 554), 'eta': (7, 499)}
+first r decreases: (2, '242', 5, '818', 2)
+first equal valuation: (16, '2234811488', 5, 69837859, 1)
+first equal valuation and leading unit: (16, '2234811488', 5, 69837859, 1)
+first a=0: (84, '4172721258548796731600898688936887754572992', 6, '6259081887823195097401348033405331631859494', 2)
+all checked 3-adic precisions and shifted square bounds verified
+PASS valuation
+
+[window] python -B checks/forward/shadow.py
+{'v': 4096, 'verified_returns_after_first': 32, 'end_w2': 4058, 'end_w3': 30, 'odd_returns': 20, 'shadow_bits': 30}
+{'v': 4098, 'verified_returns_after_first': 32, 'end_w2': 4060, 'end_w3': 30, 'odd_returns': 20, 'shadow_bits': 30}
+{'v': 4352, 'verified_returns_after_first': 32, 'end_w2': 4317, 'end_w3': 31, 'odd_returns': 21, 'shadow_bits': 30}
+{'v': 4604, 'verified_returns_after_first': 33, 'end_w2': 4565, 'end_w3': 29, 'odd_returns': 22, 'shadow_bits': 30}
+{'v': 6178, 'verified_returns_after_first': 39, 'end_w2': 6125, 'end_w3': 34, 'odd_returns': 28, 'shadow_bits': 33}
+{'v': 8192, 'verified_returns_after_first': 45, 'end_w2': 8141, 'end_w3': 43, 'odd_returns': 28, 'shadow_bits': 39}
+{'v': 16384, 'verified_returns_after_first': 64, 'end_w2': 16306, 'end_w3': 56, 'odd_returns': 44, 'shadow_bits': 49}
+{'v': 32768, 'verified_returns_after_first': 90, 'end_w2': 32663, 'end_w3': 84, 'odd_returns': 61, 'shadow_bits': 65}
+{'v': 65536, 'verified_returns_after_first': 128, 'end_w2': 65384, 'end_w3': 119, 'odd_returns': 87, 'shadow_bits': 88}
+Finite tests of the closed v=6,8,10 formulas on 499 odd quotients each.
+v=8 synthetic near-endpoint family: t=117 mod 972, all t>=117; three replays.
+first valuation split 6 (6, 2187, 1166, 0, False)
+first valuation split 8 (6, 3645, 107, 0, True)
+first valuation split 10 (6, 13851, 89, 0, True)
+first valuation split 12 (11, 885735, 444095, 0, False)
+first valuation split 16 (13, 15943230, 2762, 1, True)
+first valuation split 18 (16, 215233605, 9323, 0, True)
+First occurrence on the x0=10 orbit for v 6 at E index 84
+First occurrence on the x0=10 orbit for v 10 at E index 1041
+First occurrence on the x0=10 orbit for v 8 at E index 1093
+Orbit counts through 2048 entries: {6: 34, 10: 2, 8: 5}
+PASS window
+
+[witnesses] python -B checks/forward/witnesses.py
+Both table reflections match TM494; blank reaches P(2), C(4), P(6) at 15, 67, 100.
+Constructed failures checked: 21 -> 32; E(176) = 512.
+Checkpoint 27: four matched even-round profiles; 12 scalar returns to 2^108435.
+Checkpoint 150: 242 bits, prefix 101, one matched profile; three even rounds to 2^245.
+PASS witnesses
+
+PASS 10 bounded checks

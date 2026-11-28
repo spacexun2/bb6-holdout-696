@@ -1,0 +1,229 @@
+anchor: trips=2112, steps=2594120, state=A, head=-2114, right record=115
+bounds: widths=20..180, states/width=96, fuel/visit=1200, local fuel=13000000, wall=40s
+W    set  split adjacent halt fuel cap  growths    F-agree F-diff F-halt F-fuel clean-set cap
+ 20     8      2        1    0    0   -  0,2             5      1      2      0         3 -
+ 21     6      2        2    0    0   -  0,2             3      1      2      0         5 -
+ 22     5      1        0    0    0   -  0,2             3      2      0      0         3 -
+ 23     5      1        1    0    0   -  0,2             2      2      1      0         3 -
+ 24     7      3        3    0    0   -  0,2             3      1      3      0         6 -
+ 25    10      4        1    0    0   -  0,2             5      4      1      0         7 -
+ 26     5      1        0    1    0   -  0,2             3      2      0      0         4 -
+ 27     5      0        0    0    0   -  0,2             4      0      1      0         4 -
+ 28     9      4        4    0    0   -  0,2             5      0      4      0         8 -
+ 29     6      2        1    1    0   -  0,2             4      1      1      0         4 -
+ 30     5      0        0    0    0   -  0,2             3      1      1      0         4 -
+ 31     9      4        4    0    0   -  0,2             4      1      4      0         8 -
+ 32     5      1        0    1    0   -  0,2             4      1      0      0         4 -
+ 33     5      0        0    0    0   -  0,2             4      0      1      0         4 -
+ 34     9      4        4    0    0   -  0,2             5      0      4      0         8 -
+ 35     5      1        0    1    0   -  0,2             4      1      0      0         4 -
+ 36     5      0        0    0    0   -  0,2             4      0      1      0         4 -
+ 37     8      3        3    0    0   -  0,2             5      0      3      0         7 -
+ 38     7      2        0    0    0   -  0,2             4      3      0      0         4 -
+ 39     6      1        1    0    0   -  0,2             2      3      1      0         4 -
+ 40     7      2        2    0    0   -  0,2             4      1      2      0         6 -
+ 41    12      5        3    0    0   -  0,2             6      3      3      0         9 -
+ 42    10      4        1    1    0   -  0,2             4      5      1      0         5 -
+ 43     6      0        0    0    0   -  0,2             3      2      1      0         5 -
+ 44    11      5        5    0    0   -  0,2             6      0      5      0        10 -
+ 45    17      6        2    1    0   -  0,2             9      6      2      0         5 -
+ 46     6      0        0    0    0   -  0,2             3      2      1      0         5 -
+ 47    11      5        5    0    0   -  0,2             5      1      5      0        10 -
+ 48    25      8        1    1    0   -  0,2            15      8      2      0         5 -
+ 49     7      1        1    0    0   -  0,2             3      3      1      0         5 -
+ 50    11      5        5    0    0   -  0,2             5      1      5      0        10 -
+ 51    29      8        1    1    0   -  0,2            19      8      2      0        11 -
+ 52     8      2        1    1    0   -  0,2             3      4      1      0         6 -
+ 53    20      8        7    0    0   -  0,2            11      1      8      0         9 -
+ 54    25     10        4    0    0   -  0,2            13      8      4      0        12 -
+ 55    13      4        1    1    0   -  0,2             6      6      1      0         7 -
+ 56     9      1        1    0    0   -  0,2             5      2      2      0         8 -
+ 57    16      7        7    0    0   -  0,2             8      1      7      0        15 -
+ 58    22      8        1    2    0   -  0,2            11     10      1      0         7 -
+ 59     8      0        0    0    0   -  0,2             4      3      1      0         7 -
+ 60    15      7        7    0    0   -  0,2             7      1      7      0        14 -
+ 61    37     14        1    2    0   -  0,2            20     16      1      0         7 -
+ 62    17      2        1    0    0   -  0,2             8      7      2      0         7 -
+ 63    14      6        6    0    0   -  0,2             7      1      6      0        13 -
+ 64    36     12        0    1    0   -  0,2            21     14      1      0         7 -
+ 65     9      1        1    0    0   -  0,2             3      5      1      0         7 -
+ 66    15      7        7    0    0   -  0,2             7      1      7      0        14 -
+ 67    35     13        1    1    0   -  0,2            18     15      2      0        15 -
+ 68    10      2        1    1    0   -  0,2             6      3      1      0         8 -
+ 69    27     11       10    0    0   -  0,2            15      1     11      0        12 -
+ 70    43     17        7    0    0   -  0,2            23     13      7      0        16 -
+ 71    17      5        1    1    0   -  0,2             8      8      1      0         9 -
+ 72    35      9        8    0    0   -  0,2            20      5     10      0         9 -
+ 73    17      7        7    0    0   -  0,2             9      1      7      0        16 -
+ 74    28     10        2    1    0   -  0,2            15     11      2      0         9 -
+ 75    44      8        7    0    0   -  0,2            25     10      9      0         9 -
+ 76    16      6        6    0    0   -  0,2             9      1      6      0        15 -
+ 77    15      5        0    1    0   -  0,2             9      6      0      0         9 -
+ 78    10      0        0    0    0   -  0,2             8      1      1      0         9 -
+ 79    19      9        9    0    0   -  0,2            10      0      9      0        18 -
+ 80    26     11        1    1    0   -  0,2            13     12      1      0         9 -
+ 81    11      1        1    0    0   -  0,2             2      8      1      0         9 -
+ 82    18      8        8    0    0   -  0,2             9      1      8      0        17 -
+ 83    49     22        9    0    0   -  0,2            25     15      9      0        19 -
+ 84    20      3        1    1    0   -  0,2             9     10      1      0        10 -
+ 85    34     14       13    0    0   -  0,2            18      2     14      0        16 -
+ 86    73     31       15    0    0   -  0,2            39     19     15      0        20 -
+ 87    11      1        0    1    0   -  0,2             6      5      0      0        10 -
+ 88    16      5        5    0    0   -  0,2            10      0      6      0        15 -
+ 89    96     38       29    0    0 yes  0,2            54     13     29      0        21 -
+ 90    22      7        1    2    0   -  0,2            10     11      1      0        10 -
+ 91    15      4        4    0    0   -  0,2             9      1      5      0        14 -
+ 92    87     37       24    0    0   -  0,2            47     16     24      0        20 -
+ 93    11      1        0    1    0   -  0,2             7      4      0      0        10 -
+ 94    14      3        3    0    0   -  0,2            10      0      4      0        13 -
+ 95    96     38       33    0    0 yes  0,2            55      8     33      0        19 -
+ 96    20      7        1    1    0   -  0,2            10      9      1      0        11 -
+ 97    13      1        1    0    0   -  0,2             6      5      2      0        12 -
+ 98    21      8        8    0    0   -  0,2            12      1      8      0        20 -
+ 99    33     12        1    2    0   -  0,2            18     14      1      0        11 -
+100    12      0        0    0    0   -  0,2             8      3      1      0        11 -
+101    23     11       11    0    0   -  0,2            11      1     11      0        18 -
+102    51     19        1    2    0   -  0,2            29     21      1      0        11 -
+103    25      2        1    0    0   -  0,2            12     11      2      0        11 -
+104    42     18       17    1    0   -  0,2            23      2     17      0        17 -
+105    87     35        7    1    0   -  0,2            48     31      8      0        23 -
+106    50      9        3    1    0   -  0,2            24     22      4      0        12 -
+107    63     25       25    0    0   -  0,2            30      7     26      0        16 -
+108    96     41       11    1    0 yes  0,2            51     33     12      0        25 -
+109    85     14        5    3    0   -  0,2            42     37      6      0        13 -
+110    96     37       34    0    0 yes  0,2            50      9     37      0        15 -
+111    96     36       23    0    0 yes  0,2            53     19     24      0        27 -
+112    96     24        5    5    0 yes  0,2            51     40      5      0        14 -
+113    96     29       27    0    0 yes  0,2            53     12     31      0        14 -
+114    96     40       26    1    0 yes  0,2            53     17     26      0        27 -
+115    96     31        3    5    0 yes  0,2            53     40      3      0        14 -
+116    96     19       19    0    0 yes  0,2            48     25     23      0        14 -
+117    96     44       38    0    0 yes  0,2            48     10     38      0        28 -
+118    96     38        6    2    0 yes  0,2            53     37      6      0        14 -
+119    96     13       10    1    0 yes  0,2            49     32     15      0        14 -
+120    96     43       41    0    0 yes  0,2            51      3     42      0        27 -
+121    96     36        8    1    0 yes  0,2            56     32      8      0        14 -
+122    96     10        4    1    0 yes  0,2            44     44      8      0        14 -
+123    96     41       41    0    0 yes  0,2            49      5     42      0        28 -
+124    96     29        5    1    0 yes  0,2            58     33      5      0        14 -
+125    96     14        3    3    0 yes  0,2            50     42      4      0        14 -
+126    96     41       40    0    0 yes  0,2            49      6     41      0        27 -
+127    96     28       16    0    0 yes  0,2            60     20     16      0        14 -
+128    96     24        3    5    0 yes  0,2            49     43      4      0        14 -
+129    96     32       31    0    0 yes  0,2            52     11     33      0        28 -
+130    96     33        9    0    0 yes  0,2            55     32      9      0        14 -
+131    96     23        4    3    0 yes  0,2            54     38      4      0        14 -
+132    96     31       31    0    0 yes  0,2            50     13     33      0        28 -
+133    96     38       16    0    0 yes  0,2            52     28     16      0        14 -
+134    96     27        1    4    0 yes  0,2            53     42      1      0        14 -
+135    96     31       31    0    0 yes  0,2            52     11     33      0        28 -
+136    96     30        8    0    0 yes  0,2            59     29      8      0        14 -
+137    96     25        0    3    0 yes  0,2            63     33      0      0        14 -
+138    96     29       29    0    0 yes  0,2            58      7     31      0        27 -
+139    96     33       17    0    0 yes  0,2            56     23     17      0        29 -
+140    96     26        2    2    0 yes  0,2            55     39      2      0        15 -
+141    96     25       24    0    0 yes  0,2            49     20     27      0        24 -
+142    96     33       24    0    0 yes  0,2            56     16     24      0        30 -
+143    96     27        2    2    0 yes  0,2            64     30      2      0        15 -
+144    96     19       18    0    0 yes  0,2            54     22     20      0        23 -
+145    96     43       35    0    0 yes  0,2            49     12     35      0        31 -
+146    96     36        2    2    0 yes  0,2            52     42      2      0        15 -
+147    96     33       18    0    0 yes  0,2            41     34     21      0        22 -
+148    96     39       31    0    0 yes  0,2            54     11     31      0        30 -
+149    96     23        0    2    0 yes  0,2            70     26      0      0        15 -
+150    96     24       16    0    0 yes  0,2            63     15     18      0        21 -
+151    96     43       37    0    0 yes  0,2            53      6     37      0        29 -
+152    96     34        2    1    0 yes  0,2            56     38      2      0        16 -
+153    96     20        7    0    0 yes  0,2            53     34      9      0        19 -
+154    96     43       40    0    0 yes  0,2            51      5     40      0        30 -
+155    96     24        1    1    0 yes  0,2            69     26      1      0        16 -
+156    96     20        4    0    0 yes  0,2            59     32      5      0        18 -
+157    96     42       40    0    0 yes  0,2            54      2     40      0        29 -
+158    96     35        4    2    0 yes  0,2            55     37      4      0        16 -
+159    96     25        1    0    0 yes  0,2            59     35      2      0        17 -
+160    96     39       38    0    0 yes  0,2            57      1     38      0        28 -
+161    96     25        1    1    0 yes  0,2            68     27      1      0        16 -
+162    96     21       16    0    0 yes  0,2            55     24     17      0        22 -
+163    96     38       23    0    0 yes  0,2            55     17     24      0         6 -
+164    96     32        2    0    0 yes  0,2            50     44      2      0         6 -
+165    96     28       14    0    0 yes  0,2            54     28     14      0        11 -
+166    96     34       25    1    0 yes  0,2            56     14     26      0         6 -
+167    96     23        3    0    0 yes  0,2            62     31      3      0         6 -
+168    96     24       16    0    0 yes  0,2            54     26     16      0        12 -
+169    96     32       16    1    0 yes  0,2            55     24     17      0         6 -
+170    96     33        2    0    0 yes  0,2            55     39      2      0         6 -
+171    96     25       16    0    0 yes  0,2            54     26     16      0        12 -
+172    96     28       12    0    0 yes  0,2            60     23     13      0         6 -
+173    96     29        2    0    0 yes  0,2            53     41      2      0         6 -
+174    96     24       16    0    0 yes  0,2            55     25     16      0        12 -
+175    96     36        6    0    0 yes  0,2            53     37      6      0         6 -
+176    96     30        1    0    0 yes  0,2            58     37      1      0         6 -
+177    96     33       15    0    0 yes  0,2            52     29     15      0        12 -
+178    96     25        0    0    0 yes  0,2            65     31      0      0         6 -
+179    96     29        2    0    0 yes  0,2            60     34      2      0         6 -
+180    96     25       16    0    0 yes  0,2            53     27     16      0        12 -
+
+width 30: full stub trips agree with all 15 probed ordinary contacts
+width 30: anchored cycle of 5 windows, growths=[0, 0, 0, 2, 2]
+width 100: full stub trips agree with all 36 probed ordinary contacts
+width 100: anchored cycle of 12 windows, growths=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2]
+width 154: full stub trips agree with all 248 probed ordinary contacts
+width 155: full stub trips agree with all 287 probed ordinary contacts
+
+width=30, F-halt, abstract path=seed, window=110110011111001111100110101111
+  original left stub=11010, arrival=F: Result(kind='halt', steps=6, state='F', head=6, growth=0, window=None, saw_f=True)
+  trace: -6:A0 -5:B1 -4:D1 -3:A0 -2:B1 -1:D0 0:F1 1:B1 2:D0 3:F1 4:B1 5:D0 6:F0
+
+width=30, F-different, abstract path=AAAA, window=101111101110110111011011101111
+  original left stub=11010, arrival=F: Result(kind='exit', steps=3, state='E', head=-1, growth=0, window='011111101110110111011011101111', saw_f=True)
+
+width=100, F-different, abstract path=AAA, window=1101101111111111110110111110110111111011111011011111101101101111110110110110011111001111100110101111
+  original left stub=11010, arrival=F: Result(kind='exit', steps=207, state='E', head=-1, growth=0, window='1111111111111110111110110111110111011011011111011101111111101110111111111111111111001111100110101111', saw_f=True)
+
+width=100, F-halt, abstract path=AAAAAAA, window=1101100110111110111110111111111111111011111111111101111101100110111111111111111011111111100110101111
+  original left stub=11010, arrival=F: Result(kind='halt', steps=6, state='F', head=6, growth=0, window=None, saw_f=True)
+  trace: -6:A0 -5:B1 -4:D1 -3:A0 -2:B1 -1:D0 0:F1 1:B1 2:D0 3:F1 4:B1 5:D0 6:F0
+
+Whole synthetic trips for width 154, seed=1111111110111110111011011011111011111011111011011011111111111111101111101110111111111110011111011011111001101101101111110110110110011111001111100110101111
+  clean precursor 1/3:
+  A | left=11 | local=273 steps, exit, F=False | full trip=279 steps, exit, F=False | growth=0 | new prefix=111111011011011001111111
+  clean precursor 2/3:
+  A | left=11 | local=45 steps, exit, F=False | full trip=51 steps, exit, F=False | growth=0 | new prefix=111011111111111111111111
+  clean precursor 3/3:
+  A | left=11 | local=221 steps, exit, F=False | full trip=227 steps, exit, F=False | growth=0 | new prefix=011011111111111111111101
+  source after A^3: 0110111111111111111111011111111111111111011111011011111111101111111111111110111111110111111111011011111001101101101111110110110110011111001111100110101111
+  A | left=11 | local=349 steps, exit, F=False | full trip=355 steps, exit, F=False | growth=0 | new prefix=111011111111111111101101
+  B | left=110 | local=1 steps, exit, F=False | full trip=9 steps, exit, F=False | growth=0 | new prefix=111011111111111111111101
+  possible phases of a token begun to the left (separate stubs):
+  F | left=11010 | local=0 steps, halt, F=True | full trip=6 steps, halt, F=True | growth=0 | new prefix=-
+  B | left=110101 | local=1 steps, exit, F=False | full trip=15 steps, exit, F=True | growth=0 | new prefix=111011111111111111111101
+  D | left=1101011 | local=347 steps, exit, F=True | full trip=363 steps, exit, F=True | growth=0 | new prefix=111111111111111111101101
+
+Whole synthetic trips for width 155, seed=11111111110111110111011011011111011111011111011011011111111111111101111101110111111111110011111011011111001101101101111110110110110011111001111100110101111
+  clean precursor 1/9:
+  A | left=11 | local=277 steps, exit, F=False | full trip=283 steps, exit, F=False | growth=0 | new prefix=111111101101101100111111
+  clean precursor 2/9:
+  A | left=11 | local=49 steps, exit, F=False | full trip=55 steps, exit, F=False | growth=0 | new prefix=111101111111111111111111
+  clean precursor 3/9:
+  A | left=11 | local=225 steps, exit, F=False | full trip=231 steps, exit, F=False | growth=0 | new prefix=101101111111111111111110
+  clean precursor 4/9:
+  A | left=11 | local=353 steps, exit, F=False | full trip=359 steps, exit, F=False | growth=0 | new prefix=111101111111111111110110
+  clean precursor 5/9:
+  A | left=11 | local=391 steps, exit, F=False | full trip=397 steps, exit, F=False | growth=0 | new prefix=101101111111111110111110
+  clean precursor 6/9:
+  A | left=11 | local=425 steps, exit, F=False | full trip=431 steps, exit, F=False | growth=0 | new prefix=111101111111110110110110
+  clean precursor 7/9:
+  A | left=11 | local=155 steps, exit, F=False | full trip=161 steps, exit, F=False | growth=0 | new prefix=101101111110111111111110
+  clean precursor 8/9:
+  A | left=11 | local=241 steps, exit, F=False | full trip=247 steps, exit, F=False | growth=0 | new prefix=111101110110111111110110
+  clean precursor 9/9:
+  A | left=11 | local=299 steps, exit, F=False | full trip=305 steps, exit, F=False | growth=0 | new prefix=101100111110111110111111
+  source after A^9: 10110011111011111011111111111111011111011111111001101111101100110111110111110111111111111111011111111111101111101100110111111111111111011111111100110101111
+  A | left=11 | local=13 steps, exit, F=False | full trip=19 steps, exit, F=False | growth=0 | new prefix=111111111110111110111111
+  B | left=110 | local=5 steps, halt, F=True | full trip=9 steps, halt, F=True | growth=0 | new prefix=-
+  possible phases of a token begun to the left (separate stubs):
+  F | left=11010 | local=3 steps, exit, F=True | full trip=15 steps, exit, F=True | growth=0 | new prefix=011100111110111110111111
+  B | left=110101 | local=5 steps, halt, F=True | full trip=12 steps, halt, F=True | growth=0 | new prefix=-
+  D | left=1101011 | local=11 steps, exit, F=False | full trip=27 steps, exit, F=True | growth=0 | new prefix=111111111110111110111111
+
+Replayed 8033611 local transition steps.

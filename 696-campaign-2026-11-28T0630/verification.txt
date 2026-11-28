@@ -1,0 +1,31 @@
+HistoryClocks.lean
+'Holdout696.PairedClocks.foldedClocks' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.dangerousWallBalances' depends on axioms: [propext, Quot.sound]
+
+CohortCertificate.lean
+'Holdout696.PairedClocks.sourceResidenceData' depends on axioms: [propext]
+'Holdout696.PairedClocks.divisionInvertsPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.transferRestrictsPrefix' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.onlyDangerousHistory' depends on axioms: [propext]
+'Holdout696.PairedClocks.packedFoldRequiresHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.mandatoryEarlyClipGivesDoubleTail' depends on axioms: [propext]
+'Holdout696.PairedClocks.protectedExtraColumnGivesExactlyTwo' depends on axioms: [propext]
+'Holdout696.PairedClocks.noPredecessorAlternative' depends on axioms: [propext]
+
+AfterShared.lean
+'Holdout696.PairedClocks.leftClockAfterFullPasses' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.laterCutBuckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.immediateCutBucket' depends on axioms: [propext, Quot.sound]
+Inverse states across 33 packed spans: 526
+Retained packed spans, predecessor, and complete histories: [(16, -47, [((0, 1), (5, 1), (9, 1), (11, 1), (13, 4), (19, 1), (22, 2), (26, 4))])]
+Protected projections: 0b11 (13 columns), 0b011 (14 columns).
+Retreats without an older predecessor at ages 0, 5, 9: [1, 1, 2]
+Census: 40 exterior seed blocks, one straddler, 40 type-1 gaps.
+Measured exports: 0x1467 and 0x440d. Both companion words: 0x11cb.
+Ordinary non-blip folds before the current outer cut: 576713
+Packed bulk inputs ending in those folds: 0
+Packed with preceding gap 4: 0
+Singleton right sides touched: 0
+After a singleton deletion, a surviving gap of type 2: 0
+Blank replay census and independent waiting-turn scan match the recorded files.
+Fourth-segment verification passed.

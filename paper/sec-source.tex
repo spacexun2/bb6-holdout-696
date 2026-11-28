@@ -1,0 +1,112 @@
+\section{The steady right source}\label{sec:source}
+
+\Cref{thm:right} says that the right end is safe. To analyse the rest of the tape we also need to
+know what the right end \emph{feeds} into it. This section shows that, under a hypothesis on how
+trips arrive at the right end, the right end becomes a periodic source, and it locates that
+regime on the blank run by a finite computation.
+
+\paragraph{The entry hypothesis.}
+Let $M$ be the right record. On each normalised trip, fix in its starting frame the \emph{inner
+cut} $P=M-120$, the first cell of the last 121 cells, and the \emph{outer cut} $C=P-96$; recompute
+both after a trip that advances~$M$. The cells $C,\dots,P-1$ form the \emph{exterior band}.
+Hypothesis (O) on an interval of trips is the conjunction of the following
+\led{696-09}, \led{696-22}, \led{696-26}, \led{696-28}, \led{696-32}.
+\begin{enumerate}
+\item[(O1)] \emph{Clearance.} Each normalised fresh marker lies at least three cells left of the
+leftmost tracked cut, its first run of ones is ordinary, and its marker correction and any blip lie
+strictly left of that cut.
+\item[(O2)] \emph{Orientation.} At each normalised start, list the holes right of the marker up
+to and including the first hole at or right of~$P$. Every gap between consecutive listed holes has
+length $\equiv0$ or $1\pmod 3$. In particular this applies to the gaps across $P$ and across~$C$,
+and no two consecutive listed holes are two cells apart.
+\item[(O3)] \emph{Ordinary prefix.} A forward pass that turns before $P$ parses only ordinary atoms
+up to its delimiter. A forward pass that reaches $P$ parses only ordinary atoms before~$P$, and
+reads no token that starts at or before~$P$.
+\item[(O4)] \emph{Projection.} A trip that turns with both turning holes left of $C$ leaves the band
+unchanged. A trip that turns at the pair $C-1,C$ uses the fringe erasure; a trip that turns at a
+pair inside the band uses the first such pair and the stencil of \cref{lem:stencil}; and a visit
+to $P$ uses the checked inner transition.
+\end{enumerate}
+Clause (O4) is a consequence of (O1)--(O3) and \cref{lem:return}, recorded for later reference.
+After entering the last 121 cells, a visit uses the full transition table and may meet tokens
+further right, as allowed by the certified graph.
+
+By \cref{lem:forward}, (O3) determines the state in which a forward pass first reaches~$P$:
+B at the first cell of an atom, D at its second cell and A at later cells. If the first hole at or
+right of $P$ is $P+j$, entry in B therefore requires $j\not\equiv1$ and entry in D requires
+$j\not\equiv0\pmod3$. These rules apply while (O) holds. A violation of (O) does not need a token
+or an F contact: a fully ordinary trip can create a type-2 gap that violates orientation at the
+next normalised start (\cref{prop:orientation}). Hypothesis (O) is therefore part of the statement
+that remains open (\cref{sec:left}).
+
+\subsection{The right window and the exterior band}
+
+\begin{proposition}[{\led{696-09}}]\label{prop:121}
+Under (O), the windows of width 121 reached from the late seed form a graph of 19 windows that is
+closed under all 48 admitted entries. Its recurrent part is a cycle of 14 visits. Over one cycle
+the right record grows by four cells, in two visits that each cede the word $11$ to the exterior.
+\end{proposition}
+
+The table and the ceded words are kernel-checked. The restriction of entries derived from (O) is
+a written proof with finite checks.
+
+Write $L(X)=\sum_{j\ge0}z(P-1-j)X^j$ for the holes left of the cut. By \cref{lem:stencil}, a visit
+that grows the record by $g$ cells changes $L$ to $X^g\bigl((1+X^3)L+J\bigr)$, where $J$ depends
+only on the first three cells of the window. A trip that turns at a cell left of $P$ edits $L$ by
+an explicit rule.
+
+\begin{proposition}[{\led{696-22}, \led{696-32}}]\label{prop:band96}
+Join the 96 exterior cells nearest to $P$ to the 121-cell window. Starting from the projection
+read at step 9{,}224{,}817 of the blank run, the projection of this joined band under (O) has
+1{,}036 states and 1{,}145 non-stuttering edges. A rank on these states starts at 955 and strictly
+decreases along every non-stuttering edge until it reaches zero; the 35 states of rank zero are
+closed. Hence any admitted projected path with at least 955 non-stuttering moves lies in the
+closed rank-zero set, and at each subsequent active entry the nearest 95 exterior cells are
+determined by the phase of the cycle.
+\end{proposition}
+
+The closure, the rank and the bound are kernel-checked. The projection from raw trips is a written
+proof. The seed is read from a finite replay of the blank run.
+
+\subsection{The periodic source}
+
+\begin{theorem}[{\led{696-26}, \led{696-27}, \led{696-28}}]\label{thm:source}
+Start at the first growth at phase~18 after rank zero, and assume (O) on the continuation under
+consideration. Then the visible moves of the right end on that continuation form a prefix of a
+periodic sequence of period 31, with 14 active visits and 17 shallow folds in each full period. Each period grows the record by
+four cells and cedes $11$ at phase~18 and $01$ at phase~6. Trips that turn further left can delay
+visible moves but do not change their order. Write $G=\sum_{j\ge0}z(C-1-j)X^j$ for the holes left
+of the outer cut. Without the fresh-marker correction and without other edits, one period acts by
+\[
+G\;\longmapsto\;X^4(1+X^3)^{31}G+H,\qquad H=\texttt{0x20100804820000122cb4c02}.
+\]
+Each period exports exactly one endpoint of an old group across the cut, with parameters $r=4$ and
+$s=1$; its shared clock starts at $r+s=5$ and its companion's right clock at one.
+\end{theorem}
+
+Each of the 31 visible pulses, with growth $g_i$, updates $G$ to
+$X^{g_i}\bigl((1+X^3)G+J_i\bigr)+K_i$, where $J_i$ encodes the three incoming cells and $K_i$ the
+ceded packet. The 31 linear factors commute and the growths sum to four, which gives the
+multiplier; composing the same 31 updates on $G=0$ gives~$H$. The pulse count, the total growth,
+the packets, $H$, the one-bit guard that excludes extra folds and the outlet are kernel-checked.
+Their interpretation on the raw tape is a written proof with finite checks. The affine map shows
+that the exterior is driven, not free. Two inputs that agree on their first $n$ coefficients agree
+on the first $n+4k$ after $k$ uninterrupted periods \led{696-27}. On the raw tape this applies to
+the coefficients whose backward dependency region, under the shifts and exclusive-ors of the
+period, is not touched by an interposed edit or marker correction.
+
+\subsection{Location on the blank run}
+
+\begin{proposition}[Finite computation {\led{696-34}, \led{696-47}}]\label{prop:replay}
+The blank run first reaches rank zero after 1{,}402{,}979 complete trips and
+1{,}034{,}458{,}255{,}009 steps, after 898 non-stuttering moves and 433 active visits. It first
+enters the guarded steady row after 1{,}776{,}592 trips and 1{,}658{,}474{,}837{,}286 steps; at that
+point the left region contains 40 complete blocks and one block that straddles the cut. It
+completes two full source periods by step 4{,}161{,}556{,}628{,}850.
+\end{proposition}
+
+The replay uses the C\texttt{++} trip simulator of \cref{sec:repro}. It applies the ordinary
+stencil and its exact cost where the ordinary parser applies, and executes the instructions
+literally on trips that contain tokens. These identities are kernel-checked, but the long replay and
+its checkpoints are finite computations. It was continued to 12{,}000{,}000 trips and $7.56\times10^{13}$ steps without a
+halt \led{696-58}.

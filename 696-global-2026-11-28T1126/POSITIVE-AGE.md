@@ -1,0 +1,55 @@
+# #696 — Positive first left age and the two-block closure test
+
+## Scope and outcome
+
+Track three consecutive ordinary oriented bulk blocks \(P,Q,R\) with stable identities. The target is \(Q\). Its left wall lies between \(P,Q\), and its right wall between \(Q,R\). A physical gap \(1+3a\) has clock \(a\). Between effective cuts a complete sweep multiplies a word by \(U=1+X\) over \(\mathbb F_2\), and reduces both of \(Q\)'s gap clocks by one. A shared cut at \(P,Q\) erases the top coefficient of \(Q\) and opens the left clock to \(\rho+s\), using \(P\)'s old right retreat and \(Q\)'s exposed leading spacing. A cut at \(Q,R\) reanchors \(Q\) and opens the right clock to \(r+s_R\), using \(Q\)'s retreat and \(R\)'s exposed spacing. [Raw geometry](../696-campaign-2026-11-28T0015/ORIENTATION.md) · [Clock and word rules](../696-campaign-2026-11-28T0630/LINEAGE.md)
+
+The tested induction would maintain a protected discrepancy for \(Q\), or a two-wall margin ruling out gap four when \(Q\) packs. The common decrease preserves the difference of the two clocks along complete sweeps. The missing step is preservation at a cut. Even retaining the **two whole neighboring words** and the two current clock values does not determine the update needed for the other wall. Both projections below have collisions at a genuine cut. Furthermore the dangerous completion can follow two genuine right resets with unchanged clock, even though the old root had a protected discrepancy. No safety invariant was found that admits an entire reachable family and is maintained by these resets. This is the second consecutive segment without the stipulated reduction of the unbounded claim.
+
+## Smallest genuine clock pair and packed span
+
+Assume the target has a genuine previous right-reset root of clock \(B\ge2\), a following bridge right reset of clock \(C\ge2\), and then its first left cut at positive age. Both right clocks are sums of positive integer replacement distances. If \(C=2\) and a packed contact has preceding gap four, [696-62](../696-global-2026-11-28T1030/CLOCKS.md) forces exactly one left clip, at age \(a=1\), with \(\rho=s=1\), and \(n\equiv2\bmod4\) for the packed span. Indeed the available sum is \(C+1=3\), with the first age and at least one left clock positive, strictly increasing powers of two.
+
+For \(n=2\), the new root would be \(J=1\): one sweep creates \(1+X\), the left clip erases \(X\), and the terminal sweep creates the two-hole run. The bridge has \(1\le r<C\), hence \(r=1\). Its input \(W\) then satisfies \(UW=1+XJ=U\), so \(W=1\) and \(V=\nu_U(W)=0\). In the previous epoch a genuine odd root with no left cut would give \(V=B\), and a lone immediate left cut would give \(V\ge B+1\). Hence its last left clip was at positive age \(B\). The time from that clip to the new left clip is two complete passages, one at the bridge right cut and one after it. Thus its reset clock was two, its own spacing was one, and the word just before that earlier left clip was \(1+X\). This has order one at \(U\). Yet this earlier word has undergone at least two complete passages since the previous right root or since another left clip, so its order is at least two. This contradiction excludes \(n=2\) in the stable, genuine two-right-clock class. The next possible span is six. Lean checks the integer consequences and the finite word arithmetic. [Kernel file](PositiveWitness.lean)
+
+Here is the six-hole example. Both genuine right clocks are two. The old root at step 237 is \(J_{\rm old}=1+X^3+X^4=\mathtt{0x19}\); its first protected discrepancy with \(f_2\) is at coefficient 1. The old interval has one left clip, at age 1 with \((\rho_0,s_0)=(1,2)\). After its last sweep its word is \(\mathtt{0x1d}\). The bridge right cut retreats by one and its successor supplies one. Thus
+
+\[
+J=(U\cdot\mathtt{0x1d}+1)/X=\mathtt{0x13}=1+X+X^4.
+\]
+
+The new root agrees with \(f_2\) through its highest coefficient. Its left clock is one. One sweep brings the left wall to zero, and \(P\) retreats by one, so the left clip deletes the top from \(\mathtt{0x35}\) and leaves \(\mathtt{0x15}\) with left clock two. One final complete pass produces \(\mathtt{0x3f}\) and leaves left clock one and right clock zero. At step 6,474 this is a packed span six with physical left gap four. The right cut writes a singleton at \(-21\); its consumption produces a type-two gap \((-31,1)\) at step 6,903. This is a raw private execution with an initially oriented tape, no token in the checked prefix and stable neighbors through the packing contact. No F0 or blank-tape reachability is inferred. [Independent raw and atom replays](minimal_positive.py) · [Kernel checkpoints](PositiveWitness.lean)
+
+## Both two-block choices lose a determining input
+
+* **Retain \(P,Q\) and both clocks.** In the base tape and one with only an extra 1 at physical cell 10, the exact words before the bridge right cut are respectively \(P=\mathtt{0x9}\) and \(Q=\mathtt{0x1d}\) in both tapes. Their physical gaps are 7 and 1. That cut writes the same \(Q=\mathtt{0x13}\) and the same left gap four. The second hole of \(R\) is different, so the new right clocks are respectively two and three. Clock three cannot pack at gap four with a positive first clip at age one, since \(C+1=4\) cannot contain the required increasing set of at least two powers of two. The retained pair has no access to this successor spacing.
+* **Retain \(Q,R\) and both clocks.** In the base tape and one with an extra hole at physical cell \(-22\), the exact words before the positive-age left cut are respectively \(Q=\mathtt{0x35}\) and \(R=\mathtt{0x47}\) in both tapes. The gaps are 1 and 4. That cut writes the same \(Q=\mathtt{0x15}\). The omitted \(P\) retreats by one in the base tape and three in the alternate, so the new left clocks are two and four. Both later reach the same packed span six, with preceding gaps respectively four and ten. The first can expose an immediately vulnerable singleton. The second has a separated singleton at that contact.
+
+These are collisions of complete projected inputs, including exact block endpoints and clocks. They show which output is lost at each of the two boundary updates. A relation closed under every ordinary continuation and seeded with the dangerous private input cannot exclude that continuation. The examples leave open a nondeterministic inductive set restricted to configurations reachable from blank. Establishing which omitted-neighbor values actually accompany these roots is precisely the unresolved step. The previously certified consecutive source cohorts only control their prescribed early contacts. [Cohort scope](../696-campaign-2026-11-28T0630/COHORT.md)
+
+## Template residue and the requested closure criteria
+
+For a protected prefix of \(L\ge1\) coefficients let \(2^k\) be the least power of two at least \(L\). Two templates agree on this prefix exactly when their clocks agree modulo \(2^k\). The coefficient with index \(2^j\) reads the complement of the clock's bit \(j\). Conversely every inspected coefficient uses only those \(k\) low clock bits. A prefix therefore admits at most one clock residue, and the successor spacing must lie in that residue shifted by the retreat \(r\). Lean proves both implications at arbitrary prefix length. [Template residue theorem](TemplateResidue.lean)
+
+For the concrete bridge above, the new prefix extends through index 3, is \(1,1,0,0\), and admits exactly \(C\equiv2\bmod4\). With \(r=1\) this means \(s_R\equiv1\bmod4\). Both ordinary continuations have the same exact \(P,Q\). One successor exposes \(s_R=1\), in the admitted residue, and the other exposes \(s_R=2\), outside it. The left-side candidate gives no implication that the actual right-side spacing avoids that residue. The positive-age example also holds \(B=C\), so transport fails here through the right reanchoring even without a pure clock-retiming event. The older 696-69 example supplies the analogous failure for the separate no-left-clip class.
+
+| Criterion | Result |
+|---|---|
+| Initial coverage | The word-and-clock equations apply conditionally to any stable ordinary pair. No safety relation was seeded for an entire family of new cohorts, the 41 old labels, or pairs formed at an interface. The two matching real tuples below are finite checks. |
+| Closure across a reset | Clock difference is preserved by a full passage. It is not a safe closure condition across a cut. The two projections exhibit exactly which input is missing after each cut. Template residue equivalence is kernel-checked, and the raw counterexamples are also kernel-checked. |
+| Outer dependencies | A cut at \(Q,R\) reads the leading spacing from \(R\). A cut at \(P,Q\) reads the trailing run from \(P\). Imposing a copy of the proposed condition on all adjacent pairs would need a separate proof of the actual constraints between these outputs. Such an implication was not obtained. |
+| Exit obligations | The exact word and clock identities remain available whenever stable ordinary cuts continue. No new guarantee carries a pair into an immediate-first or no-left-clip epoch. The previous conditional clock filters remain the available results there. |
+
+The residue theorem is grade C in the acceptance rubric. The clock and projection obstructions are grade D. No grade A or B result was obtained.
+
+## An unedited older interval does not save this approach
+
+For comparison, in the class with **no** left clip in the preceding interval and exactly one positive-age clip in the new interval, the lexicographically smallest clock pair is \(B=2,C=4\), and the smallest span for that pair is 20. For \(C=2\), its only schedule has \(a=\rho=s=r=1\) and \(n=2m\) for odd \(m\). Write \(m=2k+1\). Its root is
+
+\[
+J=1+(X+X^4)\sum_{j=0}^{k-1}X^{4j}
+\]
+
+with the first coefficient checked by \(UJ=1+X^2+\cdots+X^{2m-2}+X^{2m-1}\). Equivalently, the least two coefficients in the \(Y=1+X\) expansion of \(1+XJ\) after its zero constant are controlled by \(n\bmod8\), giving valuation 1 for \(n\equiv2\) and 2 for \(n\equiv6\). The direct short derivation is to multiply by \(Y^3\), giving \(Y^3+X+X^n(1+X+X^2)\). The degree-4 coefficient is \(1+\binom n4\bmod2\), and if it vanishes the degree-5 coefficient is one. An unedited genuine old epoch instead requires bridge valuation \(B+1\ge3\). For \(C=3\) the required positive-first schedule is impossible because \(C+1=4\) is a single power of two. With \(B=2,C=4\), the positive-first schedule has \(a=1\), final left clock four and \(n\equiv4\bmod8\). Checking the only two smaller spans \(n=4,12\), both allowed left retreats \(1,3\) and all three bridge retreats excludes a protected old mismatch. The span-20 realization has bridge retreat one and \((\rho,s)=(1,3)\). [Clock search](find_reset.py) · [Raw witness](positive_reset.py)
+
+Two rows in the old exposure match the entire latter clock and retreat tuple with an unedited preceding epoch. Both differ from the hypothetical packing word, and neither supplies an induction. No raw replay of the exposure was extended. [Clock diagnostic](positive_census.py)

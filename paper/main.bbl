@@ -1,0 +1,77 @@
+\begin{thebibliography}{10}
+
+\bibitem{bbwiki}
+{bbchallenge community}.
+\newblock Busy beaver wiki: {BB(6)}, holdouts, and cryptids.
+\newblock \url{https://wiki.bbchallenge.org}, 2026.
+\newblock Holdout list of 30 October 2026, \texttt{BB6\_holdouts\_608.txt},
+  SHA-256 \texttt{a5229ff6\ldots556a}.
+
+\bibitem{busycoq}
+{bbchallenge contributors}.
+\newblock busycoq: {C}oq/{R}ocq proofs about {B}usy {B}eaver machines.
+\newblock \url{https://github.com/ccz181078/busycoq}, 2026.
+
+\bibitem{brady1983}
+Allen~H. Brady.
+\newblock The determination of the value of {R}ado's noncomputable function
+  $\sigma(k)$ for four-state {T}uring machines.
+\newblock {\em Mathematics of Computation}, 40(162):647--665, 1983.
+
+\bibitem{lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635, 2021.
+
+\bibitem{enan}
+Enan456.
+\newblock bbchallenge-proofs: conditional {L}ean closures of {BB(6)} holdouts.
+\newblock \url{https://github.com/Enan456/bbchallenge-proofs}, 2026.
+
+\bibitem{explorer}
+{fractal-geometry-explorer}.
+\newblock busy-beaver-explorer: analyses of {BB(6)} holdouts.
+\newblock
+  \url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer},
+  2026.
+\newblock Machine directory for \#696 at commit \texttt{51eea2e}.
+
+\bibitem{lucas1878}
+{\'E}douard Lucas.
+\newblock Th{\'e}orie des fonctions num{\'e}riques simplement p{\'e}riodiques.
+\newblock {\em American Journal of Mathematics}, 1:184--240, 289--321, 1878.
+
+\bibitem{rado1962}
+Tibor Rad{\'o}.
+\newblock On non-computable functions.
+\newblock {\em Bell System Technical Journal}, 41(3):877--884, 1962.
+
+\bibitem{deepmind2026}
+Dos Santos, Veeriah, Havrilla, Bolt, Zuzic, Singh, and Zahavy.
+\newblock At the limits of computability: Steps towards autonomous {AI}
+  discovery on the {B}usy {B}eaver frontier.
+\newblock arXiv preprint, 2026.
+\newblock arXiv:2610.22603. Companion repository
+  \url{https://github.com/google-deepmind/cryptids}, commit \texttt{2ead1fc}.
+
+\bibitem{shallit2022}
+Jeffrey Shallit.
+\newblock {\em The Logical Approach to Automatic Sequences: Exploring
+  Combinatorics on Words with {W}alnut}, volume 482 of {\em London Mathematical
+  Society Lecture Note Series}.
+\newblock Cambridge University Press, 2022.
+
+\bibitem{bb5}
+{The bbchallenge Collaboration} et~al.
+\newblock Determination of the fifth {B}usy {B}eaver value.
+\newblock In {\em Proceedings of the 58th Annual ACM Symposium on Theory of
+  Computing (STOC 2026)}, pages 565--574, 2026.
+\newblock arXiv:2509.12337.
+
+\bibitem{wolfram1983}
+Stephen Wolfram.
+\newblock Statistical mechanics of cellular automata.
+\newblock {\em Reviews of Modern Physics}, 55(3):601--644, 1983.
+
+\end{thebibliography}

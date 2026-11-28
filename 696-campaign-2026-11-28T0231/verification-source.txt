@@ -1,0 +1,30 @@
+
+696-campaign-2026-11-28T0231  SteadyFeed.lean
+'Holdout696.PairedClocks.noPhysicalFringe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.canonicalPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.sourceCutDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.entersCanonicalAfter18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.cycleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.period_opens_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.silent_periods_force_an_outer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.outgoingBlockData' depends on axioms: [propext]
+'Holdout696.PairedClocks.outletGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 8.31 s
+
+696-campaign-2026-11-28T0231  SourceOutlet.lean
+'Holdout696.PairedClocks.waitClosureClosed' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.exactlyFourPackedAtOutlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.partnerHistory' depends on axioms: [propext]
+'Holdout696.PairedClocks.departedCompanionFirstEpisodes' depends on axioms: [propext]
+Passed in 2.27 s
+
+696-campaign-2026-11-28T0231  DoubleRepairWitness.lean
+'Holdout696.PairedClocks.two_safe_repairs_can_precede_F0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed in 3.94 s
+Final source path, outlet and double-repair witness passed.
+
+696-campaign-2026-11-28T0231  RepairCongruence.lean
+'Holdout696.PairedClocks.modFour' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.lastRepairCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.repairBudget' depends on axioms: [propext, Quot.sound]
+Passed in 1.48 s

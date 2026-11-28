@@ -1,0 +1,43 @@
+\section{Computation and reproducibility}\label{sec:repro}
+
+\paragraph{Data.}
+The holdout list is the file \texttt{BB6\_holdouts\_608.txt} of 30~October~2026 from~\cite{bbwiki},
+with SHA-256
+\texttt{a5229ff6abd03dd3\allowbreak 0c59784c0d4e1465\allowbreak 754991d197878c13\allowbreak 9951860ddcab556a}.
+Indices refer to Shawn's database of 181{,}851 machines, whose compressed file has SHA-256
+\texttt{81c43b57e7fe618b\allowbreak 5b42a961d0b02837\allowbreak caebb73fd80df7e6\allowbreak 8089c78c9d81aa1f}.
+Machine \#696 is on line~2 of the list.
+
+\paragraph{Formal proofs.}
+All Lean files import only the Lean~4.34.0 standard library. They contain no \lean{sorry}
+and declare no axioms. For every theorem cited in this paper we printed its axioms. The kernel
+statements depend only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. No proof
+uses \lean{native\_decide}. The kernel checks the 510 rows of \cref{thm:right} and the 67 batches,
+with 2{,}114 returning trips in total, of \cref{lem:anchor}, using \lean{decide +kernel} on
+evaluators that are proved equal to the raw semantics. The 67-batch anchor module took 483.76
+seconds on a desktop computer. \Cref{app:artifacts} lists the hashes of all 93 Lean sources and the
+measured times of the proof modules, with their import conditions, and distinguishes rebuilding a
+module on cached dependencies from a complete build.
+
+\paragraph{Finite computations.}
+Each finite computation comes with its generating program and recorded checks. For the anchor,
+the synthetic witnesses and the sample checks of \cref{sec:machine,sec:left}, we also compare
+independently implemented executions. The long tagged replay is a bounded run of the word-parallel
+engine with a transcript and local checks; we did not repeat it with a second complete engine.
+The implementations are a raw simulator that applies the transition
+table cell by cell, an implementation of the trip transducer of \cref{sec:machine}, a C\texttt{++}
+simulator that processes ordinary trips on packed 64-bit words using \cref{lem:stencil,lem:steps}
+and executes token episodes instruction by instruction, and a raw simulator written independently
+of the other three. The long replay of \cref{sec:source} reached
+$7.56\times10^{13}$ raw-equivalent steps \led{696-58}.
+
+\paragraph{Trust boundary.}
+A reader who accepts the Lean kernel with its three standard axioms must additionally trust the
+following: the agreement of our Lean definition of the machine with the standard semantics of \cref{sec:prelim}, which we checked by inspection and did not
+formally connect to other libraries; and, for every statement labelled as a finite computation or a
+written proof, the corresponding program or argument.
+
+\paragraph{Availability.}
+The Lean sources, generators, simulators, sample checks, the ledger and the per-machine dossiers
+are available at \url{https://github.com/spacexun2/bb6-holdout-696}, release tag \texttt{v1.0}. They do not include code
+from~\cite{explorer}, which carries no licence.

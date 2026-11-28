@@ -1,0 +1,15 @@
+192 cells: exact inner 189 entries agree across all timings and smaller widths. Sets repeat at 868 plus 14 active indices after 3,848 local states.
+  Phase 5 sampled subsequence counts at powers two: [2, 4, 8, 14, 7, 3, 2, 1]
+  24,308 pair comparisons, least relative to +3 clipped at width (margin, phase, before, after): (0, 5, 11, 14)
+384 cells: exact inner 381 entries agree across all timings and smaller widths. Sets repeat at 1752 plus 14 active indices after 17,441 local states.
+  Phase 5 sampled subsequence counts at powers two: [2, 4, 8, 16, 22, 14, 4, 2]
+  105,042 pair comparisons, least relative to +3 clipped at width (margin, phase, before, after): (0, 5, 11, 14)
+768 cells: exact inner 765 entries agree across all timings and smaller widths. Sets repeat at 3530 plus 14 active indices after 61,771 local states.
+  Phase 5 sampled subsequence counts at powers two: [2, 4, 8, 16, 31, 36, 13, 4]
+  435,750 pair comparisons, least relative to +3 clipped at width (margin, phase, before, after): (0, 5, 11, 14)
+1536 cells: exact inner 1533 entries agree across all timings and smaller widths. Sets repeat at 7099 plus 14 active indices after 236,362 local states.
+  Phase 5 sampled subsequence counts at powers two: [2, 4, 8, 16, 32, 56, 54, 18]
+  1,781,640 pair comparisons, least relative to +3 clipped at width (margin, phase, before, after): (0, 5, 11, 14)
+3072 cells: exact inner 3069 entries agree across all timings and smaller widths. Sets repeat at 14253 plus 14 active indices after 948,025 local states.
+  Phase 5 sampled subsequence counts at powers two: [2, 4, 8, 16, 32, 64, 117, 81]
+  7,218,680 pair comparisons, least relative to +3 clipped at width (margin, phase, before, after): (0, 5, 11, 14)

@@ -1,0 +1,5 @@
+Raw anchor at step 48. Checked 1000 consecutive list transitions against the raw tape through raw step 732096.
+First interior double zero in that raw prefix (0 if none): 16; first one formed after the step-48 anchor: 66.
+List steps: 400000; T/T2/EO 173459/226515/26; max zone 216781.
+Crossing births: 18; EO with far part: 5; unclean far parts: 0.
+Blank-ended T2: 20512; witnessless: 5.

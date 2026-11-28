@@ -1,0 +1,50 @@
+Holdout #696 / paired reset audit / independent raw replay
+Python exit 0; wall 1.061s; simulator internal cap 60s, process cap 85s, raw cap 35000000.
+P=4, separation delta=9, initial shared age=5
+  early: wall 44 -> 50; ages (6, 4, 3); last local cuts (40, 27); middle right block (28,); outgoing gap (21, 44); 1,739 raw transitions
+    (start, first B0 step, left, turn, end) through the latest middle cut:
+    (0, 79, 0, 30, 111)
+    (111, 112, -1, -1, 114)
+    (114, 226, -2, 43, 273)
+    (273, 274, -3, -3, 276)
+    (276, 532, -4, 95, 633)
+    (633, 916, -5, 111, 1034)
+    (1034, 1035, -6, -6, 1037)
+    (1037, 1356, -7, 127, 1492)
+    (1492, 1583, -8, 40, 1633)
+    (1633, 1634, -9, -9, 1636)
+    (1636, 1700, -10, 27, 1739)
+  late: wall 44 -> 77; ages (6, 4, 12); last local cuts (27,); middle right block (28, 40); outgoing gap (21, 40); 2,091 raw transitions
+    (start, first B0 step, left, turn, end) through the latest middle cut:
+    (0, 79, 0, 30, 111)
+    (111, 112, -1, -1, 114)
+    (114, 226, -2, 43, 273)
+    (273, 274, -3, -3, 276)
+    (276, 532, -4, 95, 633)
+    (633, 916, -5, 111, 1034)
+    (1034, 1035, -6, -6, 1037)
+    (1037, 1356, -7, 127, 1492)
+    (1492, 1832, -8, 143, 1985)
+    (1985, 1986, -9, -9, 1988)
+    (1988, 2052, -10, 27, 2091)
+P=8, separation delta=9, initial shared age=9
+  early: wall 68 -> 86; ages (10, 8, 7); last local cuts (64, 39); middle right block (40,); outgoing gap (33, 68); 6,654 raw transitions
+  late: wall 68 -> 113; ages (10, 8, 16); last local cuts (39,); middle right block (40, 64); outgoing gap (33, 64); 7,586 raw transitions
+P=16, separation delta=18, initial shared age=17
+  early: wall 116 -> 158; ages (18, 16, 15); last local cuts (112, 63); middle right block (64,); outgoing gap (57, 116); 36,500 raw transitions
+  late: wall 116 -> 212; ages (18, 16, 33); last local cuts (63,); middle right block (64, 112); outgoing gap (57, 112); 39,744 raw transitions
+P=32, separation delta=9, initial shared age=33
+  early: wall 212 -> 302; ages (34, 32, 31); last local cuts (208, 111); middle right block (112,); outgoing gap (105, 212); 226,788 raw transitions
+  late: wall 212 -> 329; ages (34, 32, 40); last local cuts (111,); middle right block (112, 208); outgoing gap (105, 208); 238,616 raw transitions
+P=64, separation delta=27, initial shared age=65
+  early: wall 404 -> 590; ages (66, 64, 63); last local cuts (400, 207); middle right block (208,); outgoing gap (201, 404); 1,665,950 raw transitions
+  late: wall 404 -> 671; ages (66, 64, 90); last local cuts (207,); middle right block (208, 400); outgoing gap (201, 400); 1,712,838 raw transitions
+Verified five paired instances, 3,938,506 raw transitions in total.
+
+Kernel check of finite P=4 witnesses
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Lean exit 0; wall 5.606s.
+'Holdout696.SidecarB.same_root' depends on axioms: [propext]
+'Holdout696.SidecarB.early_folds' does not depend on any axioms
+'Holdout696.SidecarB.late_folds' does not depend on any axioms
+'Holdout696.SidecarB.marker_swap_and_singleton' depends on axioms: [propext]

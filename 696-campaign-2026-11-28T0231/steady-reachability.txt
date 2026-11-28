@@ -1,0 +1,2 @@
+Stop at 25594 349986167 raw-equivalent steps; verified cycles 0 and independent one-trip spot checks 11
+Visible moves: 352 active visits: 181 last observed rank: 584

@@ -1,0 +1,5 @@
+Ordinary non-blip folds before the current outer cut: 576713
+Packed bulk inputs ending in those folds: 0
+Packed with preceding gap 4: 0
+Singleton right sides touched: 0
+After a singleton deletion, a surviving gap of type 2: 0

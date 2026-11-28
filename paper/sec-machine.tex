@@ -1,0 +1,137 @@
+\section{The machine and its trip transducer}\label{sec:machine}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & A & B & C & D & E & F\\
+\midrule
+read 0 & \texttt{1RB} & \texttt{1LC} & \texttt{0LE} & \texttt{0RF} & \texttt{1LE} & --- \\
+read 1 & \texttt{1LB} & \texttt{0RD} & \texttt{1LA} & \texttt{1RA} & \texttt{0LA} & \texttt{0RB}\\
+\bottomrule
+\end{tabular}
+\caption{The transition table of $\TM_{696}$. An entry \texttt{1RB} writes $1$, moves right and enters~B.
+The only undefined transition is F reading~$0$.}
+\label{tab:machine}
+\end{table}
+
+The transition table is shown in \cref{tab:machine}. All results in this section are proved
+in Lean from this table alone, and all formal statements about \#696 in this paper share one
+definition of the raw semantics.
+
+\subsection{Trips}
+
+The run of $\TM_{696}$ from the blank tape decomposes into \emph{trips}. A trip begins with the
+machine in state~A on a cell $m$ that holds~$0$ and has only blank cells to its left; we call $m$
+the \emph{fresh marker}. The machine writes $1$ at $m$ and sweeps right while parsing the cells
+$m+1,m+2,\dots$ into words. The forward pass either reaches a delimiter, after which the machine
+sweeps left until it stands in state~A at $m-1$, where the next trip starts, or it reaches a fatal
+word and the machine halts.
+
+\begin{definition}[Atoms]
+Reading left to right from a cell where state B arrives, the following words are called
+\emph{atoms}: the \emph{ordinary atoms} $O_n=1^n0$ for $n\ge2$, the \emph{token} $T=101$, the
+\emph{fatal word} $100$ and the \emph{delimiter}~$0$.
+\end{definition}
+
+The words $O_n$ ($n\ge2$), $T$, $100$ and $0$ form a prefix code. Every right-infinite,
+eventually zero word read in state~B begins with exactly one of them, so the forward pass parses
+the tape deterministically up to a delimiter or a fatal word.
+
+\begin{lemma}[Forward pass {\led{696-01}, \led{696-02}}]\label{lem:forward}
+Suppose the machine is in state~B at the first cell of an unread word.
+\begin{enumerate}
+\item On $O_n$ it writes $0^{n-1}11$ and arrives in state~B at the cell after the atom, after
+$3n-3$ transitions.
+\item On $T$ it executes B1, D0, F1, writes $000$ and arrives in state~B at the next cell.
+\item On $100$ it executes B1, D0 and arrives in state~F on a~$0$, where it halts.
+\item On $0$ it executes B0, writes $1$ and enters state~C at the preceding cell. This starts
+the return.
+\end{enumerate}
+If the tape has finite support, every trip reaches a delimiter or a halt after finitely many
+atoms. Within an ordinary atom, the first visit to its first cell is in state~B, the first visit
+to its second cell is in state~D, and the first visit to each later cell, including the
+closing~$0$, is in state~A.
+\end{lemma}
+
+The return pass rewrites each atom from right to left. When the return arrives at the rightmost
+cell of an atom, the machine is in state C or~E. We write $r=1$ for C and $r=0$ for~E.
+
+\begin{lemma}[Return pass {\led{696-01}}]\label{lem:return}
+Consider a trip from a fresh marker $m$ whose forward pass parses atoms $a_1,\dots,a_k$, each
+ordinary or a token, followed by a delimiter at $d$. Then the trip completes. In physical
+left-to-right order, atom $a_i$ is replaced by
+\[
+O_2\mapsto 11r_i,\qquad
+O_n\mapsto 1^{n-3}011r_i\ (n\ge3),\qquad
+T\mapsto 11(1-r_i),
+\]
+where $r_k=1$ and, for $i<k$, $r_i=1$ exactly when $a_{i+1}=O_2$. The marker cell $m$ becomes $1$
+exactly when $k=0$ or $a_1=O_2$. The delimiter cell $d$ holds~$1$, all cells right of $d$ are
+unchanged, and the trip ends in state~A at $m-1$. Every transition of the return moves left, and
+none of them is taken in state~F.
+\end{lemma}
+
+In particular, state~F is entered only during a forward pass, at the third cell of a token or
+of a fatal word, and the machine halts exactly in the second case. Whether a trip halts is
+therefore determined by the tape \emph{at the start} of that trip.
+
+\subsection{The Rule 102 stencil}
+
+On trips without tokens, the transducer is a linear cellular automaton on holes.
+Recall that $z(p)=1-c(p)$.
+
+\begin{lemma}[Ordinary stencil {\led{696-29}}]\label{lem:stencil}
+Consider a completed trip from marker $m$ whose atoms are all ordinary, with delimiter at $d$.
+Let $z$ and $z'$ be the hole functions before and after the trip, and evaluate $z$ beyond the
+delimiter with the boundary convention $\tilde z(d)=\tilde z(d+1)=0$ and $\tilde z(d+2)=1$. Then
+\[
+z'(p)=z(p)\oplus \tilde z(p+3)\qquad(m\le p<d),
+\]
+$z'(d)=0$, and $z'(p)=z(p)$ for $p>d$. The same identity holds before the last three cells of
+any ordinary prefix of a returning trip, independently of the later atoms.
+\end{lemma}
+
+On the fully swept part of each lane, a completed ordinary trip therefore multiplies the lane
+polynomial by $U=1+X$. Near the delimiter the update has the boundary terms displayed above, and at
+the fresh marker it follows the marker rule of \cref{lem:return}. Cells right of the delimiter are
+unchanged. This is the Rule~102 behaviour observed in~\cite{explorer}. Our contribution here is a kernel proof for arbitrary raw tapes,
+including the exact boundary convention at the delimiter.
+
+\begin{lemma}[Exact step count {\led{696-33}}]\label{lem:steps}
+A completed trip whose atoms are all ordinary, with $k$ atoms and delimiter at distance $L$ from
+the marker, uses exactly $4L-1-6k$ transitions.
+\end{lemma}
+
+This formula allows a simulator to process a whole ordinary trip in one word-parallel
+operation while counting raw steps exactly (\cref{sec:repro}). It extends to trips with tokens.
+
+\begin{lemma}[{\led{696-77}}]\label{lem:stepstokens}
+A completed trip with $k$ ordinary atoms, $t$ tokens and delimiter at distance $L$ uses exactly
+$4L-1-6(k+t)$ transitions. This includes the three-step trip without atoms.
+\end{lemma}
+
+Indeed, by \cref{lem:forward} the forward pass uses $1+\sum_i(3n_i-3)+3t+1$ transitions, by
+\cref{lem:return} the return uses exactly $L$, and $L=1+\sum_i(n_i+1)+3t$.
+
+\subsection{Normalised trips}
+
+After a completed trip, the cell at $m$ either holds~$0$ or begins the word~$11$. In the first
+case the next trip has no atoms and is a three-step \emph{blip}, which writes $11$ at $m-1,m$.
+We merge a trip with the blip that may follow it into one \emph{normalised trip}. The first atom
+of every normalised trip after the first is then ordinary.
+
+\begin{lemma}[Marker motion {\led{696-24}}]\label{lem:marker}
+A completed normalised trip whose first atom is ordinary moves the fresh marker one cell left if
+that atom is $O_2$, and two cells left otherwise.
+\end{lemma}
+
+\begin{remark}[Independent checks]
+Separately from the Lean proofs, we checked \cref{lem:return,lem:stencil,lem:steps} with a Python
+implementation of the transition table, using fixed seeds: on 20{,}000 random trips with mixed
+ordinary and token atoms and random tails (outputs and marker cells), on 5{,}000 random ordinary
+trips (step counts), and on 5{,}000 further ordinary trips (all 128{,}737 cells between marker and
+delimiter for the stencil). All agreed. In addition, a raw instruction interpreter and the atom
+interpreter agree on the output, the executed step count and the F contacts at all 2{,}114 trips
+of the blank prefix used in \cref{lem:anchor}.
+\end{remark}

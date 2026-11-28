@@ -1,0 +1,123 @@
+\section{Right-boundary safety}\label{sec:right}
+
+By \cref{lem:forward}, a forward pass on the eventually blank part of the tape reaches a delimiter
+or a fatal word, and a blank reached at an atom boundary in state~B is a delimiter. The cells near
+the right record are rewritten by every trip that reaches them. This section gives a finite
+certificate that restricts, from an explicit configuration on, where a halt can occur near the
+right record.
+
+For a configuration with right record $R$, the \emph{current last $w$ cells} are the cells
+$R-w+1,\dots,R$. At the beginning of a visit we freeze the cut at the first of the current last $w$
+cells. A \emph{visit} runs from a rightward crossing of that cut to the first exit back across the
+same cut, or to a halt. The right record can grow during a visit, so the safety test below uses
+the current record at each state. A rightward crossing arrives in one of the states A, B, D or~F. An arrival in state~A always finds a~$1$ just left of the cut,
+because the only transition that moves right into A is D reading~$1$, which writes~$1$.
+
+\subsection{The ordinary cycle}
+
+Explorer~\cite{explorer} observed, by a script, that the last 100 cells of the blank run
+eventually follow a cycle of 12 windows. We first prove the cycle and determine its behaviour
+under entry in state~F.
+
+\begin{proposition}[{\led{696-05}}]\label{prop:cycle12}
+The 12 windows of width 100 in the cycle of~\cite{explorer} are closed under visits entering in
+states A, B and~D. Under an entry in state~F, the successor is the ordinary one at eight phases,
+the visit leaves to a window outside the cycle at phases 3, 5 and~11, and at phase~7 the machine
+halts after six steps, in state~F at offset~6 from the first cell of the window.
+\end{proposition}
+
+\Cref{prop:cycle12} is not enough for an unconditional statement, since F does arrive at the
+right part of the tape. We therefore enlarge the window and let every visit enter in any of the
+four admissible states.
+
+\subsection{The 119-cell certificate}
+
+Let $w$ be the following word of length 119, listed left to right in groups of ten:
+\begin{center}
+\small
+\texttt{1101111101 1011011111 1111111111 0111110111 0111111111 1100111110}\\
+\texttt{1101111100 1101101101 1111101101 1011001111 1001111100 110101111}
+\end{center}
+Read as a binary number with the leftmost cell most significant, $w$ is
+\[\texttt{0x6fb6fffefbbff9f6f9b6fdb67cf9af}.\]
+
+\begin{theorem}[Right-boundary safety {\led{696-07}}]\label{thm:right}
+Let $c$ be a configuration with right record $R$ such that the cells $R-118,\dots,R$ hold $w$,
+every cell right of $R$ holds $0$, and the head is strictly left of $R-118$. The state of $c$ and
+its tape left of $R-118$ are arbitrary. Let $c'$ be any configuration reached from $c$ in finitely
+many steps, and let $R'$ be its right record. Then:
+\begin{enumerate}
+\item $c'$ is not in state~F with its head at $R'-99$;
+\item if $c'$ is a halting configuration, its head is strictly left of $R'-105$.
+\end{enumerate}
+\end{theorem}
+
+In Lean the two conclusions are \lean{anchored\_no\_f\_at\_current100} and
+\lean{anchored\_halt\_left}. Both quantify over every finite raw continuation of~$c$. To apply them
+to a tape, we choose the representation that stores the tape through the right record and leaves
+the blanks beyond it implicit; the hypotheses then give the exact list suffix that the Lean
+statements require. Representations with explicit trailing blanks have the same raw behaviour by
+a proved equivalence.
+
+\begin{proof}[Proof outline]
+A finite generator starts from $w$ and simulates each visit to the current last 119 cells for each
+of the four admissible entry states, with the guard bit for state~A. A visit either leaves to the
+left or halts. When it leaves, it has grown the right record by $0$ or $2$, and the new last
+119 cells form a window that is added to the table. The process closes with 510 windows and
+2{,}040 edges. Of these visits, 1{,}900 leave and 140 halt, all at most 12 cells right of the
+window's left end, that is, strictly left of $R'-105$. No visit is in state~F at the first cell
+of the last 100 cells, either at the old cut or at the cut after the record has grown during the
+same visit. The generator performed 369{,}932 local raw steps.
+
+Lean checks each of the 510 rows by kernel reduction, using an evaluator that is proved equal to
+the raw semantics up to the first exit or halt. It also checks the guard bit for entries in~A.
+A composition theorem then proves the statement for all continuations. Steps left of the window
+do not change it, the record does not grow during them, and every visit either leaves into a row
+of the table or halts at a position allowed by the row. The proof does not depend on the tape left
+of the window, on the timing of visits or on which admissible state enters.
+\end{proof}
+
+\begin{remark}
+The certificate does not assert that every entry state actually occurs. It covers all four,
+including state~F, at every window. This is why no hypothesis on the left part of the tape is
+needed.
+\end{remark}
+
+\begin{remark}[Why branching and recorded halts {\led{696-08}}]
+The certificate is a graph with branching, and it records where a visit may halt instead of
+requiring that no visit halts. Two examples defeat the two direct strengthenings of the 100-cell
+certificate. From a specified seed of width 154, three chosen visits lead to a window with two
+distinct successors without state~F under different ordinary left contexts. Separately, from a
+specified seed of width 155, nine chosen visits in state~A lead to a window beginning with
+$101100$; an entry in state~B then executes B1, D0, F1, B1, D0 and reaches F reading~$0$ at
+offset~5. Both are checked in Lean. We do not know whether either sequence of choices occurs on the
+blank run, and the examples do not rule out other wider certificates.
+\end{remark}
+
+\subsection{Anchoring on the blank run}
+
+\begin{lemma}[Anchor {\led{696-78}}]\label{lem:anchor}
+After 2{,}594{,}120 steps from the blank tape, $\TM_{696}$ has not halted, it is in state~A with
+its head at $-2114$, its right record is $115$, the cells $-3,\dots,115$ hold $w$, and every cell
+right of $115$ holds~$0$.
+\end{lemma}
+
+\Cref{lem:anchor} is kernel-checked. The blank prefix consists of 2{,}114 returning trips, which
+matches the final head position; 950 of them are zero-atom three-step trips and 37 contain safe
+tokens. An untrusted generator supplies 68 boundary snapshots, including the blank start and the
+final state, with their tape words, coordinates and step counts, so that the prefix splits into 67
+batches of at most 32 trips. For each batch Lean parses each trip, applies the trip transducer of
+\cref{sec:machine} with the step count of \cref{lem:stepstokens}, and checks the result. The checks
+compose by the concatenation law of raw execution, through a representation proved equivalent to
+the raw semantics. Two independent replay interpreters agree at every trip boundary. Lean also proves that the last 100 cells of $w$ are the
+100-cell seed of~\cite{explorer}.
+
+\begin{theorem}[Right-boundary safety from the blank tape {\led{696-79}}]\label{cor:right}
+For every $n\ge0$, if the blank run of $\TM_{696}$ is defined for $2{,}594{,}120+n$ steps and
+reaches a configuration $c'$ with right record $R'$, then $c'$ is not in state~F with its head at
+$R'-99$. If moreover $c'$ is a halting configuration, its head is strictly left of $R'-105$.
+\end{theorem}
+
+In Lean these are \lean{noFAtCurrent100FromBlank} and \lean{haltLeftOfCurrent106FromBlank}. They
+are stated for the original blank-tape semantics and combine \cref{lem:anchor,thm:right}. The
+whole chain from the blank tape is checked by the kernel.

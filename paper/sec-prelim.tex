@@ -1,0 +1,46 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Machines and runs.}
+A six-state, two-symbol machine has states $Q=\{A,\dots,F\}$, symbols $\{0,1\}$ and a partial
+transition function $\delta\colon Q\times\{0,1\}\rightharpoonup \{0,1\}\times\{L,R\}\times Q$.
+A configuration $(q,h,c)$ consists of a state, an integer head position and a tape
+$c\colon\mathbb{Z}\to\{0,1\}$ with finite support. One step reads $c(h)$, writes, moves and changes
+state; the machine \emph{halts} at a configuration where $\delta(q,c(h))$ is undefined. The blank
+run starts at $(A,0,0)$. The \emph{right record} of a run prefix is the largest head position
+visited so far. Step counts in this paper count executed transitions; arriving at an undefined
+instruction is not a transition.
+
+\paragraph{Holes, lanes and Rule 102.}
+We write $z(p)=1-c(p)$ and call a cell with $z(p)=1$ a \emph{hole}. A \emph{lane} is a residue
+class of $\mathbb{Z}$ modulo~3. On a fixed lane we encode the holes of a finite interval as a
+polynomial over $\GF$, with exponents increasing to the left, and write $U=1+X$. The cellular
+automaton Rule~102 in Wolfram's numbering~\cite{wolfram1983} replaces each cell by the
+exclusive-or of itself and its right neighbour. On a lane with spacing three this is the update
+$z'(p)=z(p)\oplus z(p+3)$, that is, multiplication by $U$ on the lane polynomial. Repeated
+applications give binomial coefficients modulo~2, which Lucas' theorem~\cite{lucas1878}
+describes digit by digit.
+
+\paragraph{Formal development.}
+All formal statements were proved in Lean~4~\cite{lean4}, version 4.34.0, importing only the
+standard library. The machine semantics in our artifacts are written independently of other
+libraries. A configuration is a record with state, head, right record and two tape halves. The
+function \lean{run n c} returns \lean{some c'} if exactly $n$ defined transitions lead from $c$ to
+$c'$, and \lean{none} if an undefined instruction prevents their completion. A halting
+configuration is one with \lean{step c' = none}. The transition table is defined by pattern
+matching, and its entries agree by inspection with the string displayed in \cref{sec:intro}. We
+did not formally connect these definitions to those of~\cite{deepmind2026}.
+
+\paragraph{Verification levels.}
+We distinguish three levels of verification. Statements are recorded in the accompanying ledger
+and cited as \led{696-$k$}; \cref{app:ledger} maps each cited entry to its Lean file and level.
+\begin{description}
+\item[Kernel.] A Lean theorem whose printed axioms are among \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+\item[Written proof with finite checks.] A proof in the text, possibly with finite case analyses
+checked by a program.
+\item[Finite computation.] A statement about a specific finite run prefix or a specific finite set
+of inputs, established by a program. Such statements do not quantify over the infinite run.
+\end{description}
+Where a result combines these levels, the text and the ledger say which part has which level. We
+name independent replays where they exist, and distinguish them from checks of the output of a
+single simulator.

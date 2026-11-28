@@ -1,0 +1,55 @@
+id	location	evidence	level
+58953-02	Other holdouts, #58953	BirthImage.recreateGrowthImage; BirthImage.integrateDifferences	Kernel model inverse, written raw interpretation
+58953-03	Other holdouts, #58953	BirthImage.concreteBirthImages; finite crossings	Kernel birth images, finite crossing outcomes
+696-01	Forward and Return pass	TripTransducer.run_atom; TripTransducer.run_trip; ReturnSafety.return_never_f	Kernel
+696-02	Forward pass	TapeParse.parses_with_blanks; TapeEquiv.fresh_trip_ends; ForwardVisits.ordinary_first_a	Kernel
+696-03	One completed ordinary trip	OrdinaryObstruction.exposed; OrdinaryObstruction.two_trip_obstruction	Kernel
+696-05	The ordinary cycle	RightCycle.kernel_table; RightCycle.token_table; RightCycle.cycle_visit_a; RightCycle.danger_visit	Kernel
+696-07	Right-boundary safety	WideChecked.certified119; WideChecked.anchored_halt_left; WideChecked.anchored_no_f_at_current100	Kernel
+696-08	Why branching and recorded halts	CutWitness.split154; CutWitness.obstruction155	Kernel witnesses from specified seeds
+696-09	(O); the 121-cell graph	Oriented121.checked121; Oriented121.actual121; Oriented121.cycle121_length_and_growth; RightPackets.recurrent_packet	Kernel projection; written raw guard with checks
+696-11	Orientation and its loss	written	Written with finite checks
+696-13	Exact handoff summaries, cyclic signature	Rule102Cyclic9.cyclic_reduce; Rule102Cyclic9.solid_reduce	Kernel signature laws; written epoch interpretation
+696-18	Marker replacement	PairRaceWitness.marker_swap_and_singleton; MarkerWitness.two_passes_expose_distinct_replacements	Written family with finite checks; kernel instances
+696-19	The ordinary-entry hypothesis; Where a halt can start	FirstFEpisode.first_end_from_block; FirstFEpisode.raw_gap_two_halts_iff	Kernel
+696-20	Orientation and its loss	written; SyntheticCascade.oriented_seed_halts_after_first_merge	Written seam formula with finite checks; kernel examples
+696-22	(O); exterior band	WideBand96.everyRow96; WideBand96.rankOfSeed96; WideBand96.activePrefixAfterRank96	Kernel projection; written raw guard; finite seed
+696-24	Marker motion	LeadingMarker.normalizeLeading; LeadingMarker.markerDistance	Kernel for motion; written bulk interpretation
+696-26	(O); periodic source	SteadyFeed.noPhysicalFringe; SteadyFeed.canonicalPath; SteadyFeed.cycleData	Kernel modeled path; written raw interpretation
+696-27	Periodic source operator	SteadyFeed.cycleData; SteadyFeed.period_opens_prefix	Kernel on the model; written raw interpretation
+696-28	(O); periodic source outlet	SteadyFeed.outgoingBlockData; SourceOutlet.exactlyFourPackedAtOutlet; SourceOutlet.partnerHistory	Kernel finite outlet; written raw interpretation
+696-29	Ordinary stencil	OrdinaryStencil.ordinary_raw_stencil; OrdinaryStencil.painted_prefix_inside; OrdinaryStencil.ordinary_normalized_stencil	Kernel
+696-32	(O); exterior-band rank	Progress.rankZeroAfterMoves; Progress.rankZeroContinues	Kernel rank; written raw implication
+696-33	Exact step count	JumpLaw.ordinaryDistanceCost	Kernel
+696-34	Location on the blank run	finite	Finite
+696-35	Ordered ownership	GroupOrder.orderedCopiesReduceRuns; RawGroupCount.paintOrderedCopies; RawGroupCount.terminalErasureStrict	Kernel
+696-36	Rank decrease	RawFrontierMove.confinedReturnDropsRank; FrontierRank.frontierWalkBudget	Kernel
+696-37	No bounded run	NoBoundedRun.blankVisitsOrHalts; NoBoundedRun.infiniteBlankRunHasUnboundedRight	Kernel
+696-44	Column gain	Columns.growingAgreementGivesStability; Columns.orientationAndEntryAloneGiveNoGain	Kernel model statement and counterexample
+696-47	Location on the blank run, labels	finite	Finite
+696-50	New blocks, residence and first shared fold	CohortCertificate.sourceResidenceData; CohortCertificate.packedFoldRequiresHistory	Kernel finite model; written raw hypotheses
+696-51	New blocks, preceding regular cohort	CohortCertificate.mandatoryEarlyClipGivesDoubleTail; CohortCertificate.noPredecessorAlternative	Kernel arithmetic; written raw geometry
+696-52	New blocks, guarded continuation	CohortCertificate.protectedExtraColumnGivesExactlyTwo	Kernel protected coefficient; written raw interpretation
+696-53	New blocks, recorded waiting folds	finite	Finite
+696-55	Exact handoff summaries	Indistinguishable.firstResetSameSummary; Indistinguishable.sameSummaryDifferentNextWall	Kernel concrete pair; written family and finite checks
+696-56	New blocks, six-passage history	SixPassInverse.onlyRegularSixPassHistory; SixPassInverse.packedSixPassRequiresHistory	Kernel finite model; written raw geometry
+696-57	New blocks, older predecessor	ProtectedRetreat.earlyForcedCutData; ProtectedRetreat.soleHistoryBlockedByProtectedPredecessor	Kernel protected projection; written raw geometry
+696-58	Long replay; New blocks; Reproducibility	finite	Finite
+696-60	Protected coefficients	written	Written
+696-61	Template	RootTemplate.sweepTemplate; RootTemplate.packedTraceForcesRoot; RootTemplate.firstMismatchIsNextRetreat	Kernel coefficient laws; written tape geometry
+696-62	Binary itinerary	DyadicClock.binaryClockDigits; DyadicClock.gridOfExactDivision	Kernel arithmetic; written valuation descent
+696-63	Recursion	written	Written
+696-64	New blocks, recorded retreats	finite	Finite
+696-65	Discussion, automatic descriptions	finite; written lower-bound implication	Finite observations and written inference
+696-68	Clock-only retiming	TemplateRetime.templateRetime; TemplateRetime.discrepancyMovesOrCancels	Kernel for clock-only part
+696-69	The 3-to-7 example	ResetWitness.firstTwoRawRoots; ResetWitness.packedThenConsumed	Kernel checkpoints; written scope and finite replay
+696-70	Left region, preceding valuation	written	Written with finite checks
+696-71	Left region, exact coefficient-order test	written	Written with finite checks
+696-72	Left region, observed bridge exclusions	finite	Finite
+696-73	The positive-age 2-to-2 example	PositiveWitness.mainWitness; PositiveWitness.lostProtectedMismatch; PositiveWitness.clockTwoSchedule	Kernel checkpoints; written minimality
+696-74	Two-block projections	PositiveWitness.omittedNeighborChangesOutcome	Kernel checkpoints; written physical interpretation
+696-76	Left region, clock residue	TemplateResidue.prefixClockResidue	Kernel
+696-77	Exact count with tokens	AnchorCost.distanceCostWithTokens	Kernel
+696-78	Anchor	AnchorTripData.reached; Anchor119.blank119; BlankAnchor.blank_anchor	Kernel
+696-79	Right-boundary safety from blank	Anchor119.noFAtCurrent100FromBlank; Anchor119.haltLeftOfCurrent106FromBlank	Kernel
+696-80	Left region, singleton production and template correction	written; finite raw checks	Written and finite

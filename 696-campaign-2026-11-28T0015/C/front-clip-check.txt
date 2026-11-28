@@ -1,0 +1,16 @@
+Synthetic zeros [0, 3, 12, 15, 24, 27, 34, 37]; leading zero after shared turns = 31 (lane 1).
+Synthetic zeros [0, 3, 12, 15, 18, 24, 27, 34, 37]; leading zero after shared turns = 9 (lane 0).
+  Blank terminal mask agrees at trip 16, d=6, protected width=1, solid=True.
+  Blank terminal mask agrees at trip 26, d=4, protected width=1, solid=False.
+  Blank trace 578: step=228317, d=7, gap=4, a=-338, q=-334, neighbor rightmost=-253, turn=-253, ordinary=True.
+  Blank trace 580: step=229273, d=6, gap=1, a=-338, q=-337, neighbor rightmost=-256, turn=-338, ordinary=True.
+Blank candidate trip 589, step 236774, P=2, width=81; reset trip 580, r=3, s=3, protected width=78; first bad exponent in H=7, in gate word=7.
+  H low byte 83, required 03; reset neighbor first holes (-337, -328).
+  Blank trace 589: step=236774, d=3, gap=7, a=-347, q=-340, neighbor rightmost=-256, turn=-256, ordinary=True.
+  Blank trace 590: step=237777, d=4, gap=4, a=-347, q=-343, neighbor rightmost=-265, turn=63, ordinary=True.
+  Blank trace 592: step=239745, d=3, gap=1, a=-347, q=-346, neighbor rightmost=-265, turn=-347, ordinary=True.
+  Blank trace 593: step=240444, d=4, gap=34, a=-368, q=-334, neighbor rightmost=-265, turn=70, ordinary=True.
+Blank candidate trip 751, step 374492, P=2, width=101; reset trip 748, r=1, s=2, protected width=100; first bad exponent in H=1, in gate word=1.
+Blank candidate trip 880, step 502357, P=2, width=125; reset trip 875, r=2, s=2, protected width=124; first bad exponent in H=1, in gate word=1.
+Blank replay through trip 1050, 696752 raw transitions.
+Blank counts: [('clocks', 14), ('clocks + width', 3), ('completed guarded reset epochs', 112), ('exact template', 0), ('guarded extinctions', 0), ('mask agrees through 2P', 2), ('terminal mask vetoes', 110), ('whole protected mask agrees', 0), ('with reset provenance', 14)]

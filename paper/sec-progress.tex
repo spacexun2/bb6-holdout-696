@@ -1,0 +1,96 @@
+\section{No bounded run}\label{sec:progress}
+
+\Cref{thm:right} controls the right end of the tape, but on its own it allows a non-halting run
+whose head never again reaches the right end. This section excludes that possibility from the
+blank tape, without using \cref{lem:anchor} or any hypothesis about the left part of the tape.
+
+\begin{theorem}[{\led{696-37}}]\label{thm:nobounded}
+For every integer $K$, the blank run of $\TM_{696}$ either halts or reaches a configuration whose
+head is at a position $\ge K$.
+\end{theorem}
+
+In Lean this is the theorem \lean{blankVisitsOrHalts}. It depends only on the three standard
+axioms listed in \cref{sec:prelim}.
+
+\begin{corollary}[\lean{infiniteBlankRunHasUnboundedRight}]\label{cor:unbounded}
+If the blank run of $\TM_{696}$ does not halt, its right record is unbounded.
+\end{corollary}
+
+The proof rests on a finite rank that decreases with every trip confined to the left of~$K$.
+
+\subsection{Blocks of holes}
+
+Fix $K$, and suppose that from some normalised start onwards the head stays strictly left of $K$.
+Then every cell at or right of $K$ keeps its value. Choose a cell $s\ge K$ that holds~$0$; it
+exists because the tape has finite support. At a normalised start with fresh marker $m$, list
+the holes $m<p\le s$ in increasing order. Group maximal runs of consecutive listed holes that lie
+in the same residue class modulo~3 into \emph{blocks}. Let $m_{\mathrm{b}}\ge1$ be the number of
+blocks; the block containing $s$ is the last one. Holes inside one block can be arbitrarily far
+apart.
+
+For consecutive blocks, let the \emph{gap} be the distance from the last hole of the left block to
+the first hole of the right block, and set its \emph{flag} to $1$ if the gap is larger than~$1$
+and to $0$ otherwise. Read the $m_{\mathrm{b}}-1$ flags as a binary number $v$, with the rightmost
+flag most significant, and define
+\[
+\mathcal R=2^{m_{\mathrm{b}}}-1-v,\qquad 2^{m_{\mathrm{b}}-1}\le \mathcal R\le 2^{m_{\mathrm{b}}}-1.
+\]
+
+\begin{lemma}[Ordered ownership {\led{696-35}}]\label{lem:ownership}
+Consider a successful normalised trip whose first atom is ordinary, and track the holes up to the
+same fixed sentinel~$s$. Every hole after the trip can be attributed to an old block in its own
+residue class, in such a way that the order of blocks is preserved. In particular the number of
+blocks does not increase. If the atoms before the delimiter end with a nonempty cluster of tokens,
+the number of blocks decreases.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+By \cref{lem:return}, an ordinary atom ending at an old hole $p$ can produce new holes only at
+$p$ and $p-3$. A maximal cluster of tokens fills all its old holes, which lie in one residue class
+three cells apart, and produces at most one hole, on its last cell. Only a terminal cluster is
+necessarily a whole old block. If an ordinary atom follows the cluster, that
+hole is either absent or lies in the residue class of the following atom's hole. If the cluster
+is terminal, the hole lies at $d-1$ in the residue class of the preceding ordinary atom's hole,
+so the token block disappears. Successive ordinary holes are at least three apart, so their output
+intervals overlap in at most one cell, where the atom rule cancels the overlap. The delimiter is
+filled and the cells right of it do not change.
+\end{proof}
+
+\begin{lemma}[Rank decrease {\led{696-36}}]\label{lem:rank}
+Every successful normalised trip that stays strictly left of $K$ strictly decreases $\mathcal R$.
+Hence at most $2^{m_{\mathrm{b}}}-2$ such trips occur in succession.
+\end{lemma}
+
+\begin{proof}
+If the number of blocks decreases, then $\mathcal R$ decreases, whatever the new flags are,
+because the two intervals in the displayed bound are disjoint. Otherwise every old block survives
+as a separate block, and by \cref{lem:ownership} the trip does not end with a token cluster.
+The delimiter $d$ and the closing hole $d-1$ of the last atom are two adjacent old holes, so they
+lie in two different blocks and the flag between these blocks is~$0$. After the trip, the left
+block has its last hole at most at $d-4$, because the hole at $d-1$ is filled and the residue
+class is fixed. The right block loses the hole~$d$, which is filled, and keeps its next hole in the
+same residue class, at least three cells beyond~$d$. That flag becomes~$1$. All blocks further right are unchanged, so all more significant flags are unchanged,
+and $v$ increases. Since $\mathcal R\ge1$ and $\mathcal R\le 2^{m_{\mathrm{b}}}-1$ at the start,
+at most $2^{m_{\mathrm{b}}}-2$ decreases are possible.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:nobounded}]
+By \cref{lem:forward}, each trip from a tape with finite support halts or completes.
+If the initial three-step trip from the blank tape already reaches~$K$, we are done. Otherwise
+start at the normalised start that this trip creates, and fix $s$ and $m_{\mathrm{b}}$ there. By \cref{lem:rank}, at most $2^{m_{\mathrm{b}}}-2$ successive normalised trips are
+successful and confined to the left of $K$, so one of the first $2^{m_{\mathrm{b}}}-1$ normalised
+trips halts or reaches~$K$. The Lean proof
+builds the normalisation from raw steps on a tape padded with explicit blanks, and then transfers
+the result to the implicit blank tape. It also checks that each new right record corresponds to a
+visit of the head.
+\end{proof}
+
+\begin{remark}
+A separate test compared the macro step with the raw instructions on all $2^{18}=262{,}144$
+normalised inputs of width~21 with a fixed prefix, including inputs whose trip halts. It tests the
+formal definitions and is not used in the proof.
+\end{remark}
+
+Together, \cref{cor:right} and \cref{thm:nobounded} say the following. If the blank run does not
+halt, its right record is unbounded. Any halt at or after step 2{,}594{,}120 occurs at least 106
+cells left of its right record, during a forward pass that reads a fatal word.

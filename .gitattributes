@@ -1,0 +1,3 @@
+# Proof-source and bibliography digests are byte-level.
+*.lean -text
+*.bbl -text

@@ -1,0 +1,51 @@
+Indistinguishable
+'Holdout696.TripTransducer.run_respects_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.firstResetSameSummary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.sameSummaryDifferentNextWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SixPassInverse
+'Holdout696.PairedClocks.fullTraceCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.PairedClocks.onlyRegularSixPassHistory' depends on axioms: [propext]
+'Holdout696.PairedClocks.packedSixPassRequiresHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProtectedRetreat
+'Holdout696.PairedClocks.earlyForcedCutData' depends on axioms: [propext]
+'Holdout696.PairedClocks.projectedPath' depends on axioms: [propext, Quot.sound]
+'Holdout696.PairedClocks.soleHistoryBlockedByProtectedPredecessor' depends on axioms: [propext, Quot.sound]
+
+counterexample.py
+width=9 span=88 visible=[1032, 1033, 1034, 1035, 1004, 1006] pre-contact holes=88/56 post-contact holes=1/9
+Raw checkpoints (reset, before next right fold, after it, right record): ((685, -292), (9014, -307), (9661, -308), 218) ((697, -292), (9038, -307), (9877, -308), 218)
+width=24 span=120 visible=[1032, 1033, 1034, 1035, 1004, 1006] pre-contact holes=120/88 post-contact holes=1/9
+width=63 span=184 visible=[1032, 1033, 1034, 1035, 1004, 1006] pre-contact holes=184/152 post-contact holes=1/9
+width=129 span=328 visible=[1032, 1033, 1034, 1035, 1004, 1006] pre-contact holes=328/296 post-contact holes=1/9
+
+six_pass_inverse.py
+Regular-cohort inverse states: 704
+Six-pass inverse candidates at ages 0, 3, 5 before imposing birth: [24, 4, 0]
+Packed spans admitting the regular birth: [(16, [(-8, [((6, 1), (8, 1), (13, 1), (15, 3), (19, 2), (23, 1), (26, 4), (32, 2))])])]
+
+finite_cohorts.py
+Action 21: 345 words, 25,666 word/endpoint pairs.
+Action 25: 1,744 words, 125,094 word/endpoint pairs.
+Action 30: 13,276 words, 908,008 word/endpoint pairs.
+Action 31: 19,930 words, 1,349,825 word/endpoint pairs.
+Action 38: 0 words, 0 word/endpoint pairs.
+
+summarize.py
+Replay end: (12000000, 75591826694092, 87, 273, 8)
+Old stock: 41/41 still separate at 25 audited checkpoints. Deletes: 0. Merges: 0.
+new-1: 269 recorded edits including birth, 112 exterior right folds, 111 against tagged new neighbors, max observed edit span 86, first strict repeat None.
+new-2: 199 recorded edits including birth, 81 exterior right folds, 80 against tagged new neighbors, max observed edit span 36, first strict repeat None.
+new-3: 150 recorded edits including birth, 63 exterior right folds, 62 against tagged new neighbors, max observed edit span 53, first strict repeat None.
+new-4: 115 recorded edits including birth, 46 exterior right folds, 45 against tagged new neighbors, max observed edit span 36, first strict repeat None.
+new-5: 80 recorded edits including birth, 28 exterior right folds, 27 against tagged new neighbors, max observed edit span 41, first strict repeat None.
+new-6: 54 recorded edits including birth, 20 exterior right folds, 19 against tagged new neighbors, max observed edit span 15, first strict repeat None.
+new-7: 34 recorded edits including birth, 8 exterior right folds, 7 against tagged new neighbors, max observed edit span 23, first strict repeat None.
+new-8: 15 recorded edits including birth, 1 exterior right folds, 0 against tagged new neighbors, max observed edit span 16, first strict repeat None.
+First inter-cohort retreats and spacings: [('new-1', 3, 4), ('new-2', 2, 4), ('new-3', 2, 4), ('new-4', 2, 4), ('new-5', 2, 4), ('new-6', 2, 4), ('new-7', 2, 4)]
+All logged exterior real pair handoffs: 351
+Strong projection (distinct, repetitions, observed branching states): (351, 0, 0)
+Coarse projection (distinct, repetitions, observed branching states): (297, 54, 38)
+
+Fifth-segment verification passed.

@@ -1,0 +1,226 @@
+\section{The left region}\label{sec:left}
+
+By \cref{cor:right,thm:nobounded}, a halt of the blank run at or after step 2{,}594{,}120 lies at
+least 106 cells left of its right record. This section describes how a halt would have to arise
+there, proves an exact arithmetic law for the main mechanism, and states what remains open.
+
+\subsection{Where a halt can start}
+
+A \emph{gap-two entry} is an arrival of a forward pass in state~B at a cell that lies between two
+consecutive holes of the input word two cells apart. Here the input word is the tape at the start
+of the trip, and the old marker counts as a hole. By \cref{lem:forward}, every F episode starts
+at such an entry and reaches its first F two transitions later.
+
+\begin{lemma}[{\led{696-19}}]\label{lem:firstF}
+Consider a gap-two entry, and the block of holes that begins with the hole just right of it.
+Suppose this block begins with $k$ successive spacings of three. Then the F episode ends by
+reading~$0$ in state~F, by taking B0, or by taking D1, after respectively $3k$, $3k+2$ or $3k+3$
+transitions from its first~F. It ends in state~F on a~$0$, that is, the machine halts, exactly
+when the whole block is packed, with consecutive holes three cells apart, and the next hole after
+the block is at distance one.
+\end{lemma}
+
+The lemma is kernel-checked. In atom terms it says that the halting words are $T^k100$, read
+starting at a gap-two entry. The open question for $\TM_{696}$ is therefore:
+
+\begin{description}
+\item[(R)] On the blank run, no gap-two entry is followed by a packed block whose next hole is at
+distance one.
+\end{description}
+
+Statement (R) is equivalent to non-halting, so it is not a weaker problem. The preceding
+sections locate where a violation can occur. At or after step 2{,}594{,}120 it lies at least 106
+cells left of the right record, the run keeps returning to the right end, and under (O) the right
+end feeds the left region by the explicit periodic source of \cref{thm:source}.
+
+\subsection{Orientation and how it can be lost}
+
+Holes in one residue class modulo~3 that are consecutive in the left region form a \emph{block}.
+A gap between consecutive holes has length $\equiv0$, $1$ or $2 \pmod 3$; we call gaps between
+blocks of \emph{type}~1 or~2 accordingly. A type-1 gap of length $1+3b$ has \emph{clock}~$b$. A
+region is \emph{oriented} if all its gaps between blocks are of type~1, as in clause (O2).
+A fully swept, unclipped pair of neighbouring blocks in the bulk keeps the right endpoint of its
+left block and moves the left endpoint of its right block three cells left \led{696-11}. An
+inter-block gap therefore keeps its residue class and shrinks by three while such passes continue.
+A type-1 gap never reaches length two, so it produces no gap-two entry. A type-2 gap of length
+$2+3t$ reaches length two after $t$ such passes, if they occur.
+
+\begin{proposition}[{\led{696-11}, \led{696-20}}]\label{prop:orientation}
+Consider an ordinary oriented region in which all affected blocks are tracked. A trip creates a
+type-2 gap exactly when it turns at two adjacent holes $q$ and $q+1$, the hole $q+1$ forms a block
+by itself, and the trip deletes this block while the block ending at $q$ survives. If the
+surviving block's endpoint retreats from $q$ to $q-3r$ and the next block starts at $q+2+3s$, with
+$s\ge0$, the new gap has length $2+3(r+s)$.
+\end{proposition}
+
+This is a written proof with finite checks. When the tracked region grows with a moving cut,
+the gaps that newly enter it need their own interface check. To keep the region oriented, one has
+to exclude such deletions, and hence to understand how single-hole blocks arise.
+
+In the ordinary region, a single hole can be left as a whole block in three local ways
+\led{696-80}. A packed block in the bulk can be cut at its right end, behind a preceding gap of any
+length. A block of two holes can be cut at its left end. And at the leading edge, the fresh-marker
+correction can suppress the shifted first hole of the first block. Unclipped multiplication
+by~$U$ keeps distinct extremal holes and never turns a block into a single hole. With stable walls,
+a surviving left neighbour cannot immediately consume a single hole produced in these ways, with
+one exception: a packed block in the bulk that meets its right wall behind a preceding gap of
+length four leaves the new single hole directly next to its left neighbour. We call such a packed
+block a \emph{dangerous preparation}, and the route below concentrates on it. The leading edge, the interface with the source, and singletons created by
+token writes need separate hypotheses.
+
+\subsection{An exact law for the next right retreat}
+
+Fix a block in an oriented ordinary interval between two consecutive contacts with its right wall,
+during which its neighbouring blocks stay the same, and no token or fresh-marker correction writes
+into it. Write its holes as a lane polynomial with exponents increasing to the left, so that the
+constant term is the rightmost hole. Let $J$ be this polynomial just after the first right contact,
+and let $B$ be the clock of the wall, so that exactly $B$ complete passes of the block occur before
+the next right contact. Between them, the block may suffer any number of \emph{left cuts}. A left
+cut erases the current highest monomial of the block and exposes the next existing hole. It inserts
+no monomial and does not change the right end.
+
+\begin{lemma}[{\led{696-60}}]\label{lem:protect}
+In this interval the degree of the block just before each left cut is strictly larger than just
+before the previous one, and the first is at least $\deg J$. Hence no left cut changes the
+coefficients of exponents below $\deg J$.
+\end{lemma}
+
+This is a written argument from the clock arithmetic. Define
+\[
+f_B=\sum_{i\ge0,\ i\,\&\,B=0}X^i\ \in\GF[[X]],
+\]
+where $\&$ is bitwise conjunction. By Kummer's theorem, $\binom{B+i}{i}$ is odd exactly when
+$i\mathbin{\&}B=0$, so $f_B=(1+X)^{-(B+1)}=U^{-(B+1)}$.
+
+\begin{theorem}[Template {\led{696-61}}]\label{thm:template}
+Suppose $J$ and $f_B$ first differ in the coefficient of $X^j$ with $j<\deg J$. Then at the next
+right contact the block has holes at lane indices $0,\dots,j-1$ and none at~$j$, so its next right
+retreat is exactly~$j$. This holds for every number and timing of left cuts in the interval. If,
+in addition, the gap preceding the block at that contact has length four, then the block extends
+beyond index~$j$ and is not packed there.
+\end{theorem}
+
+\begin{proof}
+Write $E=J+f_B$, so that $E\equiv X^j\pmod{X^{j+1}}$. After $B$ passes and the left cuts, the word
+is $U^BJ+G$, where every monomial of $G$ has exponent at least $\deg J>j$ by
+\cref{lem:protect}, because multiplication by $U$ does not lower exponents. Now
+$U^BJ=U^Bf_B+U^BE=U^{-1}+U^BE$, where $U^{-1}=\sum_{i\ge0}X^i$, and $U^BE\equiv X^j\pmod{X^{j+1}}$.
+Hence the word agrees with $1+X+\dots+X^{j-1}$ modulo $X^{j+1}$, which gives the retreat.
+
+For the last claim we bound the degree of the block at the contact. Without a left cut it is
+$\deg J+B$. Otherwise let $d$ be the degree just before the last left cut, let $s$ be the lane
+spacing from the erased top hole to the next hole, and let $r\ge1$ be the retreat of the left
+neighbour at that cut. After the cut the preceding gap has clock $r+s$, and each pass lowers it by
+one, so a gap of length four, which has clock one, is reached after $r+s-1$ passes. The degree at
+the contact is therefore $d-s+(r+s-1)=d+r-1\ge d\ge\deg J>j$, using \cref{lem:protect}. So
+coefficient $j$ is a missing hole strictly inside the block.
+\end{proof}
+
+Without the hypothesis on the preceding gap the last claim fails. Left cuts can shorten the block
+until index $j$ lies beyond its left end. In an example found during review, a block with
+$J=1+X+X^2+X^3+X^4$ and $B=2$ has $j=2$; after a left cut at positive age it meets its right wall
+at step~520 as the packed block $\{24,27\}$ with preceding gap~25, and the return at step~639
+leaves the single hole~21, a retreat of exactly two lane positions. Two independent raw simulators
+reproduce this run \led{696-80}.
+
+The coefficient statements, including the template identity, injectivity of $U$ on every finite
+prefix and arbitrary edits above the protected prefix, are kernel-checked. The reading on the tape,
+\cref{lem:protect} and the degree bound are written arguments. Separately, an independent program
+checked the identity for $B<300$ and the coefficient statement on 20{,}000 random instances with
+random edits above the protected prefix (\cref{sec:repro}).
+
+Consequently a dangerous preparation at the next right wall requires $J\equiv f_B$ on all
+coefficients below $\deg J$, whatever the left cuts are. If no left cut occurs, or the first left
+cut happens after at least one pass, it also requires agreement in the top coefficient. Two further
+statements constrain the remaining cases.
+
+\begin{proposition}[Binary itinerary {\led{696-62}}]\label{prop:itinerary}
+Suppose a dangerous preparation follows, $J$ is the root of a genuine right reset, and the first
+left cut in the interval happens after at least one pass. Then the waiting time until the first
+left cut and the clocks of all subsequent left walls are strictly increasing powers of two whose
+sum is $B+1$. The lowest set bit of each left retreat equals the preceding summand.
+\end{proposition}
+
+So the binary digits of $B+1$ determine the number, ages and clocks of all left cuts in a
+dangerous interval. If no left cut occurs, $B+1$ is a power of two. If the first left cut happens
+at age zero, the edited root is even, and the same descent leaves only a strict initial part of
+this itinerary. The descent through the $U$-adic valuation is a written proof; the grid
+division and the uniqueness of the binary decomposition are kernel-checked.
+
+\begin{proposition}[Recursion {\led{696-63}}]\label{prop:recursion}
+Let $E=J+f_B$, let the left cuts in the interval have ages $a_i$ and positions $d_i$, and let $r$
+be the next right retreat. Then the root at the next right contact is
+\[
+J_{\mathrm{next}}=X^{-r}\Bigl(U^{B+1}E+\sum_iU^{B+1-a_i}X^{d_i}\Bigr),
+\]
+and the next clock is $r+s_{\mathrm{next}}$, where $s_{\mathrm{next}}$ is read from the right
+neighbour.
+\end{proposition}
+
+Templates for different clocks are rigid in the following sense. If $2^k$ is the least power of
+two that is at least $L$, then $f_B$ and $f_C$ agree in their first $L$ coefficients exactly when
+$B\equiv C\pmod{2^k}$ \led{696-76}. Hence a protected prefix of length $L$ that matches some
+template determines the dangerous clock modulo $2^k$. This is kernel-checked.
+
+A further necessary condition links a dangerous preparation to the preceding right contact. Let
+$W$ be the word just before the right cut that produced $J$, and let $r$ be the retreat of that cut.
+Then $UW=1+X^rJ$. If the next right contact is assumed to be a dangerous preparation, its span and
+left-cut itinerary determine the $U$-adic valuation that $W$ must have, while the actual preceding
+interval gives the valuation exactly or bounds it from below \led{696-70}, \led{696-71}. This is a
+written proof. On the recorded prefix the comparison excludes 10{,}274 of the 12{,}792 contacts that
+pass the clock conditions, and the remaining 2{,}518 already fail the template \led{696-72}.
+
+\begin{remark}
+\Cref{thm:template} cannot be upgraded to a statement about all oriented tapes. The synthetic pair
+of \cref{thm:handoff} contains a root that matches the template with an age-zero left cut and
+leads to a packed block. Any proof of (R) along these lines has to show that reachable roots keep
+a deviation from the template.
+\end{remark}
+
+\subsection{New blocks and finite evidence}
+
+For blocks exported by the steady source, the first contacts are controlled under explicit
+hypotheses. For a regular cohort under the canonical source, with the stated guards on its
+predecessor's endpoint and survival, no dangerous preparation occurs at its seven residence cuts.
+When the predecessor is the preceding regular cohort, a separate analysis of mandatory cuts
+excludes the only modelled candidate at the first shared fold, of span~16. A further exclusion
+covers six passages of a two-cohort history with a prescribed first reset and a surviving older
+neighbour \led{696-50}--\led{696-52}, \led{696-56}, \led{696-57}. Hypothesis (O) alone does not
+supply these guards. The statements combine kernel-checked tables of modelled paths with written
+raw geometry.
+
+On the blank run we observed the following, as finite computations. All 41 blocks present when the
+steady regime begins survive as separate blocks through 12{,}000{,}000 trips and
+$7.56\times10^{13}$ steps \led{696-58}. In two source periods, among 576{,}713 ordinary folds other
+than blips whose two contact holes lie strictly left of the outer cut, no packed block in the bulk
+meets a wall and no single-hole block is touched \led{696-53}. In $2^{21}$ trips from the guarded
+anchor, all 931{,}345 recorded right retreats of tracked bulk blocks agree with the retreat law of
+\cref{thm:template}, and all 12{,}792 contacts that pass one of the three branch-specific clock
+tests fail the template \led{696-64}.
+
+\subsection{What remains}\label{subsec:remaining}
+
+One sufficient route to (R) along this section is to show, for the blank run after the steady
+start:
+\begin{enumerate}
+\item no dangerous preparation occurs at any applicable reachable contact. The template law and
+the clock and valuation conditions above exclude it wherever their hypotheses hold. A deviation
+from the template is not preserved automatically: a right contact that changes the clock can
+cancel it (\cref{thm:retime}), so this step needs a constraint on the clocks that neighbouring
+blocks actually supply;
+\item the same across changes of neighbouring blocks, in particular when a neighbour is deleted or
+merged, and for single holes that are already present;
+\item the same for blocks that interact with the fresh marker at the left end of the tape and with
+the interface to the source;
+\item a safe continuation after every F episode that resolves safely, since such an episode leaves
+the ordinary regime;
+\item hypothesis (O) at the right end, including its clearance and interface clauses.
+\end{enumerate}
+\Cref{prop:recursion} expresses the next root through the current deviation, but it still depends
+on the actual neighbouring words. It is not an autonomous arithmetic recurrence, and we do not
+claim a reduction of (R) to a problem about integers. Our attempts at item~1 produced the necessary
+conditions above and the synthetic tapes of \cref{thm:retime,thm:pairwitness,prop:thirdblock}. In
+these tapes, the clock a block receives at its next contact depends on blocks beyond its immediate
+neighbours. A proof that uses a projection onto one block or onto two neighbouring blocks must
+therefore either restrict which of these tapes occur on the blank run, or show that every
+successor the projection allows is safe. We leave (R) open.

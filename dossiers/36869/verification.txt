@@ -1,0 +1,23 @@
+python -B -X utf8 rounds.py --rounds 128 --length 8 --leading 13
+Raw round 9 anchor 5848 16 xLLLLOLLLILILILOOIOII
+round 9: tokens=21, depth=0, demand=1, death=17
+  raw return 13964 18
+round 10: tokens=25, depth=5, demand=4, death=21
+  raw return 32138 20
+round 11: tokens=29, depth=5, demand=3, death=24
+  raw return 69822 22
+round 12: tokens=33, depth=6, demand=26, death=32
+  raw return 147822 24
+round 13: tokens=36, depth=6, demand=3, death=31
+round 128: tokens=496, depth=64, demand=4, death=299
+real-orbit height violations after round 40 0
+synthetic two clean visits 72064 height violations 0 None
+synthetic one clean visit 4802 first next-round failure ('x', 'xOI')
+python -B -X utf8 check_heights.py
+Round fronts for 10..128: one-step cuts 31062 two-step cuts 30072
+Synthetic clean rounds 46815 cuts satisfying signed bound 645864
+Exact-front family with two adjacent thresholds: checked m=2..64, three periodic tail lengths
+Constructed threshold tape LLxOLIOOIOI one visit Visit(word='LLILLOOjIOI', death=None)
+python -B -X utf8 check_potential.py
+Exhaustive finite fuel upper bounds: 9841 clean words, both modes
+Fuel bound certifies 119 of 120 finite rounds; loose exceptions: [(9, Fraction(149, 128))] worst ratio at k >= 13: 153/2048

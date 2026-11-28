@@ -1,0 +1,55 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What a proof of (R) would need.}
+The obstructions of \cref{sec:obstructions} all point the same way. Bounded windows, exact
+summaries of a block and its endpoints, and a block's deviation from its template each admit
+synthetic tapes on which the induction step fails. In every case the missing information is
+\emph{where the neighbouring blocks came from}: the clocks they will supply at the next wall and
+the interior bits of the words they export. A proof of (R) therefore seems to need an invariant on
+reachable tapes that constrains chains of neighbouring blocks, for instance a description of all
+roots and clocks that the steady source and its descendants can produce.
+\Cref{thm:template,prop:recursion} give the exact algebra such a description would have to
+respect. By \cref{prop:thirdblock}, a fixed projection onto two neighbouring blocks, with their
+exact words and clocks, does not determine the next clock on all admissible tapes. A proof could
+retain more blocks, or show that every admissible successor of a coarser projected state is safe.
+The examples identify the missing data for the two resets that we tested.
+
+\paragraph{Automatic descriptions.}
+The Rule~102 dynamics and the template $(1+X)^{-(B+1)}$ suggest that the space-time diagram of
+$\TM_{696}$ might be $2$-automatic, which would make (R) decidable in principle by tools such as
+Walnut~\cite{shallit2022}. For this, a $2$-automatic presentation would have to include the head, the state and the
+symbol read, in an effective encoding of coordinates; the existence of a fatal contact could then
+be expressed in first-order form. We do not establish such a presentation, and our finite data do
+not support a small automaton. For each of five recorded observables of the left-region folds, the
+decimations through depth~13 give 16{,}383 distinct length-256 prefixes in the first $2^{21}$ trips
+after the guarded anchor \led{696-65}. This bounds from below the $2$-kernel of any infinite
+extension of that observable. It does not rule out an automatic description in other
+coordinates.
+
+\paragraph{Relation to cryptids.}
+We have not reduced the halting problem of $\TM_{696}$ to a known open problem, and we do not
+claim that it is a cryptid. Its mechanism differs from the Collatz-type holdouts: a linear cellular
+automaton over $\GF$ on each residue lane, driven by an explicit periodic source and coupled
+through moving walls. The template law makes the coupling arithmetic, but the recursion of
+\cref{prop:recursion} still reads the actual neighbouring words. An autonomous arithmetic recurrence
+for the sequence of right retreats would be a natural next target. The work of~\cite{deepmind2026} studies halting reductions and their classification. Our
+obstructions instead concern specific deterministic update rules and proposed tape summaries, and
+we have no autonomous arithmetic reduction for $\TM_{696}$.
+
+\paragraph{Lessons for deciders.}
+Two features of the right-boundary certificate may be useful beyond this machine. First, the
+certificate is a graph with branching that records the positions of possible halts instead of
+forbidding them, which lets it accept arbitrary entry states. Second, the rank argument of
+\cref{sec:progress} proves global progress, that is, unbounded right record or a halt, from a
+purely combinatorial count of residue blocks. Both are cheap to check and might apply to other
+holdouts whose tape is organised in residue classes.
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item Prove or refute (R) for $\TM_{696}$.
+\item Prove (O) from the blank tape, or find the first trip that violates it.
+\item Find an invariant on chains of neighbouring blocks that is preserved by resets and excludes
+the retimings of \cref{thm:retime,thm:pairwitness}. Decide whether a bounded number of
+neighbours suffices.
+\item Decide whether the sequence of right retreats satisfies an autonomous recurrence.
+\end{enumerate}

@@ -1,0 +1,30 @@
+# Fixed-modulus obstruction and tape certificates
+
+Use the domain $x\ge10$ and the map $F$ in the [dossier](../README.md). Suppose $S$ contains 10, excludes all terminal powers $2^t$ in the domain, and is closed under every defined $F$ from $S$.
+
+## All fixed moduli
+
+Assume that membership in $S$ above some threshold depends on reduction modulo $m=2^a q$, $q$ odd. Repeated safe returns strictly increase, so $S$ contains arbitrarily large integers and contains a full tail of some joint residue class. Maintain such a pair of conditions
+$$
+x\equiv r\pmod{2^e},\qquad x\equiv s\pmod q,\qquad 0\le e\le a .
+$$
+
+If $e>0$ and $r$ is odd, $F(x)=(3x+1)/2$ leaves $e-1$ binary digits fixed, and a fixed residue modulo $q$. If $r\ne0$ is even, the guard fixes $v=\nu_2(r)<e$. The allowed $u=x/2^v$ form a progression of step $q2^{e-v}$. For their outputs $A_vu+B_v$, we have $\nu_2(A_v)<v$. At $v=1,2$ the valuations are 0 and 1. At odd $v\ge3$ it is 1. At higher even $v$ it is $v-j$ for a divide-by-three exit with internal valuation $j\ge2$, and $v-1$ otherwise. Indeed $M=2^{v-1}u+b$, with total displacement $b$ and the exit determined by $v$ alone. For a division exit, the coefficient is $2^{v-j}(7\cdot2^{j-1}+1)/3$, with odd quotient.
+
+The output progression retains $e-v+\nu_2(A_v)<e$ binary digits. Its step contains $q$ and its odd multiplier is invertible modulo the remaining powers of two. It therefore visits every residue modulo $m$ consistent with the weakened conditions, with arbitrarily large representatives. Ultimate periodicity supplies the full tail of the weakened class. For $r=0,\ e=1,2$, select inputs with exact valuation $v=e$. The output is odd with a fixed residue modulo $2^e$, so the odd branch reduces $e$ next. For $r=0,\ e\ge3$, select the smallest odd $v\ge e$. Its output for odd $u\ge3$ retains just two binary digits, $3\bmod4$. Repeating gives a full tail of one class modulo $q$.
+
+Let $q=3^c d$ with $3\nmid d$. Starting from a full class modulo $q$, selecting odd inputs and making one return yields $f(s)=(3s+1)/2\bmod q$. Selecting valuation 1 and following it with one odd return yields $g(s)=(9s+2)/4\bmod q$. Their input progressions have steps $2q,4q$. Their respective output steps $3q,9q$ force full tails by ultimate periodicity. Project the included full classes to $d$. On this finite projection $f,g$ are permutations, so closure under them gives closure under their inverses. The composite $f^2 g^{-1}$ is translation by $3/4$, which generates every residue modulo $d$.
+
+Apply $f$ another $c$ times to classes representing all these residues. The resulting classes are $-1\bmod 3^c$, since $f(s)+1=3(s+1)/2$, and still cover every residue modulo $d$. For $c>0$, $2^{3^{c-1}}\equiv-1\pmod{3^c}$ by induction by cubing from $c=1$, so arbitrarily large powers of two satisfy the accepted condition. For $c=0$ the condition is vacuous. Both contradict exclusion of the terminal family.
+
+At modulus $23040=2^9\cdot45$, the executable example forces the full class $17\bmod45$, containing $2^{81}$. The argument uses closure on constructed inputs. It makes no assertion that the actual orbit reaches this power.
+
+## Standard FAR and additive WFAR
+
+A one-step closed language contains blank, includes the successor of each accepted configuration whenever its transition is defined, and excludes C0. It therefore contains $P(6)$, is closed across each finite safe return, and excludes every $P(2^t-4)$ that leads to C0. Its restriction to these checkpoints would satisfy the three hypotheses above.
+
+- **Regular tape languages and standard FAR.** Spell the finite tape with a head and state marker, modulo exterior zero padding. At $P(n)$ only the repetition count of a fixed pair varies. A finite automaton repeatedly applies the same pair transition, making acceptance ultimately periodic in $n$. Existential exterior zero padding can be absorbed by regular left and right quotients, and padding-invariant acceptance can use the shortest spelling. In the standard FAR presentation with a backwards-closed rejection language, its complement gives the forward-closed accepted language. [FAR, BB(5) paper §§4.2 and 4.6](https://arxiv.org/html/2509.12337v2#S4.SS6)
+- **Additive WFAR and MITM-WFAR.** Two deterministic automata read the tape halves from outside toward the head, with fixed integer edge weights added along the runs. Standard exterior zeros leave state and weight unchanged. On the varying side of $P(n)$ the reader sees a repeated fixed pair and any fixed adjustment at the head. Fix a position on the eventual state cycle under this pair. Terminal states are then fixed, and weight is an affine function of the number of complete cycles. Membership of the weight in any interval, possibly unbounded, is eventually constant. Finite unions preserve this. Hence the restriction to $P(n)$ is ultimately periodic at every finite automaton size and weight range. [WFAR, BB(5) paper §4.7](https://arxiv.org/html/2509.12337v2#S4.SS7) · [MITM-WFAR full certificate](https://github.com/Iijil1/MITMWFAR/blob/6ccb83268f5ae62f9bbc5fbc38c24239a371ba40/README.md#full-certificate)
+- **Blind additive counters with terminal semilinear tests.** With the same tape spelling and padding convention, compress each full read of one pair to a labelled edge carrying its total counter increments. The set of admissible edge sequences is regular, even for nondeterministic finite control. Its Parikh image is semilinear. Take the linear image giving repetition count and counter totals, intersect with the semilinear test for each terminal state, and project to repetition count. A one-dimensional semilinear set is ultimately periodic. The argument requires no counter guards during the read.
+
+These obstructions apply to both tables via the shared normalized returns and terminal family. They leave open binary-digit automata for $x$, adaptive precision, intermediate counter tests and certificates with different closure obligations. In particular the proof gives no blank-tape halting decision.

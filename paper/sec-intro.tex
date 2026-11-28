@@ -1,0 +1,85 @@
+\section{Introduction}\label{sec:intro}
+
+The Busy Beaver function $\mathrm{BB}(n)$ is the maximum number of steps that a halting $n$-state,
+two-symbol Turing machine takes from the blank tape~\cite{rado1962}. We follow the bbchallenge
+convention, which counts the halting step. The values are known for $n\le 5$, with
+$\mathrm{BB}(4)=107$ and $\mathrm{BB}(5)=47{,}176{,}870$. Brady reported the four-state value and
+treated the remaining four-state holdouts by inspecting their traces~\cite{brady1983}. The
+bbchallenge collaboration proved the five-state value in Coq, together with the four-state
+enumeration~\cite{bb5}. Step counts in our own statements count only defined transitions, up to
+the arrival at an undefined instruction.
+For six states the enumeration of machines in tree normal form leaves a residue of
+\emph{holdouts}: machines that neither halt within the simulated horizon nor fall to any of the
+automated non-halting deciders. We use the community list of 30~October~2026, which has 608
+entries~\cite{bbwiki}. Each entry is a zero-based index into Shawn Ligocki's database of
+181{,}851 machines, and we refer to holdouts by this index. The count 608 belongs to this snapshot;
+it is not a count of the undecided equivalence classes.
+
+Some holdouts are \emph{cryptids}: their halting problem is equivalent to an open
+question of Collatz type, the best known being Antihydra~\cite{bbwiki}. Recent large-scale efforts,
+including an autonomous pipeline that formalises Collatz-like reductions in
+Lean~\cite{deepmind2026}, systematic per-machine analyses~\cite{explorer},
+conditional closures~\cite{enan} and the community proof library~\cite{busycoq}, have shrunk the
+list and classified much of what remains. Several of these analyses describe long-range
+dependencies in particular holdouts. In this paper we prove that specific window and summary
+abstractions fail for one of them.
+
+\paragraph{The machine.}
+This paper is about holdout \#696,
+\[
+\TM_{696}=\texttt{1RB1LB\_1LC0RD\_0LE1LA\_0RF1RA\_1LE0LA\_---0RB},
+\]
+which halts exactly when it reads $0$ in state~F. Its behaviour was analysed in detail in the
+public notes of~\cite{explorer}. There, the ordinary part of each sweep updates every third cell by
+the Rule~102 cellular automaton, successive uninterrupted updates are described by binomial
+coefficients modulo two, and the last 100 cells of the simulated run eventually follow a cycle of
+12 windows, verified by a script. In the raw machine a halt needs an isolated~$1$ reached in
+state~B, together with the further conditions of \cref{lem:firstF}. The halting question was left
+open.
+
+\paragraph{Contributions.}
+We give independent, machine-checked proofs of the following statements, together with
+clearly separated finite computations. Section~\ref{sec:prelim} fixes the verification levels used
+throughout.
+\begin{enumerate}
+\item \emph{Trip transducer.} A complete description of one left-to-right sweep and its return as
+an atom transducer, its exact Rule~102 stencil, and an exact step count
+(\cref{sec:machine}).
+\item \emph{Right-boundary safety.} From an explicit 119-cell configuration, no continuation places
+state~F at the first cell of the current last 100 cells, and every halt lies strictly left of the
+current last 106 cells (\cref{thm:right}). The configuration occurs on the blank run at step
+2{,}594{,}120, so the statement holds for the blank run from that step on, with a kernel-checked
+proof from the blank tape (\cref{cor:right}).
+\item \emph{No bounded run.} From the blank tape, for every integer cut the machine either halts or
+reaches that cut (\cref{thm:nobounded}). In particular a non-halting run has an unbounded right
+record. The proof uses a new well-founded rank on residue blocks.
+\item \emph{The steady source.} Under an explicit entry hypothesis, every projected path of the
+right end with at least 955 non-stuttering moves has reached a closed rank-zero set. From the first
+later growth at phase~18, if it is reached while the hypothesis holds, the visible moves follow a
+fixed cycle of period~31 for as long as they continue, and each full period acts on the rest of the
+tape by an explicit affine map (\cref{thm:source}). A finite replay of the blank run reaches
+these two milestones after 1{,}034{,}458{,}255{,}009 and 1{,}658{,}474{,}837{,}286 steps.
+\item \emph{The left region.} An exact characterisation of the halting F episodes
+(\cref{lem:firstF}), and a retreat law: in a stable ordinary interval, if the word of a block first
+differs from the power series $(1+X)^{-(B+1)}$ strictly below its top coefficient, where $B$ is the
+clock of its right wall, then the next right retreat equals the index of that difference, and with
+a preceding gap of four the block is not packed (\cref{thm:template}). This turns one case of the
+remaining statement into an arithmetic condition on the binary digits of $B+1$.
+\item \emph{Obstructions.} An infinite family of tapes on which a completed ordinary trip is
+followed by a halt (\cref{thm:ordinaryfamily}), and pairs of tapes that agree on exact summaries of
+the exported words, where the next contact packs behind a gap of four and leaves a single hole in
+one tape and leaves nine holes in the other (\cref{thm:handoff}), and tapes
+on which two neighbouring blocks agree exactly, clocks included, but receive different clocks
+because a third block differs (\cref{prop:thirdblock}). All of these are constructed tapes that
+satisfy the local hypotheses; we do not show that they occur on the blank run. They show that a
+proof of the remaining statement must use more information than these summaries carry, or must
+restrict which tapes are reachable. We record related obstructions for three other holdouts
+(\cref{sec:obstructions}).
+\end{enumerate}
+
+\paragraph{What is not proved.}
+We do not decide whether $\TM_{696}$ halts. The remaining statement (R) of \cref{sec:left} is
+equivalent to non-halting. Our results restrict where and in what form a violation of (R) could
+occur, and our obstruction results show that several summary-based inductions cannot prove (R)
+without further information about reachable tapes. We therefore state (R) as open rather than
+attempting further case analysis.

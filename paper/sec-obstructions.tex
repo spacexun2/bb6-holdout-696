@@ -1,0 +1,225 @@
+\section{Obstructions to local certificates}\label{sec:obstructions}
+
+The remaining statement (\cref{sec:left}) asks that no forward pass ever parses a fatal word in
+the bulk of the tape. Most non-halting proofs for small machines are \emph{local certificates}:
+an inductive invariant that inspects a bounded or otherwise coarse description of the tape.
+This section shows that several natural descriptions of the tape of $\TM_{696}$ cannot carry such
+an induction on their own. Some results exhibit an input whose next trip halts. Others exhibit
+inputs that agree on a description but continue differently.
+
+The configurations constructed here are \emph{synthetic}. Each satisfies the hypotheses stated for
+its construction, which are local conditions taken from \cref{sec:machine,sec:left}, but we do not
+claim that it occurs on the blank run. The results therefore do not say that
+$\TM_{696}$ halts. They say that a proof of non-halting must use information that the
+corresponding description discards.
+
+\subsection{Summaries and certificates}
+
+\begin{definition}
+Let $\mathcal C$ be a set of configurations with a successor relation $\to$, for example
+consecutive normalised trips, and let $c_0\in\mathcal C$. A \emph{summary} is a map
+$\sigma\colon\mathcal C\to\Sigma$. A \emph{$\sigma$-certificate} for $c_0$ is a set
+$S\subseteq\Sigma$ with $\sigma(c_0)\in S$ such that every $c\in\mathcal C$ with $\sigma(c)\in S$
+is non-halting and all its successors $c'$ satisfy $\sigma(c')\in S$.
+\end{definition}
+
+A $\sigma$-certificate proves by induction that $c_0$ never halts. The following two observations
+are immediate, but they separate two strengths of obstruction.
+
+\begin{lemma}[Halting witness]\label{lem:haltwitness}
+If $c\in\mathcal C$ has $\sigma(c)=\sigma(c_0)$ and a halting configuration is reachable from $c$
+within $\mathcal C$, then no $\sigma$-certificate for $c_0$ exists.
+\end{lemma}
+
+\begin{lemma}[Splitting witness]\label{lem:splitwitness}
+Let $\Pi$ be a property of configurations. If $c,d\in\mathcal C$ have $\sigma(c)=\sigma(d)$ but
+successors $c'$, $d'$ with $\Pi(c')$ and $\neg\Pi(d')$, then no argument that derives $\Pi$ of
+the successor from $\sigma$ alone is valid on $\mathcal C$.
+\end{lemma}
+
+A splitting witness is weaker. It shows that one natural step of a proof cannot be carried out
+from the summary, without producing a halt. Two questions remain separate from both lemmas:
+whether the witnesses occur on the blank run, and whether a certificate that accepts several safe
+successors of one summary could avoid them.
+
+\subsection{One completed ordinary trip is not inductive}
+
+\begin{theorem}[{\led{696-03}}]\label{thm:ordinaryfamily}
+For all $m,k\ge0$, every list $\rho$ of ordinary atoms and every tail $\tau$, consider a fresh
+marker followed by
+\[
+(O_2)^{m+1}\;O_4\;(O_5)^k\;O_3\;\rho\;0\;\tau .
+\]
+The first trip completes and is ordinary. The next trip halts, after $2k+1$ reads of~$1$ in
+state~F.
+\end{theorem}
+
+The proof is in Lean and quantifies over all parameters and tails. The second trip starts with an
+ordinary run of length $3(m+1)$, followed by the word $(101)^{2k+1}100$. By
+\cref{lem:haltwitness}, any invariant that only asserts ``the previous trip was ordinary and
+completed'' fails. The parameters show more. The halt can be arbitrarily far from the marker and
+the token chain that precedes it can be arbitrarily long. So no window of fixed width at the
+marker decides the next trip. Conversely, for a token chain that starts inside the region painted
+by an ordinary trip, the atom rule of \cref{lem:return} gives the initiating $O_4$, and the chain
+halts only through the pattern $O_4(O_5)^kO_3$ of the older tape. The leading edge and the right
+boundary follow separate paint rules.
+
+\subsection{Exact handoff summaries do not decide the next contact}
+
+In the steady regime, the right source exports new hole blocks into the left region, and the
+induction of \cref{sec:left} follows each block through its first contacts with its neighbours.
+A natural summary records, at such a contact, the source row, both neighbouring blocks, the exact
+span and number of holes of the tracked word, its gaps, its nine endpoint bits at each end, and
+its cyclic signature, which is the lane polynomial modulo $X^9-1$ \led{696-13}.
+
+\begin{theorem}[{\led{696-55}}]\label{thm:handoff}
+There are two synthetic tapes, both starting with the actual steady source and its fixed
+companion, that agree on all of the data above, with span 87, 23 holes, gaps $1$ and $19$, and
+equal nine-bit endpoint masks at both ends and equal cyclic masks. Each undergoes an immediate left
+cut followed by the same six visible source pulses, and both reach a right contact at the same
+position, with a preceding gap of four. In one the contacted word is a packed span of 88 holes
+and the contact leaves one hole. In the other the contacted word has 56 holes and the contact
+leaves nine.
+\end{theorem}
+
+Lean compares the specified raw checkpoints of both executions, through a representation proved
+equivalent to the raw semantics, at both reset points and both contacts.
+
+A separate construction extends this to every fixed endpoint width. Perturb the tracked word by
+$X^jU(1+X^9)$ at two interior positions~$j$. Modulo $X^9-1$ this term is zero, so the cyclic
+signature is unchanged. Placed strictly inside the word, it changes no inspected endpoint bit.
+The two positions are chosen so that one perturbation removes two holes and the other adds two,
+and the degree and both clocks stay exact. Six passes multiply the perturbation by $U^6$, which is
+injective on $\GF[X]$, so the two words still differ at the contact. The general family is a
+written construction. We checked it on the raw machine for endpoint widths 9, 24, 63 and 129.
+
+By \cref{lem:splitwitness}, no step that decides from these data whether the contact is a dangerous
+preparation is
+valid on all tapes that satisfy these hypotheses. A proof has to track interior bits of the exported words, or show that
+the perturbed words are not reachable.
+
+\subsection{Template deviations are not inductive}
+
+By \cref{thm:template}, a deviation of the current root from its template strictly below the top
+coefficient excludes a dangerous preparation at the next right contact. The natural induction would
+show that a deviation, once present, is passed on to the next root. It is not, even without left
+cuts or changes of neighbours.
+
+\begin{proposition}[{\led{696-68}}]\label{prop:retime}
+If $k$ is the lowest binary place in which two clocks $B\ne B'$ differ, then $f_B$ and $f_{B'}$ first differ in
+the coefficient of $X^{2^k}$. Consequently, for a fixed word and anchor, changing only the
+comparison clock from $B$ to $B'$ moves a first mismatch at index $j\ne2^k$ to $\min(j,2^k)$ and
+cancels a first mismatch at index $j=2^k$.
+\end{proposition}
+
+\begin{theorem}[{\led{696-69}}]\label{thm:retime}
+There is an oriented synthetic tape on which a block has a protected template deviation, makes a
+right retreat of four, and continues with clock $7$ instead of $3$, with no left cut and no change
+of neighbours in either interval. The deviation is lost. At the next right contact the block is
+packed with 24 holes and a preceding gap of four. That contact leaves a single hole, and the next
+trip deletes it while its left neighbour survives, creating a type-2 gap of length 122.
+\end{theorem}
+
+Lean checks five raw checkpoints of this run, at steps 397, 4{,}837, 27{,}303, 27{,}589 and
+27{,}686, by kernel reduction through a representation proved equivalent to the raw semantics. We
+replayed the same checkpoints with an independent raw simulator. In this run the right cut changes
+the clock and also re-anchors the word, dividing it by $X^4$, so the example is not an instance of
+\cref{prop:retime} alone. The new root is exactly $1+X^8+X^{16}$, which agrees with $f_7$ on its
+whole span. The example shows that a protected deviation at one root does not guarantee a
+deviation at the next root, so the clocks that the neighbouring blocks will supply have to enter
+the induction. Whether this tape is reachable from the blank tape is not known.
+
+\subsection{Pairs of neighbouring blocks are not autonomous}
+
+The retiming of \cref{thm:retime} needs no left cut. The next result shows that the loss of a
+deviation also occurs in the branch with a left cut after at least one pass, already for the
+smallest clocks, and that recording two neighbouring blocks exactly does not prevent it.
+
+\begin{theorem}[{\led{696-73}}]\label{thm:pairwitness}
+There is an oriented synthetic tape on which two consecutive right clocks of a block are both~$2$.
+The root changes from \texttt{0x19}, whose first protected mismatch with $f_2$ is at index~1, to
+\texttt{0x13}, which agrees with $f_2$ on its whole span. After a left cut at age one, measured from the second right root, with
+retreat and replacement spacing both one, the block meets its right wall packed with six holes and
+a preceding gap of four. The resulting single-hole block is deleted, and a type-2 gap of length 32
+appears at step 6{,}903.
+\end{theorem}
+
+\begin{proposition}[{\led{696-74}}]\label{prop:thirdblock}
+Let $P,Q,R$ be consecutive blocks.
+\begin{enumerate}
+\item The same exact words of $P$ and $Q$ and the same two clocks before a reset can lead to new
+right clocks $2$ and $3$, depending only on the position of the replacement hole of~$R$.
+\item The same exact words of $Q$ and $R$ and the same clocks before a left cut can lead to left
+clocks $2$ and $4$, depending only on the retreat of~$P$, and then to equal packed words with
+preceding gaps four and ten.
+\end{enumerate}
+\end{proposition}
+
+Lean checks all raw checkpoints of both statements by kernel reduction. We replayed the thirteen
+checkpoints of the three tapes involved with an independent raw simulator. The minimality of the
+clock pair in \cref{thm:pairwitness} is a written argument that assumes stable ordinary histories
+and two genuine right clocks. In the sense of \cref{lem:splitwitness}, a projection onto the exact
+words of two neighbouring blocks and both clocks does not determine the next clock on all
+admissible tapes. A proof could keep more blocks, use a projection all of whose admissible
+successors are safe, or show that the blank run excludes these tapes. We do not know whether a
+bounded number of neighbours suffices.
+
+\subsection{Marker replacement and column gain}
+
+\begin{proposition}[{\led{696-18}}]\label{prop:marker}
+For every prescribed number of endpoint holes, there are two oriented synthetic tapes with the
+same tracked pair, the same clocks, the same exterior span, valuation at $1+X$, endpoint run
+lengths, first spacing and cyclic signature. After two full passes their first exterior marker
+replacements occur at different distances. One continuation then deletes an interior singleton
+block, and the other preserves it.
+\end{proposition}
+
+The family for arbitrary endpoint widths is a written construction, checked by raw replay at four
+parameter pairs. Lean checks a separate concrete pair and one instance of the larger construction.
+
+A different route would show that the left tape becomes eventually periodic column by column.
+Lean proves that this follows from a uniform gain: if the agreement widths of consecutive
+same-phase profiles, measured from a common start, grow by at least three at every step, then each
+fixed depth eventually agrees between successive samples of that phase \led{696-44}. The same file
+gives a projected example of width~26 in which two oriented phase-5 inputs with no visible pair at
+entry violate the gain on an admissible path. So the modelled orientation and entry conditions
+alone do not give it.
+
+\subsection{The same pattern in other holdouts}
+
+We met the same kind of obstruction on three further holdouts during the triage that led to
+this study. We record them briefly; details are in the accompanying dossiers.
+
+\paragraph{\#58953.} The holdout
+\[\texttt{1RB0LE\_1RC1RB\_1RD0RA\_0RE---\_1LF1LA\_1LA1LF}\]
+grows its tape by parity sweeps.
+In an independent parity model, Lean proves that every nonempty legal far word has a predecessor
+obtained by two adjacent-XOR differences \led{58953-02}. Two synthetic turns that agree on the
+length, end letters, weight and prefix of the swept zone produce clean far words with equal weight
+and leading zeros. In the list crossing model one leaves after five steps and the other reaches an
+undefined transition \led{58953-03}. An undefined transition of the list model is not a halt of
+the raw machine. The images are kernel-checked; the outcomes are finite computations.
+
+\paragraph{\#55875.} For
+\[\texttt{1RB0RF\_0LC1RE\_---1LD\_1LE0LB\_0RF0LD\_1RD1RA},\]
+the blank-tape halting question is equivalent to whether an explicit integer iteration from~10
+reaches a power of two. The power-of-two family already appears in~\cite{explorer}, and
+\cite{busycoq} proves that the machine halts from the blank tape exactly when a reflected
+representative does (TM494). Our derivation of the iteration is in the dossier. We prove, by a written argument, that no ultimately periodic set of integers $x\ge10$ contains
+10, excludes the terminal powers of two and is closed under all defined returns. This obstructs
+standard FAR certificates, and additive WFAR certificates~\cite{bb5} with the usual padding
+convention and an interval or finite union of intervals as the test at each terminal state
+pair.
+
+\paragraph{\#36869.} For
+\[\texttt{1RB0LE\_0LC0RA\_1LE0RD\_0RB---\_0LF0LD\_1LA0LF},\]
+a conditional non-halting theorem of~\cite{explorer} needs a bound on the
+fuel used at each round. We prove that the front alternates after clean rounds, and that across two clean rounds the height
+does not decrease at any common cut of the round words. We construct tapes with a front of this
+form and a periodic remote tail for which the fuel bound fails by one. The front and a periodic
+tail together therefore do not imply the required bound.
+
+These examples show different ways in which an abstraction can lose a constraint that a
+non-halting proof needs: a projected crossing can be undefined, a modular closure can be forced to
+accept a terminal input, and an exact front with a periodic tail need not bound the fuel. They are
+obstructions to the particular abstractions described above. We do not claim a general theorem.
