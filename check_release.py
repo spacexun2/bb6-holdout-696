@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 TEXT = {".bbl", ".bib", ".cpp", ".inc", ".js", ".json", ".lean", ".log",
-        ".md", ".py", ".tex", ".tsv", ".txt", ""}
+        ".md", ".py", ".sha256", ".tex", ".tsv", ".txt", ""}
 HOST = re.compile("|".join((
     r"[A-Za-z]:[/\\]Users[/\\]",
     r"(?<![\w])[DE]:[/\\]",
@@ -92,13 +92,37 @@ def manifest(errors):
         if name in expected:
             errors.append(f"Duplicate manifest path: {name}")
         expected[name] = "".join(fields[-2:])
+    note_sources = ROOT / "notes" / "lean"
     actual = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in payload_files() if p.suffix == ".lean"}
+              for p in payload_files() if p.suffix == ".lean" and not p.is_relative_to(note_sources)}
     if len(expected) != 93 or len(actual) != 93:
         errors.append(f"Expected 93 Lean files, appendix has {len(expected)}, disk has {len(actual)}")
     for name in sorted(set(expected) | set(actual)):
         if expected.get(name) != actual.get(name):
             errors.append(f"Lean SHA-256 mismatch or missing manifest entry: {name}")
+    return len(actual)
+
+
+def note_manifest(errors):
+    table = ROOT / "notes" / "lean.sha256"
+    folder = table.parent / "lean"
+    if not table.is_file():
+        errors.append("Missing supplemental Lean manifest: notes/lean.sha256")
+        return 0
+    expected = {}
+    for line in table.read_text(encoding="ascii").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  (lean/[\w./-]+\.lean)", line)
+        if not match or match[2] in expected:
+            errors.append(f"Invalid supplemental Lean manifest row: {line}")
+            continue
+        expected[match[2]] = match[1]
+    actual = {p.relative_to(table.parent).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in folder.rglob("*.lean")}
+    if not expected:
+        errors.append("The supplemental Lean manifest is empty.")
+    for name in sorted(set(expected) | set(actual)):
+        if expected.get(name) != actual.get(name):
+            errors.append(f"Supplemental Lean SHA-256 mismatch or missing path: {name}")
     return len(actual)
 
 
@@ -155,8 +179,9 @@ def scan(errors, require_pdf):
                     public_text(f"{label} page {page.number + 1}", page.get_text(), errors)
     root_pdf = ROOT / "bb6-holdout-696.pdf"
     built_pdf = ROOT / "paper" / "build" / "main.pdf"
-    if set(pdf) != {root_pdf, built_pdf}:
-        errors.append("Expected bb6-holdout-696.pdf and paper/build/main.pdf.")
+    note_pdf = ROOT / "bb6-holdout-research-note.pdf"
+    if set(pdf) != {root_pdf, built_pdf, note_pdf}:
+        errors.append("Expected the two main-paper copies and bb6-holdout-research-note.pdf.")
     elif root_pdf.read_bytes() != built_pdf.read_bytes():
         errors.append("The repository-root PDF differs from the built paper.")
     return text_count, link_count, pdf_pages
@@ -168,15 +193,17 @@ def main():
     args = parser.parse_args()
     errors = []
     lean_files = manifest(errors)
+    note_files = note_manifest(errors)
     texts, links, pages = scan(errors, args.pdf)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         print(f"Release verification failed: {len(errors)} errors.", file=sys.stderr)
         return 1
     print(f"Lean hashes: {lean_files}/{lean_files} match paper/app-artifacts.tex.")
+    print(f"Supplemental Lean hashes: {note_files}/{note_files} match notes/lean.sha256.")
     print(f"Relative links: {links} resolved.")
     print(f"Forbidden text: 0 matches across {texts} files.")
-    print("PDF copies: byte-identical.")
+    print("Main paper PDF copies: byte-identical.")
     if pages:
         print(f"PDF: {pages} pages checked, 0 forbidden matches.")
     else:

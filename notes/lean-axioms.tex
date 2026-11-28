@@ -1,0 +1,25 @@
+\small
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.265\linewidth}>{\raggedright\arraybackslash}p{.405\linewidth}cc@{}}
+\toprule Case & File & Declaration(s) & Axioms & Level \\
+\midrule\endhead
+\machine{696} & \files{Anchor119.lean} & \files{blank119}\newline \files{noFAtCurrent100FromBlank}\newline \files{haltLeftOfCurrent106FromBlank} & P, C, Q & 1 \\
+\machine{696} & \files{NoBoundedRun.lean} & \files{blankVisitsOrHalts}\newline \files{infiniteBlankRunHasUnboundedRight} & P, C, Q & 1 \\
+\machine{696} & \files{RootTemplate.lean} & \files{sweepTemplate}\newline \files{firstMismatchIsNextRetreat} & P, C, Q & 1 \\
+\machine{696} & \files{Indistinguishable.lean} & \files{sameSummaryDifferentNextWall} & P, C, Q & 1 \\
+\machine{696} & \files{ResetWitness.lean} & \files{packedThenConsumed} & P & 1 \\
+\machine{38215} & \files{38215/}\allowbreak\files{Anchor120207.lean} & \files{blankReachesExit}\newline \files{blankPhaseHandoff} & P, C, Q & 1 \\
+\machine{38215} & \files{38215/}\allowbreak\files{Branch.lean} & \files{phaseBranch} & P, C, Q & 1 \\
+\machine{38215} & \files{38215/}\allowbreak\files{Counter.lean} & \files{incrementBase4} & P, C, Q & 1 \\
+\machine{38215} & \files{38215/}\allowbreak\files{Calls.lean} & \files{frameEight} & P, C, Q & 1 \\
+\machine{130046} & \files{130046/}\allowbreak\files{TileKernel.lean} & \files{blankAnchor}\newline \files{primitiveTiles} & P, C, Q & 1 \\
+\machine{74449} & \files{74449/}\allowbreak\files{WidthGuard.lean} & \files{noDFA} & P, C, Q & 1 \\
+\machine{74449} & \files{74449/}\allowbreak\files{WidthPromise.lean} & \files{noDFAOnWide} & P, C, Q & 1 \\
+\machine{74449} & \files{74449/}\allowbreak\files{Arithmetic.lean} & \files{twoWithWidth}\newline \files{twoWithSlot}\newline \files{zeroForcesTooNarrow}\newline \files{nestedDefectDistance} & P, Q & 1 \\
+R02 & \files{R02/}\allowbreak\files{SparseCountdown.lean} & \files{sparseCountdown} & P, Q & 1 \\
+R02 & \files{R02/}\allowbreak\files{ClockAccounting.lean} & \files{beforeCut} & P, Q & 1 \\
+R02 & \files{R02/}\allowbreak\files{ClockAccounting.lean} & \files{twoClockRange} & P, C, Q & 1 \\
+R02 & \files{R02/}\allowbreak\files{TailLadder.lean} & \files{contact}\newline \files{noEarlierF}\newline \files{cutType} & P, Q & 1 \\
+\machine{121010} & \files{121010/}\allowbreak\files{Composition.lean} & \files{advance_sound}\newline \files{prepend} & P, C, Q & 1 \\
+\bottomrule
+\end{longtable}
+\normalsize P = \texttt{propext}, C = \texttt{Classical.choice}, Q = \texttt{Quot.sound}.

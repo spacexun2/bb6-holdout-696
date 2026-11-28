@@ -1,0 +1,654 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+
+\newcommand{\machine}[1]{\mbox{\#\,#1}}
+\pdfstringdefDisableCommands{\def\machine#1{\# #1}}
+\hypersetup{pdftitle={Reductions and Obstructions in Five BB(6) Case Studies},pdfauthor={Xiang Qiu}}
+\newcommand{\ttname}[1]{\texttt{#1}}
+\newcommand{\state}[1]{\mathsf{#1}}
+\newcommand{\grade}[2]{\paragraph{Grade #1.} #2}
+\newcommand{\scope}[3]{%
+  \smallskip\noindent\textit{Scope.} #1\par
+  \noindent\textit{Source of hypotheses.} #2\par
+  \noindent\textit{Discharged obligation.} #3\par\smallskip}
+\newcommand{\files}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setcounter{secnumdepth}{2}
+
+\title{Reductions and Obstructions in Five BB(6) Case Studies\\
+       \large A Research Note}
+\author{Xiang Qiu\\{\small Independent researcher}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record the current proof obligations for five Busy Beaver research lines,
+covering six blank-tape starts. For \machine{696} we summarize existing
+machine-checked right-boundary safety and global progress. For \machine{38215},
+\machine{130046}, \machine{74449} and the paired R02 orbits we give local
+reductions, precise failures of proposed induction steps, and their evidence.
+The R02 stage evaluator passes reserved-phase checks and generates further
+exact finite traces. The halting status of every blank start studied here remains
+open in this work. A separate feasibility study credits the reported
+\machine{121010} halt to Raza and Reus and estimates the cost of checking it.
+\end{abstract}
+
+\section{Scope and evidence}
+
+Numbers prefixed by \(\#\) are indices in the Ligocki BB(6) database
+\cite{ligocki,holdouts}. The R02 case groups \machine{29824} and
+\machine{37401} by their transition table after renaming. Their blank initial
+states remain distinct. \machine{130046} also belongs to the same unpointed
+table family after reflection and relabelling, with a different initial state
+\cite{explorerCurrent}. We keep it separate because the proof uses a different
+interface. A transition is \emph{defined} if the scanned state and symbol have
+an instruction. A computed finite prefix certifies only the behavior examined
+by its execution model.
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Case & Open proof obligation in the chosen reduction \\
+\midrule
+\machine{696} & Exclude a reachable packed block with a one-cell following
+hole gap after gap-two entry. \\
+\machine{38215} & Generate guarded handoff words from the blank orbit and keep
+their call frames valid through a first nonreturn. \\
+\machine{130046} & Preserve a guard for the two incoming requests across
+rounds, including the relevant post-carry digits. \\
+\machine{74449} & Move all live markers through chart changes and restart a
+general outer phase in a safe family. \\
+R02 & Derive the selected bits and first nonreturn from a reachable entry
+family, then prove safe re-entry into that family. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+Evidence levels distinguish Lean kernel checking (1), a formal assertion
+with native evaluation (2), a written argument (3), and finite computation
+(4). Grades distinguish a closed anchored proof (A), complete exclusion
+on a nontrivial class proved to recur beyond a bounded replay (B), partial
+evidence (C), and a counterexample to a stated candidate (D).
+
+\clearpage
+\section{\machine{696}: bounds at the right edge and a bulk obligation}
+
+The companion paper \cite{qiu696} proves a kernel-checked checkpoint from the
+blank tape at step \AnchorStep. Its right suffix of \WindowWidth\ cells and
+the location of the head satisfy the continuation certificate. At any
+subsequent defined time, the head cannot be in F on the first cell of the
+current last \SafeCell. If the machine halts at such a time, the halt lies
+strictly to the left of the current last \HaltOffset. Independently, from the
+blank tape either the machine halts or it reaches every given right cut. In
+particular an infinite blank run has an unbounded right record. These are
+level~1 results, \ttname{696-37} and \ttname{696-78--79} in the paper ledger.
+
+\grade{C}{The guarded projection and the bulk dynamics give a precise target
+for completing the decision.}
+\scope{The right-boundary and progress theorems start from blank. The periodic
+right projection assumes the ordinary-entry guard.}
+{The finite checkpoint is proved in the kernel. The guard at the projection
+boundary is a separate hypothesis.}
+{Any unresolved halt is outside the protected right-boundary region.
+Local regularity of the right projection need not be proved again within its
+guard.}
+
+A residue block is represented by a word of hole bits. A full protected sweep
+multiplies its series by \(1+X\) over \(\mathbb F_2\). For a fixed wall clock
+\(B\), the matching template is \(f_B=(1+X)^{-(B+1)}\). The first protected
+mismatch determines the next retreat between stable ordinary contacts. The
+non-packing conclusion uses a preceding gap of four at the contact. The
+written word-to-tape argument and the coefficient identities have different
+verification levels. The former is level~3 and the relevant formal identities
+are level~1. The exact statements and their dependencies are in
+\ttname{696-60--61}, \ttname{696-68} and \ttname{696-80}.
+
+\grade{D}{The tested local summaries leave a required transition ambiguous.}
+A pair with the same recorded end data and the same measured intervening
+pulses can disagree on whether the block at the next wall is packed. A second
+construction shows that changing the next available clock can erase a
+previous mismatch. The underlying examples are synthetic configurations,
+not shown reachable from the blank tape. The consequences apply to the
+specified projections and to their induction step, with kernel-checked
+local witnesses and written arguments for the associated families. They
+leave open a set of reachable tapes on which a projection is sufficient.
+
+\paragraph{Remaining statement.}
+On the blank run, no gap-two entry is followed by a packed residue block whose
+next hole is at distance one. The companion paper's statement (R) is
+equivalent to nonhalting. A proof using the guarded source also needs the
+ordinary-entry guard (O) on the stages where it is used. The missing
+information is the reachable sequence of words and neighboring clocks at
+resets, including the times when a neighboring block changes.
+Explorer's subsequent left-window closure assumes that the first segment
+stays wider than the window and a left-end chain does not traverse it to the
+wall \cite{explorer658}. Its later right-hand traveling profile assumes no
+token-mode arrival from farther left \cite{explorerCurrent}. Both findings
+leave a bulk obligation.
+
+\clearpage
+\section{\machine{38215}: return frames and the older right word}
+
+Explorer's \ttname{Clock.tick} and \ttname{Clock.tick\_left\_end}
+execute a clock tick given a chain of successful calls. The nested and
+residue lemmas provide more conditional interface rules
+\cite{explorer38215}. The open exit problem concerns the first failed call in
+the chain. Its input contains the result of earlier calls, including a bank
+that can be farther from the head than the current local frame.
+
+\grade{C}{A blank anchor and exact families cover particular handoffs.}
+\scope{The Lean transition \ttname{phaseBranch} applies to its guarded bank
+and boundary word with an arbitrary untouched suffix. The blank trajectory
+is kernel-anchored at steps \BankFirst\ and \BankNext.}
+{The guard is supplied at the measured anchor. The theorem quantifies
+over a family whose recurrence on the blank orbit is open.}
+{The first measured exit and rebuild can be composed with the blank prefix.
+The tape word of a guarded higher-length member is handled by the same
+rule.}
+
+Another contract covers a carry across a finite run of base-four maximal
+digits. The digit is read in an explicitly spelled four-cell code. Above the
+run of maximal digits the stopping digit increments, the preceding digits
+become zero, and the additional tails are preserved. In a specified wrapped
+frame, the carry and the following calls restore the frame. If \(r\) low
+digits carry and \(d\) is the stopping digit, the cost in call bodies is
+\[
+  \BankBody+16r+8[d=1].
+\]
+\ttname{incrementBase4} and \ttname{frameEight} check the carry and frame
+contracts at level~1. The outer scheduling between calls and the behavior at
+the final digit remain separate obligations. An earlier real handoff uses a
+different frame and a corresponding shifted digit code. Matching that
+earlier region uses a written composition and finite replay (levels~3--4).
+In the late frame's finite search over \BankEvents\ recorded top-level
+events, the matching frame only occurs in the neighborhood of the same
+handoff. This search is level~4.
+
+\grade{D}{The summarized bank and a bounded fragment of its earlier output
+can agree while the next indexed call has different endpoints.}
+The witnesses have a fixed visible bank and the same represented output
+history. The distinguishing information lies in the older suffix. The
+expanded inputs are synthetic, not shown reachable from the blank tape.
+This rules out taking that summary alone as the deterministic induction
+state. A larger extracted frame remains useful for the specific families
+whose input has already been proved.
+
+\paragraph{Remaining statement.}
+Show from the blank orbit that whenever the top-level proof needs a new
+call frame, the earlier writes supply the right word needed by its exit
+contract. This could follow from an invariant linking the current frame
+and the earlier bank, or from a proof of safety on all remaining actual
+branches. The known finite handoffs and their parametric generalizations
+leave this source and preservation question open.
+
+\clearpage
+\section{\machine{130046}: exact right-end rounds and debt}
+
+At a fresh right-end A blank the outward word can be read in tokens
+\(V=1100\), \(K=00\) and \(Q=10\), after a delimiter. Explorer records the
+alphabet, a related Coq result, and the conditionally correct left-end
+clock \cite{explorer130046,busycoq}. From the blank run the first normalized
+right end is \(VKQ\) at step \RoundAnchor. In the right-end analysis, each
+tile transfers a count of returning C requests and a count of D requests,
+with a small reply mode. With the strong guard, the exterior's two C
+requests suffice at all explicit tiles and at all padding needed to
+finish the D carry.
+
+\grade{C}{The one-round transfer and a sufficient summability criterion
+separate the local semantics from the infinite proof.}
+\scope{The tile theorem applies to the stated local patterns. The
+normalized one-round theorem is a written composition under its interface
+conditions. The debt test is conditional on the alternating head and
+size hypotheses.}
+{The kernel checks the blank anchor and primitive tiles. Finite model data
+supply the numerical calibration and witness the head pattern over a
+prefix.}
+{One round can be computed and its first shortage isolated without an
+unproved global choice of C or D counts.}
+
+The margin probe follows \MarginRows\ rounds. Starting at round 11 in that
+record, the ratio of incoming \(\log_2 C\) to tail length falls
+between \MarginLower\ and \MarginUpper. At round 20 it is
+\(\MarginLog/\MarginTail\), about \MarginRatio. After the first tile the
+smallest positive C recorded in the probe is four. This is level~4
+evidence. It motivates a numerical bound on the guard without supplying
+inductive preservation.
+
+A useful written reduction assigns a debt \(B\) from the weights
+\(2^{-h}\) at tile starts, where \(h\) is the running excess of \(V\)'s
+over pairs. Let \(H\) be the depth at the tail, \(N\) the old tail integer,
+\(L\) the bit length of its sum with incoming D, and \(Y\) the number of
+complete favorable core groups. On the suitable head and debt domain,
+\(N\leq 2^H\) and \(L\leq H+2\). In the nontrivial tail case the charge is
+bounded by \(2^{L-H-2-3Y}\), apart from a separate summably small head
+charge. On the computed round-22 anchor, a sufficient bound for the
+projected recurrence is
+\[
+      Y_r\ \geq\ 1+\lceil\log_2(r-21)\rceil \qquad(r\geq 22).
+\]
+Under that hypothesis the sum of tail charges is at most \(7/48\). The
+guarded debt bound and the written sum estimate are level~3.
+
+\grade{D}{Leading ones in the tail are insufficient by themselves.}
+Adding the next carry can replace the high string of ones by a string of
+zeros. The later group gains can then depend on a different part of the
+sum. Explicit constructed words defeat a guard-only induction and a
+uniform inheritance claim based on the original leading ones. These
+words are not shown reachable from the blank tape.
+
+\paragraph{Remaining statement.}
+Prove an actual-orbit lower bound on favorable groups, or give another
+preserved criterion that guarantees repacking and renewed requests.
+The margin and the conditional debt theorem do not supply that bound.
+
+\clearpage
+\section{\machine{74449}: an encoding and its exact-graph obstruction}
+
+The standard clock applies when its requested excursions return.
+Explorer's \ttname{Clock.tick} establishes this conditional tick, with
+\ttname{HaltPred.halt\_iff\_2} identifying the local precursor of F1:
+state C reading zero with two immediate ones on its left
+\cite{explorer74449}. Our staged reductions use exact word arithmetic for
+regular, auxiliary, nested and signed configurations. Across these charts,
+the same physical mark may have to be transported relative to a different
+column origin.
+
+\subsection{The F3 representation}
+
+Write \(J=(j_1,\ldots,j_m)\) for the stack of clock exponents, with
+the outer slot first. Serialize slots from the inside. For a digit \(r\)
+of slot \(i\), its arithmetic column is \(r+\sum_{\ell>i}j_\ell\) and
+its serialized column is \(c=r+\sum_{\ell>i}(j_\ell+2)\). The extra
+columns per slot encode delimiters. For a copied left mark at physical
+coordinate \(x\), a root flag \(\delta\) distinguishes two positions
+and defines its origin \(I=x+3c+\delta\). An offset relative to the head
+and the marked source column recover the physical cell. A signed-output
+strip and a bounded number of position fields handle other recorded marks.
+
+\grade{C}{The encoding gives a faithful decoder on its stated domain and
+several exact same-column copy operations (level~3).}
+\scope{A bounded number of origin fields is assumed. The copied flags in
+the ordinary partial clock and guarded nested spill are typed.}
+{The definitions of the slots and left marks come from exact local cut
+rules. A level~4 audit saw at most \StackOrigins\ simultaneous
+right-copy origins at \StackEnds\ endpoints, including
+\StackOuter\ saved outer edges.}
+{The represented tape needs no separate literal copy of each half-tape
+cell in these charts. The induction still needs a bound on the number and
+transport of future origins.}
+
+\subsection{F1 and F4: exact convolution languages}
+
+Synchrony here means that a finite automaton reads the two serialized words
+in aligned columns, with padding after the shorter one. F1's pumping
+arguments show that the exact graphs of particular nested, partial and
+literal operations fail this condition in the tested head- and
+wrapper-aligned layouts. For example, the guarded nested base spill has
+unbounded output growth in the head-aligned description (level~3).
+
+F4 isolates a source predicate that already fails on a single input tape
+word. On the blank-left, all-zero-slot family the \(m\) slots occupy
+\(2m\) serialized columns. With saturated right width \(w\), wide dispatch
+requires \(w+1\geq 2m\). Take two stack depths \(2\leq m<k\).
+After their prefixes, the same suffix of width \(2m-1\) makes the smaller
+stack wide and the larger one non-wide. Thus the automaton would need
+infinitely many distinct states after stack prefixes. Lean proves this
+separation in \ttname{F4WidthGuard.noDFA} (level~1).
+The link between this predicate and the machine dispatcher is a written
+argument (level~3).
+
+\grade{D}{The finite automata obstructions are specific to the exact
+relations and layouts just stated.}
+The witness families include synthetic inputs not shown reachable from
+the blank tape. The proofs permit another encoding or a sound
+overapproximation on a suitable reachable family.
+
+\clearpage
+\subsection{F5: abstraction and F6: the ordinary reserve}
+
+A regular safety certificate can use a relation \(T'\supseteq T\) and
+an inductive language \(I\) closed under \(T'\), disjoint from the bad
+read and containing the anchor. This is the usual sound direction of
+abstract regular model checking \cite{armc}. F5 relaxed the exact
+width change on the typed wide E0 chart using a cutoff and a congruence.
+The true output always satisfies these tests. For every finite choice of
+those refinement parameters the relaxed domain admits an artificially
+short E ladder that retains two old origins and creates a third.
+The short output is a spurious successor on the tested domain. The
+synthetic inputs are not shown reachable from the blank tape. Even on
+the exact wide promise, reading whether the next ladder completes requires
+a nonregular comparison on this slice. This is the scope of
+\ttname{noDFAOnWide}, with a written interpretation of the checked predicate.
+
+F6 changed coordinates and retained quantitative capacity. At a typed
+D1 port let \(v\) be the right value, \(w\) its width, \(u\) the sum of
+the wrapped exponents and \(m\) the number of slots before the new wrapper.
+Define \(t=u+2m\) and the capacity
+\[
+    K=\left\lfloor \frac{2^w-1-v}{2^u}\right\rfloor.
+\]
+This uses the current word. A positive-width normalized restore supplies
+the start for the ordinary-section inequality \(v<2^t\). Ordinary
+ticks, passes, wrapper returns and affordable two-call bridges preserve
+it with the updated \(t\). Wide dispatch requires \(w\geq t+1\), and this
+inequality and the reserve imply \(K\geq 1\). Thus a wide D1 with
+adjacent temporary and old markers cannot also have zero capacity in
+that domain.
+
+\grade{C}{The ordinary reserve and the D1 exit table discharge a local
+dangerous conjunction (levels~1 and~3).}
+\scope{From a positive-width normalized restore through the listed
+ordinary operations and the first low-capacity or nonordinary exit.}
+{The exact ordinary rules give the induction. The auxiliary nested return
+also needs the stated column bound on secondary marks.}
+{Zero capacity excludes wide dispatch. For \(K=1\) the first call returns
+and the temporary mark is erased before the next exhausted call. For
+\(K\geq2\) the two-call bridge restores ordinary form.}
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Dependency & Status at the end of F6 \\
+\midrule
+Anchor and generated entries & Recorded D2 anchor. A typed restore supplies
+the ordinary reserve. Future chart changes must supply that entry. \\
+Low-capacity branches & The narrow exit can remove the temporary mark.
+The guarded nested exit reaches its next restore, with an off-phase
+mark at the computed distance. Its later behavior is open. \\
+Signed exits & Exact formulas for a normalized signed frame, its early
+right exhaustion and two specified outer restarts. \\
+General chart recovery & Still requires transport of that off-phase mark
+and a mixed upper-column guard for old and new secondary flags, as well
+as the general outer restart. \\
+\bottomrule
+\end{tabularx}
+
+The archived F6 audit includes \StackErases\ D1 erases. Its minimum
+capacity there is \StackReserve\ (level~4). This margin and the finite
+census of origins do not supply the missing recovery rule.
+
+\clearpage
+\section{R02: a phase evaluator and a local safety theorem}
+
+Under the common \machine{29824} labels the two blank starts use A and B.
+The renaming from common labels A, B, C, D, E, F to \machine{37401} is
+E, A, B, C, D, F. A regular stage begins with a length-three clock and a
+complete inward word. Explorer's \ttname{MirrorClock.tick} and
+\ttname{MirrorBridge.tick\_right\_end} show what a full tick does from
+exactly the required chain of successful \(P\) calls
+\cite{explorerRzero,explorerCurrent}.
+
+Our evaluator represents the inward word by its width, the mask of zero
+bits at even positions, and the odd-position payload. This retains the
+data through both the change to a single terminal marker and the later
+defective intervals. A certified borrow interval composes a lower
+interval, the highest borrow, and the same lower interval again. The
+footprint check makes the lower interval independent of each still higher
+slot. For \(m\) slots the all-one register reaches zero in \(2^m-1\)
+returns. The abstract Lean theorem \ttname{sparseCountdown} verifies this
+composition given certified borrows.
+
+From the successful count \(R\) before the first nonreturn, set
+\[
+  R+1=2^k+q,\qquad 0\leq q<2^k.
+\]
+The clock-only cost to the next \(P\) read is
+\(12R+7-4\operatorname{popcount}(q)\). The exact partial evaluator combines
+this with the simulated \(P\) costs, the actual cut word and the sentinel
+and digits of \(q\) outside it. Integer cursor rules then compute the
+first outer reset and the next regular entry. Exact calls back up rejected
+jumps. This is an executable stage map with a resource guard. A formula
+for \(R\) or the next word using a few parameters has not been proved.
+
+\grade{C}{The frozen phase evaluator passed the reserved comparison and
+generated two further exact finite traces.}
+\scope{Each test starts at a complete recorded entrance. One shared
+transition system is used with two distinct initial states.}
+{The clock cut uses the conditional tick and the actual guarded call
+results. Some low-level arithmetic is shared with the earlier archive.}
+{On these inputs the evaluator recovers the full cut, reset and next
+entry without receiving the destination word as input.}
+
+Each orbit used \TrainEach\ phases to develop the map and \TestEach\
+reserved phases after freezing it. In addition, each orbit has \ExtraEach\
+new complete stages, ending at about \(\LastLeft\) and \(\LastRight\)
+defined transitions, respectively. These are exact finite computations
+in the accelerated model (level~4). Independent literal simulation
+covers only shorter portions and selected interfaces.
+
+\paragraph{TailLadder and what remains.}
+From D on the start of \(11(01)^{2j+3}0000\), with arbitrary exterior
+words, the first F read occurs after \(6j+21\) defined steps and reads
+zero. The next step is defined (level~1). In
+\SpliceNear\ of \OldPhases\ archived stages the first actual F contact
+occurs in the width-increasing call at the recorded tail cell.
+The local theorem neither says how a real phase reaches the tail nor
+rules out other F contacts. Given the first slot, a finite-history reader
+predicted \SlotChecks\ of \SlotTrials\ held-out slot lists exactly.
+To close the proof, derive the slots from a reachable class of entering
+words, control the first nonreturn and prove that safe rebuilding sends
+the exact output back into that class.
+
+\clearpage
+\section{\machine{121010}: feasibility of verifying a reported halt}
+
+This is a separate case. Ahmer Raza reported a halt at Bell \BellHalt\
+with the word \ttname{\BellWord}; Thomas Reus reproduced the endpoint
+using the same program on a different computer with his own checkpoint
+chain \cite{raza,reus}. Explorer developed the arithmetic checker and
+the connection to the blank machine. Its \ttname{Adic.seg\_sound},
+\ttname{Adic.halts\_of\_seg} and \ttname{H121010.halts\_of\_seg} are
+conditional soundness theorems \cite{explorerOtwo}. DeepMind separately
+gives a formal segmented reduction (\ttname{IsClosedSegmentedSystem},
+\ttname{IsSegmentedCryptid}) for the same transition table
+\cite{dmOtwo}. These results establish the scope of the two reductions.
+
+We ran a short benchmark of the fixed arithmetic from the first E event.
+The whole checkpoint in the one-segment computation agreed with the
+result of two consecutive segments. Our Lean interface invokes the
+existing iteration soundness and concatenation lemmas to compose
+independently checked segments with exact matching states.
+The full verification of the reported halt has not been run here.
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Quantity & Measured or estimated value \\
+\midrule
+Pilot & \(2^{\PilotExponent}\) passes, one logical core.
+The native arithmetic took \PilotSeconds\ s as one segment and
+\SplitSeconds\ s as two. Sampled peak working set \PilotWorking\ MiB. \\
+Extrapolation & A \(2^{35}\)-pass first segment takes about
+\SegmentHours\ h on the pilot-based extrapolation. The whole run is
+roughly \PilotHours\ h on one core under the same scaling law. The
+figures omit the cost of complete checkpoint I/O. \\
+Memory & The tested host reported \HostVisible\ GiB visible. The compact
+integer payload alone is estimated at \BellPayload\ GiB near the
+reported halt. Explorer's planning recommendation is 256 GB for the
+serial verification. It is not a measured peak for each segment. \\
+Table coverage & The \CtxRows\ contexts have \OutBranches\ residue-specific
+escape branches in the permissive context graph. Which are taken by the
+actual integer orbit is unknown. \\
+Checkpoint interface & Each segment checks its complete input and output
+state. A low-word fingerprint or a truncated later public checkpoint
+cannot certify the matching state equality. \\
+\bottomrule
+\end{tabularx}
+
+\grade{C}{The experiment checks composition on a short arithmetic
+prefix and prices the full proof obligation.}
+\scope{The pilot uses the pinned arithmetic and table. Cost projections
+use Explorer's empirical scaling law.}
+{The prototype uses exact checkpoint equality. The end-to-end input
+trace and later table coverage have not been certified.}
+{The proof may use separate segments once full endpoints and their
+equalities are available.}
+
+Level~1 covers the checkpoint propositions against the external arithmetic
+interface. The pilot and table census are level~4. The full-chain
+certification still needs complete checkpoints, coverage along the actual
+orbit, and resources for the largest exact integers. Bell numbering from
+the reported run and passes from the formal anchor are distinct; the
+reported Bell count is used only at the scale of the extrapolation.
+
+\clearpage
+\section{Attribution, trust boundary and lessons}
+
+\paragraph{Independent reproofs.}
+For \machine{696}, Explorer's \ttname{Trip.trip} and
+\ttname{Token.trip\_tok} give the round-trip dynamics.
+\ttname{Trip.trip\_steps}, \ttname{Danger.danger\_halts},
+\ttname{Token.tok\_halt} and \ttname{Route.halt\_route} cover the step
+and halting routes in that formulation. \ttname{Gaps.mzi\_mask},
+\ttname{Gaps.reach\_ones} and \ttname{Gaps.next\_jump\_run} already
+give the mask algebra and prefix mechanism for the isolated-one gap.
+The companion paper's trip transducer, step count and overlapping
+algebra receive that attribution. The extension to its protected
+pre-birth block coordinates uses additional hypotheses. The certified
+wide right boundary and blank-run cut progress are the companion
+paper's results and are summarized here \cite{explorerOld,qiu696}.
+
+\paragraph{Other comparison points.}
+The guarded clock lemmas for \machine{38215}, \machine{130046},
+\machine{74449} and the R02 orbits belong to Explorer. The local
+exit, round, encoding and stage analyses above use or complement them,
+with their own scope given in each section. Explorer already records
+the R02 renaming and reports exact finite accelerated prefixes. Its
+open descriptions call for phase-end behavior or the universal
+single-trip lemma. The right-end token approach on \machine{130046}
+builds on the public notes and related Coq result. The separate
+DeepMind check compares the machine identifiers in the pinned BB6
+artifact tree, allowing reflection and state renaming that fixes the
+blank initial state. It finds the \machine{121010} reduction and
+no matching entry for the six other blank starts by this test
+\cite{dmTree,dmOtwo}. Identifiers and the inspected theorem names delimit
+this attribution check.
+
+\paragraph{Trust boundary.}
+The appendix names the checked declarations and their printed axiom
+dependencies. Each statement uses the instruction table and semantics
+in its own module. The table correspondence and the interfaces to the
+raw machine outside the formal statements require the stated written
+arguments. The finite Python, C and compiled Lean calculations require
+their implementations and exact input data. Reaching a resource guard
+produces a partial frontier. The endpoint data and short independent
+checks distinguish these frontiers from completed stages. The
+\machine{121010} composition imports Explorer's arithmetic at the
+recorded revision. Explorer code is linked through its original public
+repository. The companion paper has its own unchanged build artifacts.
+
+\paragraph{Use of AI tools.}
+AI assistants were used to derive candidate rules, draft proof and
+simulation code, run checks, organize artifacts and edit prose. Separate
+implementations or proof checks were used where recorded. The author
+set the scope and is responsible for the claims and their stated
+limits. AI tools are acknowledged as tools and have no authorship.
+
+\paragraph{What the comparisons teach.}
+Trace the source of each induction hypothesis as well as the outcome of
+the current macro. A large measured margin, a small finite window,
+and an exact local recurrence all help at their own interface. The
+three failures give distinct dependencies to carry forward: an older
+right word, a post-carry digit pattern and inter-chart marker
+transport. For R02, first classify how the reachable word selects the
+counter bits, then prove that the first exit and exact rebuild preserve
+the same description. More finite stages may test such a description.
+
+\clearpage
+\appendix
+\section{Selected Lean declarations}
+
+The main paper declarations use the repository layout
+described in its artifact appendix. Supplemental filenames below are
+relative to \files{notes/lean/}. The external arithmetic dependency
+for the \machine{121010} interface is described in
+\files{notes/README.md}. A list grouped on one line has the same
+printed axiom set for every listed declaration.
+
+\input{lean-axioms}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ligocki}
+Shawn Ligocki. \emph{Shawn's BB(6) holdouts}. Database and discussion.
+\href{https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136}{bbchallenge}.
+
+\bibitem{holdouts}
+bbchallenge. \emph{BB6 holdout list}, archived snapshot.
+\href{https://wiki.bbchallenge.org/w/images/5/5e/BB6_holdouts_608.txt}{Text file}.
+
+\bibitem{qiu696}
+Xiang Qiu. \emph{The BB(6) Holdout \#696}.
+\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.2.1}{Repository release v1.2.1}, 2026.
+
+\bibitem{explorerOld}
+busy-beaver-explorer. \emph{\#696 machine notes and Lean sources},
+commit \ttname{51eea2e}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447/holdouts/1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB}{Pinned machine directory}.
+
+\bibitem{explorer658}
+busy-beaver-explorer. \emph{The left end is closed for any first-segment content}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}{Pull request \#658}; merged as
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/ebdb41df37a017a2b029fc1dc9e3d4c5eaacf42b}{\ttname{ebdb41d}}.
+
+\bibitem{explorerCurrent}
+busy-beaver-explorer. \emph{Machine status, related starts and proof sources}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts}{Frozen comparison tree \ttname{e7299d4}}.
+
+\bibitem{explorer38215}
+busy-beaver-explorer. \emph{\#38215 conditional clock and trip problem}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB}{Pinned Lean and machine notes}.
+
+\bibitem{explorer130046}
+busy-beaver-explorer. \emph{\#130046 clock and right-end rounds}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC---}{Pinned Lean and machine notes}.
+
+\bibitem{busycoq}
+BusyCoq. \emph{Related right-end round proof}.
+\href{https://github.com/ccz181078/busycoq/pull/48}{Pull request \#48}.
+
+\bibitem{explorer74449}
+busy-beaver-explorer. \emph{\#74449 clock and halt predicate}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA---}{Pinned Lean and machine notes}.
+
+\bibitem{explorerRzero}
+busy-beaver-explorer. \emph{R02 clock-word family, T20 runs and proofs}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/R02-clock-word/README.md}{Pinned family report}.
+
+\bibitem{armc}
+Ahmed Bouajjani, Peter Habermehl and Tom\'a\v{s} Vojnar.
+\emph{Abstract Regular Model Checking}. CAV, 2004.
+\href{https://doi.org/10.1007/978-3-540-27813-9_29}{DOI}.
+
+\bibitem{raza}
+Ahmer Raza. \emph{O2 run to halt}. Original run log, archived by Thomas Reus.
+\href{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/orbits/O2/progress_halt_AhmerRaza.log#L74-L76}{Final entries}.
+
+\bibitem{reus}
+Thomas Reus. \emph{BB6 Vampire family}. O2 checkpoints and reproduction.
+\href{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/README.md#L18-L44}{Pinned run notes}.
+
+\bibitem{explorerOtwo}
+busy-beaver-explorer. \emph{Vampire-family arithmetic and verification}.
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/71c0e48b22107502e161144e9552b7870b253be9/bb6-vampire-family}{H1 dependency tree \ttname{71c0e48}}.
+
+\bibitem{dmTree}
+Google DeepMind. \emph{Cryptids}, BB6 artifact tree.
+\href{https://github.com/google-deepmind/cryptids/tree/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6}{Frozen tree \ttname{745c4e2}}.
+
+\bibitem{dmOtwo}
+Google DeepMind. \emph{Formal segmented reduction of the O2 table}.
+\href{https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LCHHH.lean}{Pinned Lean source}.
+
+\end{thebibliography}
+\end{document}

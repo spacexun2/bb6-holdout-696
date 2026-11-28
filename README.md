@@ -14,6 +14,10 @@ We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_-
 | A protected template coefficient determines the next retreat between stable ordinary contacts. It excludes packing at a contact with preceding gap four. Particular local projections lose information needed for induction. | Lean kernel for coefficient identities and concrete obstructions, written tape geometry and finite replays for the stated extensions (696-61, 696-69, 696-73, 696-74, 696-80). |
 | A tagged blank-run replay reaches 12,000,000 trips, or 75,591,826,694,092 defined transitions, with no halt in that prefix. | Finite computation (696-58). |
 
+## Research note (v1.3)
+
+[Read the English research note (PDF)](bb6-holdout-research-note.pdf). It records the proof obligations left open in five BB(6) case studies, the scope of the reductions and counterexamples, and a separate cost study for checking the reported #121010 halt. The [source and supplemental proofs](notes/README.md) have a separate build.
+
 ## Prior work
 
 Most of the local theory of this machine is due to the [busy-beaver-explorer notes on #696](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447/holdouts/1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB), which we cite at commit `51eea2e` (25 November 2026). In Lean, those notes prove that a round trip acts as Rule 102 on hole bits with an exact step count, also on the filled tape when isolated 1s occur. They also prove that the danger pattern halts, with its cost from the first F, and where any halt must come from. They develop the power-series algebra of the gap between an isolated 1 and the next wall: masks, prefix agreement, periodicity and the jump clock. By script and observation they enumerate the 12-window cycle of the right end, describe the wall countdown and the birth of isolated 1s, and replay the run to 5.2·10^13 steps.
@@ -32,7 +36,7 @@ Use `python3` on hosts where that is the Python command. The script compiles all
 
 With `--jobs 1`, a single Lean 4.34.0 process compiling `BoundaryGuard.lean` with cached imports on Windows reached a peak working set of **9.329 GiB** and a peak process commit charge of **9.731 GiB**. A smaller review host terminated this module with SIGKILL before Lean emitted a diagnostic. [Single-module measurement](build-records/boundary-guard-windows.log) · [Earlier full cold build and axiom audit](build-records/lean-4.34.0-cold-build.log)
 
-`python check_release.py` checks relative artifact links, source text and the 93 hashes against the paper appendix. With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also requires a scan of the rendered PDF text.
+`python check_release.py` checks relative artifact links and source text. It checks the 93 original Lean hashes against the paper appendix and the supplemental proof hashes against [their own manifest](notes/lean.sha256). With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also scans the PDF text.
 
 The [paper PDF](bb6-holdout-696.pdf) is at the repository root; `paper/build/main.pdf` is the same file as built. To regenerate it, run `pdflatex -no-shell-escape main.tex` three times from `paper/` with a LaTeX installation that includes PGF/TikZ. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
 
