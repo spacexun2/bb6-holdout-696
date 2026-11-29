@@ -3,6 +3,7 @@
 \usepackage{lmodern}
 \usepackage[letterpaper,margin=0.94in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,longtable}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 \input{numbers}
 
@@ -81,7 +82,84 @@ on a nontrivial class proved to recur beyond a bounded replay (B), partial
 evidence (C), and a counterexample to a stated candidate (D).
 
 \clearpage
-\section{\machine{696}: bounds at the right edge and a bulk obligation}
+\pdfbookmark[1]{Reader's guide}{reader-guide}
+\section*{Reader's guide}
+
+The five case studies cover six blank-tape starts, including two in R02
+(\machine{29824} and \machine{37401}). Their halting status remains open
+in this work. A separate case examines how to verify the halt of
+\machine{121010} reported by Raza and Reus.
+
+\paragraph{How to read the evidence.}
+\textbf{Level 1} means that Lean's kernel checked the stated result under
+its stated hypotheses. \textbf{Level 3} is a written proof, sometimes
+supported by finite checks. In particular, a written proof may explain
+when a checked arithmetic model describes the original tape.
+Level 2 records a formal assertion checked by native evaluation. Level 4
+covers finite computations, such as a replay up to a specified step.
+\hyperref[app:declarations]{The appendix} names the Lean declarations and
+lists their axiom dependencies.
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l
+  >{\raggedright\arraybackslash}p{.265\linewidth}
+  >{\raggedright\arraybackslash}p{.29\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Case & Checked in Lean & What the written proof supplies & What remains open \\
+\midrule
+\hyperref[sec:case696]{\machine{696}} &
+Blank-tape checkpoint, right-edge safety, rightward progress if the run
+continues indefinitely, and the template's coefficient rule. &
+Connects the template to a physical right-wall retreat when the same
+blocks and ordinary rules persist. &
+Exclude the halting pattern on the actual blank run. \\
+\addlinespace
+\hyperref[sec:case38215]{\machine{38215}} &
+Blank-run checkpoints and local rules for a carry and a returning call frame. &
+Lifts two local witnesses to a family of inputs to the same call. &
+Prove which words are passed between stages on the real run and how the
+first failed return is handled. \\
+\addlinespace
+\hyperref[sec:case130046]{\machine{130046}} &
+Blank-run anchor and the individual tile rules. &
+Composes the tile rules into a round and bounds the debt under the stated
+input conditions. &
+Show that each round produces an admissible input for the next. \\
+\addlinespace
+\hyperref[sec:case74449]{\machine{74449}} &
+No finite automaton recognizes a specified abstract width test. &
+Connects the test to the machine and proves a separate obstruction for a
+specified encoding of the spill. &
+Track the surviving marks and prove a safe restart after rebuilding. \\
+\addlinespace
+\hyperref[sec:caseRtwo]{R02} &
+Composition of borrows under a guard and the first F read on a particular
+local tape pattern. &
+Explains the clock and borrow conditions used to analyze a phase of the tape. &
+Derive the first failed return from reachable inputs and prove safe re-entry. \\
+\addlinespace
+\hyperref[sec:case121010]{\machine{121010}} &
+Checkpoint composition under the stated arithmetic and checkpoint hypotheses. &
+The written analysis identifies the inputs to the composition proof. A
+separate finite pilot measures the cost of a short check. &
+Check the full chain, including its connection to blank tape and its
+terminal halt. \\
+\bottomrule
+\end{tabularx}\par
+}
+
+\paragraph{One example.}
+For \machine{696}, Lean checks what happens to a protected prefix of a
+word of hole bits. The written argument proves when a real sequence of
+sweeps and cuts protects those bits and how the next cut moves the right
+endpoint of the block. This gives a rule for one interval. An invariant
+that covers the needed intervals of the blank run is still open.
+
+\clearpage
+\section{\machine{696}: bounds at the right edge and a bulk obligation}\label{sec:case696}
 
 The companion paper \cite{qiu696} proves a kernel-checked checkpoint from the
 blank tape at step \AnchorStep. Its right suffix of \WindowWidth\ cells and
@@ -103,15 +181,22 @@ boundary is a separate hypothesis.}
 Local regularity of the right projection need not be proved again within its
 guard.}
 
-A residue block is represented by a word of hole bits. A full protected sweep
-multiplies its series by \(1+X\) over \(\mathbb F_2\). For a fixed wall clock
-\(B\), the matching template is \(f_B=(1+X)^{-(B+1)}\). The first protected
-mismatch determines the next retreat between stable ordinary contacts. The
-non-packing conclusion uses a preceding gap of four at the contact. The
-written word-to-tape argument and the coefficient identities have different
-verification levels. The former is level~3 and the relevant formal identities
-are level~1. The exact statements and their dependencies are in
-\ttname{696-60--61}, \ttname{696-68} and \ttname{696-80}.
+Index the initial block word \(J\) by holes, with coefficient \(i\) marking
+a tape zero \(3i\) cells left of the right endpoint. A full ordinary
+sweep multiplies by \(U=1+X\) over \(\mathbb F_2\). For a right gap of
+\(1+3B\) at the start, the template is \(f_B=U^{-(B+1)}\). Suppose the block and both neighbours survive to the
+next ordinary right-wall contact without token or fresh-marker edits.
+Full sweeps lower the right clock by one, and left clips preserve it.
+If \(J\) first differs from \(f_B\) at \(j<\deg J\), the contact word \(W\)
+starts with \(j\) holes from the right and has coefficient zero at \(j\).
+The raw clip gives \(UW+1\) in the old coordinates. The first nonzero term
+is \(X^j\), so the endpoint retreats by \(3j\) tape cells. A preceding
+gap of four at contact ensures the missing hole lies inside the block.
+
+The written proof places the left clips at indices at least \(\deg J\) and
+derives the physical cut and gap-four bound (level~3). Lean checks the
+protected coefficient result (level~1). See ledger entries \ttname{696-60--61},
+\ttname{696-68} and \ttname{696-80}.
 
 \grade{D}{The tested local summaries leave a required transition ambiguous.}
 A pair with the same recorded end data and the same measured intervening
@@ -137,7 +222,7 @@ token-mode arrival from farther left \cite{explorerCurrent}. Both findings
 leave a bulk obligation.
 
 \clearpage
-\section{\machine{38215}: return frames and the older right word}
+\section{\machine{38215}: return frames and the older right word}\label{sec:case38215}
 
 Explorer's \ttname{Clock.tick} and \ttname{Clock.tick\_left\_end}
 execute a clock tick given a chain of successful calls. The nested and
@@ -196,7 +281,7 @@ branches. The known finite handoffs and their parametric generalizations
 leave this source and preservation question open.
 
 \clearpage
-\section{\machine{130046}: exact right-end rounds and debt}
+\section{\machine{130046}: exact right-end rounds and debt}\label{sec:case130046}
 
 At a fresh right-end A blank the outward word can be read in tokens
 \(V=1100\), \(K=00\) and \(Q=10\), after a delimiter. Explorer records the
@@ -282,7 +367,7 @@ Prove an actual-orbit lower bound on favorable groups, or give another
 preserved criterion that guarantees repacking.
 The margin and the conditional debt theorem do not supply that bound.
 
-\section{\machine{74449}: an encoding and its exact-graph obstruction}
+\section{\machine{74449}: an encoding and its exact-graph obstruction}\label{sec:case74449}
 
 The standard clock applies when its requested excursions return.
 Explorer's \ttname{Clock.tick} establishes this conditional tick, with
@@ -470,7 +555,7 @@ The archived F6 audit includes \StackErases\ D1 erases. Its minimum
 capacity there is \StackReserve\ (level~4). This margin and the finite
 census of origins do not supply the missing recovery rule.
 
-\section{R02: a phase evaluator and a local safety theorem}
+\section{R02: a phase evaluator and a local safety theorem}\label{sec:caseRtwo}
 
 Under the common \machine{29824} labels the two blank starts use A and B.
 The renaming from common labels A, B, C, D, E, F to \machine{37401} is
@@ -538,7 +623,7 @@ words, control the first nonreturn and prove that safe rebuilding sends
 the exact output back into that class.
 
 \clearpage
-\section{\machine{121010}: feasibility of verifying a reported halt}
+\section{\machine{121010}: feasibility of verifying a reported halt}\label{sec:case121010}
 
 This is a separate case. Ahmer Raza reported a halt at Bell \BellHalt\
 with the word \ttname{\BellWord}; Thomas Reus reproduced the endpoint
@@ -674,7 +759,7 @@ the same description. More finite stages may test such a description.
 
 \clearpage
 \appendix
-\section{Selected Lean declarations}
+\section{Selected Lean declarations}\label{app:declarations}
 
 The main paper declarations use the repository layout
 described in its artifact appendix. Supplemental filenames below are
@@ -687,77 +772,79 @@ printed axiom set for every listed declaration.
 
 \clearpage
 \begin{thebibliography}{99}
+\raggedright
 
 \bibitem{ligocki}
 Shawn Ligocki. \emph{Shawn's BB(6) holdouts}. Database and discussion.
-\href{https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136}{bbchallenge}.
+\url{https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136}.
 
 \bibitem{holdouts}
 bbchallenge. \emph{BB6 holdout list}, archived snapshot.
-\href{https://wiki.bbchallenge.org/w/images/5/5e/BB6_holdouts_608.txt}{Text file}.
+\url{https://wiki.bbchallenge.org/w/images/5/5e/BB6_holdouts_608.txt}.
 
 \bibitem{qiu696}
 Xiang Qiu. \emph{The BB(6) Holdout \#696}.
-\href{https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1}{Repository revision v1.3.1}, 2026.
+\url{https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1}, 2026.
 
 \bibitem{explorerOld}
 busy-beaver-explorer. \emph{\#696 machine notes and Lean sources},
 commit \ttname{51eea2e}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447/holdouts/1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB}{Pinned machine directory}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447/holdouts/1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB}.
 
 \bibitem{explorer658}
 busy-beaver-explorer. \emph{The left end is closed for any first-segment content}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}{Pull request \#658}; merged as
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/ebdb41df37a017a2b029fc1dc9e3d4c5eaacf42b}{\ttname{ebdb41d}}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}; merged as
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/ebdb41df37a017a2b029fc1dc9e3d4c5eaacf42b}.
 
 \bibitem{explorerCurrent}
 busy-beaver-explorer. \emph{Machine status, related starts and proof sources}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts}{Frozen comparison tree \ttname{e7299d4}}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts}.
 
 \bibitem{explorer38215}
 busy-beaver-explorer. \emph{\#38215 conditional clock and trip problem}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB}{Pinned Lean and machine notes}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB}.
 
 \bibitem{explorer130046}
 busy-beaver-explorer. \emph{\#130046 clock and right-end rounds}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC---}{Pinned Lean and machine notes}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC---}.
 
 \bibitem{busycoq}
 BusyCoq. \emph{Related right-end round proof}.
-\href{https://github.com/ccz181078/busycoq/pull/48}{Pull request \#48}.
+\url{https://github.com/ccz181078/busycoq/pull/48}.
 
 \bibitem{explorer74449}
 busy-beaver-explorer. \emph{\#74449 clock and halt predicate}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA---}{Pinned Lean and machine notes}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA---}.
 
 \bibitem{explorerRzero}
 busy-beaver-explorer. \emph{R02 clock-word family, T20 runs and proofs}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/R02-clock-word/README.md}{Pinned family report}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/e7299d49424b2518fb55cf05d4e306f641a11e5a/holdouts/R02-clock-word/README.md}.
 
 \bibitem{armc}
 Ahmed Bouajjani, Peter Habermehl and Tom\'a\v{s} Vojnar.
-\emph{Abstract Regular Model Checking}. CAV, 2004.
-\href{https://doi.org/10.1007/978-3-540-27813-9_29}{DOI}.
+\emph{Abstract Regular Model Checking}. In CAV 2004, LNCS 3114, pp.~372--386.
+Springer, 2004.
+\url{https://doi.org/10.1007/978-3-540-27813-9_29}.
 
 \bibitem{raza}
 Ahmer Raza. \emph{O2 run to halt}. Original run log, archived by Thomas Reus.
-\href{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/orbits/O2/progress_halt_AhmerRaza.log#L74-L76}{Final entries}.
+\url{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/orbits/O2/progress_halt_AhmerRaza.log#L74-L76}.
 
 \bibitem{reus}
 Thomas Reus. \emph{BB6 Vampire family}. O2 checkpoints and reproduction.
-\href{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/README.md#L18-L44}{Pinned run notes}.
+\url{https://github.com/thomasreus-bb/bb6-vampire-family-1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---/blob/63dbc859d860e1bfed7fe411338d8260de872664/README.md#L18-L44}.
 
 \bibitem{explorerOtwo}
 busy-beaver-explorer. \emph{Vampire-family arithmetic and verification}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/71c0e48b22107502e161144e9552b7870b253be9/bb6-vampire-family}{H1 dependency tree \ttname{71c0e48}}.
+\url{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/71c0e48b22107502e161144e9552b7870b253be9/bb6-vampire-family}.
 
 \bibitem{dmTree}
 Google DeepMind. \emph{Cryptids}, BB6 artifact tree.
-\href{https://github.com/google-deepmind/cryptids/tree/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6}{Frozen tree \ttname{745c4e2}}.
+\url{https://github.com/google-deepmind/cryptids/tree/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6}.
 
 \bibitem{dmOtwo}
 Google DeepMind. \emph{Formal segmented reduction of the O2 table}.
-\href{https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LCHHH.lean}{Pinned Lean source}.
+\url{https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LCHHH.lean}.
 
 \end{thebibliography}
 \end{document}
