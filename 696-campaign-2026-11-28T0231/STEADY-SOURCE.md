@@ -16,7 +16,7 @@ $$
 G'=X^g\big((1+X^3)G+J\big)+K.
 $$
 
-A leading-marker correction can be applied separately when the padded whole tape is used. At a fixed positive distance to the left of the cut, this correction acts only at the fresh left edge. If no additional outside edits touch the coefficients under consideration, the composition of a full source period is
+A leading-marker correction can be applied separately when the padded whole tape is used. At a fixed positive distance to the left of the cut, this correction acts only at the fresh left edge. If no additional outside edits touch the coefficients under consideration, the composition of a full source period starting just after a phase-6 growth (row 1007) is
 
 $$
 G'=X^4(1+X^3)^{31}G+H,\qquad H=\text{0x20100804820000122cb4c02}.

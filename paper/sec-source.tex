@@ -77,7 +77,8 @@ consideration. Then the visible moves of the right end on that continuation form
 periodic sequence of period 31, with 14 active visits and 17 shallow folds in each full period. Each period grows the record by
 four cells and cedes $11$ at phase~18 and $01$ at phase~6. Trips that turn further left can delay
 visible moves but do not change their order. Write $G=\sum_{j\ge0}z(C-1-j)X^j$ for the holes left
-of the outer cut. Without the fresh-marker correction and without other edits, one period acts by
+of the outer cut. For a period starting just after a phase~6 growth (row~1007),
+with no fresh-marker correction or other exterior edits during the period, the action is
 \[
 G\;\longmapsto\;X^4(1+X^3)^{31}G+H,\qquad H=\texttt{0x20100804820000122cb4c02}.
 \]
@@ -88,7 +89,9 @@ $s=1$; its shared clock starts at $r+s=5$ and its companion's right clock at one
 Each of the 31 visible pulses, with growth $g_i$, updates $G$ to
 $X^{g_i}\bigl((1+X^3)G+J_i\bigr)+K_i$, where $J_i$ encodes the three incoming cells and $K_i$ the
 ceded packet. The 31 linear factors commute and the growths sum to four, which gives the
-multiplier; composing the same 31 updates on $G=0$ gives~$H$. The pulse count, the total growth,
+multiplier. Composing the 31 updates from row~1007 on $G=0$ gives the displayed~$H$.
+Changing the starting phase cyclically permutes the updates and can change the affine constant.
+The pulse count, the total growth,
 the packets, $H$, the one-bit guard that excludes extra folds and the outlet are kernel-checked.
 Their interpretation on the raw tape is a written proof with finite checks. The affine map shows
 that the exterior is driven, not free. Two inputs that agree on their first $n$ coefficients agree

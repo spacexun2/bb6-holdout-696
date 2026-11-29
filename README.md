@@ -36,6 +36,8 @@ Use `python3` on hosts where that is the Python command. The script compiles all
 
 With `--jobs 1`, a single Lean 4.34.0 process compiling `BoundaryGuard.lean` with cached imports on Windows reached a peak working set of **9.329 GiB** and a peak process commit charge of **9.731 GiB**. A smaller review host terminated this module with SIGKILL before Lean emitted a diagnostic. [Single-module measurement](build-records/boundary-guard-windows.log) · [Earlier full cold build and axiom audit](build-records/lean-4.34.0-cold-build.log)
 
+The [strict-review cold build and axiom audit](build-records/lean-4.34.0-strict-review-cold-build.log) ran against commit 8efce64 with two workers. All 93 original proof modules compiled in an empty output directory, and all 90 cited declarations passed the audit. The full run took 2,125.94 seconds (35 min 26 s).
+
 `python check_release.py` checks relative artifact links and source text. It checks the 93 original Lean hashes against the paper appendix and the supplemental proof hashes against [their own manifest](notes/lean.sha256). With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also scans the PDF text.
 
 The [paper PDF](bb6-holdout-696.pdf) is at the repository root; `paper/build/main.pdf` is the same file as built. To regenerate it, run `pdflatex -no-shell-escape main.tex` three times from `paper/` with a LaTeX installation that includes PGF/TikZ. The included [main.bbl](paper/main.bbl) is the generated bibliography for a submission build without BibTeX. Independent Python checks and commands are documented in [paper/checks](paper/checks/README.md).
