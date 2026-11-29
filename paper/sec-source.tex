@@ -72,13 +72,14 @@ proof. The seed is read from a finite replay of the blank run.
 \subsection{The periodic source}
 
 \begin{theorem}[{\led{696-26}, \led{696-27}, \led{696-28}}]\label{thm:source}
-Start at the first growth at phase~18 after rank zero, and assume (O) on the continuation under
+Start just after the first growth at phase~18 after rank zero, and assume (O) on the continuation under
 consideration. Then the visible moves of the right end on that continuation form a prefix of a
 periodic sequence of period 31, with 14 active visits and 17 shallow folds in each full period. Each period grows the record by
 four cells and cedes $11$ at phase~18 and $01$ at phase~6. Trips that turn further left can delay
 visible moves but do not change their order. Write $G=\sum_{j\ge0}z(C-1-j)X^j$ for the holes left
-of the outer cut. For a period starting just after a phase~6 growth (row~1007),
-with no fresh-marker correction or other exterior edits during the period, the action is
+of the outer cut. For the affine formula, measure $G$ at successive returns to row~1007,
+the state just after phase~6 growth. With no fresh-marker correction or other exterior edits
+between these returns, the action is
 \[
 G\;\longmapsto\;X^4(1+X^3)^{31}G+H,\qquad H=\texttt{0x20100804820000122cb4c02}.
 \]

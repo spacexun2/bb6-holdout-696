@@ -14,7 +14,7 @@ We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_-
 | A protected template coefficient determines the next retreat between stable ordinary contacts. It excludes packing at a contact with preceding gap four. Particular local projections lose information needed for induction. | Lean kernel for coefficient identities and concrete obstructions, written tape geometry and finite replays for the stated extensions (696-61, 696-69, 696-73, 696-74, 696-80). |
 | A tagged blank-run replay reaches 12,000,000 trips, or 75,591,826,694,092 defined transitions, with no halt in that prefix. | Finite computation (696-58). |
 
-## Research note (v1.3)
+## Research note
 
 [Read the English research note (PDF)](bb6-holdout-research-note.pdf). It records the proof obligations left open in five BB(6) case studies, the scope of the reductions and counterexamples, and a separate cost study for checking the reported #121010 halt. See the [source and supplemental proofs](notes/README.md) and the [evidence bundle and short checks](notes/evidence/README.md).
 
@@ -36,7 +36,7 @@ Use `python3` on hosts where that is the Python command. The script compiles all
 
 With `--jobs 1`, a single Lean 4.34.0 process compiling `BoundaryGuard.lean` with cached imports on Windows reached a peak working set of **9.329 GiB** and a peak process commit charge of **9.731 GiB**. A smaller review host terminated this module with SIGKILL before Lean emitted a diagnostic. [Single-module measurement](build-records/boundary-guard-windows.log) · [Earlier full cold build and axiom audit](build-records/lean-4.34.0-cold-build.log)
 
-The [strict-review cold build and axiom audit](build-records/lean-4.34.0-strict-review-cold-build.log) ran against commit 8efce64 with two workers. All 93 original proof modules compiled in an empty output directory, and all 90 cited declarations passed the audit. The full run took 2,125.94 seconds (35 min 26 s).
+The [strict-review cold build and axiom audit](build-records/strict-review-cold-build.md) used two workers and the proof sources and build files later committed in 8efce64. All 93 original proof modules compiled in an empty output directory, and all 90 cited declarations passed the audit. The full run took 2,125.94 seconds (35 min 26 s).
 
 `python check_release.py` checks relative artifact links and source text. It checks the 93 original Lean hashes against the paper appendix and the supplemental proof hashes against [their own manifest](notes/lean.sha256). With [PyMuPDF](https://pypi.org/project/PyMuPDF/) installed, `python check_release.py --pdf` also scans the PDF text.
 
@@ -73,6 +73,10 @@ The formal results are checked against the Lean definitions of the transition ta
 
 Code and project data are licensed under [Apache-2.0](LICENSE). Paper text, figures and tables are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External sources are cited at the relevant claims.
 
+## Changes in v1.3.1
+
+The paper distinguishes the post-phase-18 entry into the guarded cycle from the post-phase-6 base of its affine formula. The revision also records the cold build and incorporates the strict-review corrections to the research note and reproduction commands. The original v1.3 evidence bundle remains the source of its finite data.
+
 ## Changes in v1.2.1
 
 v1.2.1 clarifies the summary-certificate definition in Section 8. A completed trip has an edge to its next trip start or to its halting outcome, so a halt during the trip cannot satisfy the certificate vacuously. The splitting-witness lemma and the abstract now state exactly what the summaries fail to determine. The Lean sources are unchanged.
@@ -87,14 +91,14 @@ v1.1 corrects the attribution of prior work by busy-beaver-explorer in the paper
 
 ## Citation
 
-Use [the v1.2.1 release tag](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.2.1) for the release version.
+Cite [revision v1.3.1](https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1) for the revised manuscript. Version v1.2.1 identifies the earlier proof snapshot, and v1.3 identifies the original evidence bundle.
 
 ```bibtex
 @misc{qiu2026bb6696,
   author = {Qiu, Xiang},
   title = {The {BB(6)} Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates},
   year = {2026},
-  howpublished = {GitHub, tag v1.2.1},
-  url = {https://github.com/spacexun2/bb6-holdout-696}
+  howpublished = {GitHub, revision v1.3.1},
+  url = {https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1}
 }
 ```
