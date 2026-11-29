@@ -16,7 +16,7 @@ We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_-
 
 ## Research note (v1.3)
 
-[Read the English research note (PDF)](bb6-holdout-research-note.pdf). It records the proof obligations left open in five BB(6) case studies, the scope of the reductions and counterexamples, and a separate cost study for checking the reported #121010 halt. The [source and supplemental proofs](notes/README.md) have a separate build.
+[Read the English research note (PDF)](bb6-holdout-research-note.pdf). It records the proof obligations left open in five BB(6) case studies, the scope of the reductions and counterexamples, and a separate cost study for checking the reported #121010 halt. See the [source and supplemental proofs](notes/README.md) and the [evidence bundle and short checks](notes/evidence/README.md).
 
 ## Prior work
 

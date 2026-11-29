@@ -6,6 +6,10 @@ Xiang Qiu, 29 November 2026. The [research note](../bb6-holdout-research-note.pd
 
 From this directory, run `pdflatex -no-shell-escape main.tex` three times. The bibliography is embedded in the source. The reported measurements and finite counts are stored in `numbers.tex`. The appendix is built from `lean-axioms.tex`.
 
+## Evidence
+
+The [evidence bundle instructions and manifest](evidence/README.md) give a short runnable check for every case and distinguish the included endpoint records from the full R02 checkpoint data.
+
 ## Check the supplemental proofs
 
 With Lean 4.34.0 on PATH and Python 3.10 or later, run this from the repository root:
