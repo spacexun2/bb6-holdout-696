@@ -54,10 +54,13 @@ The community snapshots are cited through their sources and supplied by the read
 | Input | SHA-256 | Source |
 | --- | --- | --- |
 | `BB6_holdouts_608.txt` | `a5229ff6abd03dd30c59784c0d4e1465754991d197878c139951860ddcab556a` | [Frozen 608-entry list](https://wiki.bbchallenge.org/w/images/5/5e/BB6_holdouts_608.txt) |
-| `BB6-seed-181851.txt.gz` | `81c43b57e7fe618b5b42a961d0b02837caebb73fd80df7e68089c78c9d81aa1f` | [Shawn Ligocki's database release](https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136) |
+| `6x2.holdouts_181851.txt.gz` (archived locally as `BB6-seed-181851.txt.gz`) | `81c43b57e7fe618b5b42a961d0b02837caebb73fd80df7e68089c78c9d81aa1f` | [Shawn Ligocki's archive listed by the wiki](https://drive.google.com/uc?export=download&id=1YNwFCN6XJeDNKxxK5KbGHOAFOdIBvDb6) |
+| `unknown.txt.gz` | `6fe9b83d5d9eb0c26c67e9a660b58592c4f94c782f5a662ab3bf2c69f4e05712` | [Shawn Ligocki's forum attachment](https://discuss.bbchallenge.org/uploads/short-url/xwzvBNZUNKDTkiBkuMe0n4j5u3u.gz) |
+
+The two verified gzip files differ as archives and decompress to the same 7,637,742 bytes, with SHA-256 `23cf7435802d157b685840bba96a9d1ad4e11b2607587af9b40ec62fc6758b68`. The verifier requires one of the two listed gzip hashes and the exact decompressed hash. It checks the 181,851-entry count and the cited zero-based indices.
 
 ```sh
-python -B paper/checks/review_examples.py --holdouts /path/to/BB6_holdouts_608.txt --database /path/to/BB6-seed-181851.txt.gz
+python -B paper/checks/review_examples.py --holdouts /path/to/BB6_holdouts_608.txt --database /path/to/6x2.holdouts_181851.txt.gz
 ```
 
 Omit either option if the corresponding optional file is unavailable. The script reports the skipped part and still compares the Lean rule table, paper table and right seed and replays the local counterexamples.

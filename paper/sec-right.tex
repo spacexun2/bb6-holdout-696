@@ -64,10 +64,9 @@ a proved equivalence.
 A finite generator starts from $w$ and simulates each visit to the current last 119 cells for each
 of the four admissible entry states, with the guard bit for state~A. When state~A enters on a~$1$
 at the cut, the machine steps onto the guard cell in state~B and returns to the cut in state~D two
-steps later. The generator counts this forced detour as part of the same visit, so at such windows
-the edges for A and for D coincide; the step count below follows this convention. A visit either
-leaves to the
-left or halts. When it leaves, it has grown the right record by $0$ or $2$, and the new last
+steps later. The raw-step total includes this detour. The generator subtracts these two steps
+from the stored halt cost, so the edge labels for A and D agree on these windows. A visit either
+leaves to the left or halts. When it leaves, it has grown the right record by $0$ or $2$, and the new last
 119 cells form a window that is added to the table. The process closes with 510 windows and
 2{,}040 edges. Of these visits, 1{,}900 leave and 140 halt, all at most 12 cells right of the
 window's left end, that is, strictly left of $R'-105$. No visit is in state~F at the first cell

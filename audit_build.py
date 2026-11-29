@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent
+from build import ROOT, sources
 
 AUDIT = r"""
 open Lean Elab Command
@@ -59,7 +59,8 @@ def citation_rows():
 
 def main():
     output = Path(sys.argv[1]).resolve()
-    modules = sorted(path.stem for path in ROOT.rglob("*.lean"))
+    # Audit the same project modules that the main-paper build compiled.
+    modules = sorted(sources()[0])
     citations = list(citation_rows())
     if not citations:
         raise SystemExit("No paper citations were loaded")

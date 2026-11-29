@@ -12,6 +12,12 @@ BASE=ROOT/"696-campaign-2026-11-28T0015"
 sys.path.insert(0,str(BASE))
 from check_trip import raw,transduce
 
+DATABASE_GZIP_SHA256 = {
+    "81c43b57e7fe618b5b42a961d0b02837caebb73fd80df7e68089c78c9d81aa1f",
+    "6fe9b83d5d9eb0c26c67e9a660b58592c4f94c782f5a662ab3bf2c69f4e05712",
+}
+DATABASE_TEXT_SHA256 = "23cf7435802d157b685840bba96a9d1ad4e11b2607587af9b40ec62fc6758b68"
+
 
 def check_sources(frozen, database):
     rules=(ROOT/"696-focus-2026-11-27T2353"/"RightCycle.lean").read_text(encoding="utf-8")
@@ -40,16 +46,20 @@ def check_sources(frozen, database):
     else:
         print("Skipped frozen holdout checks: supply --holdouts PATH from the release README.")
     if database is not None and database.is_file():
-        assert sha256(database.read_bytes()).hexdigest() == (
-            "81c43b57e7fe618b5b42a961d0b02837caebb73fd80df7e68089c78c9d81aa1f")
-        with gzip.open(database, "rt", encoding="ascii") as handle:
-            original = handle.read().splitlines()
+        archive = database.read_bytes()
+        archive_hash = sha256(archive).hexdigest()
+        if archive_hash not in DATABASE_GZIP_SHA256:
+            raise SystemExit(f"Unexpected database gzip SHA-256: {archive_hash}. See the release README.")
+        payload = gzip.decompress(archive)
+        if sha256(payload).hexdigest() != DATABASE_TEXT_SHA256:
+            raise SystemExit("Unexpected decompressed database SHA-256.")
+        original = payload.decode("ascii").splitlines()
         assert len(original) == 181851
         assert lean_machine in original[696].split()
         for name, number in machine_rows:
             tex = (ROOT / "paper" / name).read_text(encoding="ascii")
             assert original[number].split()[0].replace("_", "\\_") in tex
-        print("Database SHA-256, 181,851 entries and cited zero-based indices verified.")
+        print("Database gzip and decompressed SHA-256, 181,851 entries and cited zero-based indices verified.")
     else:
         print("Skipped database checks: supply --database PATH from the release README.")
     manuscript_table=(ROOT/"paper"/"sec-machine.tex").read_text(encoding="utf-8")

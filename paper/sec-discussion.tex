@@ -33,8 +33,9 @@ coordinates.
 \paragraph{Relation to cryptids.}
 We have not reduced the halting problem of $\TM_{696}$ to a known open problem, and we do not
 claim that it is a cryptid. Its mechanism differs from the Collatz-type holdouts: a linear cellular
-automaton over $\GF$ on each residue lane, driven by an explicit periodic source and coupled
-through moving walls. The template law makes the coupling arithmetic, but the recursion of
+automaton over $\GF$ acts on each residue lane, and moving walls couple the lanes.
+The periodic source of \cref{thm:source} drives the lanes on the specified guarded continuations.
+The template law makes the coupling arithmetic, but the recursion of
 \cref{prop:recursion} still reads the actual neighbouring words. An autonomous arithmetic recurrence
 for the sequence of right retreats would be a natural next target. The work of~\cite{deepmind2026} studies halting reductions and their classification. Our
 obstructions instead concern specific deterministic update rules and proposed tape summaries, and

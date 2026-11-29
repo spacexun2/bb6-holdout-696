@@ -4,7 +4,7 @@ The blank-tape question reduces exactly to whether an integer iteration starting
 
 ## Machine and conventions
 
-Shawn's original 181,851-machine database uses the zero-based index **55875** (physical record **55,876**). The frozen 2026-10-30 list of 608 holdouts places the same table on one-based line **208**. The SHA-256 values of the original database gzip and frozen text are, respectively, `81c43b57e7fe618b5b42a961d0b02837caebb73fd80df7e68089c78c9d81aa1f` and `a5229ff6abd03dd30c59784c0d4e1465754991d197878c139951860ddcab556a`. [Shawn database release](https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136) · [Frozen 608 list](https://wiki.bbchallenge.org/w/images/5/5e/BB6_holdouts_608.txt) · [Holdouts revision 11716](https://wiki.bbchallenge.org/w/index.php?oldid=11716)
+Shawn's 181,851-machine database uses the zero-based index **55875** (physical record **55,876**). The frozen 2026-10-30 list of 608 holdouts places the same table on one-based line **208**. The [external snapshot instructions](../../README.md#external-snapshot-data) give both verified database downloads, their archive and decompressed SHA-256 values, the frozen 608 list, and the index-check command. See also [Holdouts revision 11716](https://wiki.bbchallenge.org/w/index.php?oldid=11716).
 
 `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA`
 
@@ -76,7 +76,7 @@ The Explorer sources below are pinned to repository head `53d72c3b6eeeeca445bb59
 
 ## Bounded reproduction
 
-Run from this directory with Python 3.10+ and its standard library. The aggregate command checks both machine tables, Bell costs, all three recovery implementations, the fixed-modulus example, and the forward witnesses. Pass `--only NAME` to run one named check or `--list` to list the checks. Each subprocess has a 20-second timeout. The forward run is capped at 2,048 integer rounds, and the two forward witnesses are replayed from fixed inputs.
+Run from this directory with Python 3.10+ and its standard library. The aggregate command checks both machine tables, Bell costs, all three recovery implementations, the fixed-modulus example, and the forward witnesses. Pass `--only NAME` to run one named check or `--list` to list the checks. The timeout defaults to 120 seconds per subprocess. Use `--timeout-seconds N` with a positive integer to override it. The forward run is capped at 2,048 integer rounds, and the two forward witnesses are replayed from fixed inputs.
 
 ```sh
 python -B checks/reproduce.py

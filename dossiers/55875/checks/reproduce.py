@@ -27,7 +27,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=CHECKS)
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--timeout-seconds", type=int, default=120,
+                        help="timeout for each subprocess (default: %(default)s seconds)")
     args = parser.parse_args()
+    if args.timeout_seconds < 1:
+        parser.error("--timeout-seconds must be a positive integer")
     if args.list:
         print(*CHECKS, sep="\n")
         return
@@ -35,10 +39,15 @@ def main():
     for name in names:
         command = CHECKS[name]
         print(f"\n[{name}] python -B {' '.join(command)}", flush=True)
-        result = subprocess.run(
-            [sys.executable, "-B", "-X", "utf8", *command], cwd=ROOT, timeout=20,
-            check=True, capture_output=True, text=True, encoding="utf-8",
-        )
+        try:
+            result = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", *command], cwd=ROOT,
+                timeout=args.timeout_seconds, check=True, capture_output=True,
+                text=True, encoding="utf-8",
+            )
+        except subprocess.TimeoutExpired:
+            parser.exit(1, f"[{name}] timed out after {args.timeout_seconds} seconds. "
+                           "Increase --timeout-seconds to retry.\n")
         output = result.stdout.strip()
         if name == "affine":
             rows = [json.loads(line) for line in output.splitlines()]

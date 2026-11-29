@@ -9,7 +9,9 @@ From the repository root, `python build.py` checks the formal inverse, concrete 
 ```sh
 c++ -O3 -std=c++17 58953-recon-2026-11-28T0736/pascal_replay.cpp -o pascal_replay
 ./pascal_replay --birth-pair
-./pascal_replay 400000 600 events.tsv
+./pascal_replay 400000 540 events.tsv
 ```
+
+The replay accepts a wall-clock cap of 1 to 540 seconds. For a shorter smoke test, use `./pascal_replay 1000 30 smoke-events.tsv`.
 
 The 400,000 list steps and the initial comparison of 1,000 raw-to-list steps are finite evidence. [Recorded replay](../../58953-recon-2026-11-28T0736/replay.log) · [Private crossing pair](../../58953-recon-2026-11-28T0736/matched-births.log)

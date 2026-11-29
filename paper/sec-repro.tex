@@ -4,15 +4,16 @@
 The holdout list is the file \texttt{BB6\_holdouts\_608.txt} of 30~October~2026 from~\cite{bbwiki},
 with SHA-256
 \texttt{a5229ff6abd03dd3\allowbreak 0c59784c0d4e1465\allowbreak 754991d197878c13\allowbreak 9951860ddcab556a}.
-Indices refer to Shawn's database of 181{,}851 machines, whose compressed file has SHA-256
+Indices refer to Shawn's database of 181{,}851 machines. The original gzip archive used here has SHA-256
 \texttt{81c43b57e7fe618b\allowbreak 5b42a961d0b02837\allowbreak caebb73fd80df7e6\allowbreak 8089c78c9d81aa1f}.
 Machine \#696 is on line~2 of the list.
 
 \paragraph{Formal proofs.}
-All Lean files import only the Lean~4.34.0 standard library. They contain no \lean{sorry}
-and declare no axioms. For every theorem cited in this paper we printed its axioms. The kernel
-statements depend only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. No proof
-uses \lean{native\_decide}. The kernel checks the 510 rows of \cref{thm:right} and the 67 batches,
+The 93 Lean modules listed in \cref{app:artifacts} use only the Lean~4.34.0 standard library.
+They contain no \lean{sorry} or \lean{native\_decide} and declare no axioms.
+The formal declarations cited in this paper were audited and depend only on
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The kernel checks the 510 rows
+of \cref{thm:right} and the 67 batches,
 with 2{,}114 returning trips in total, of \cref{lem:anchor}, using \lean{decide +kernel} on
 evaluators that are proved equal to the raw semantics. The 67-batch anchor module took 483.76
 seconds on a desktop computer. \Cref{app:artifacts} lists the hashes of all 93 Lean sources and the

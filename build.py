@@ -128,7 +128,7 @@ def build(command, jobs, output):
                     raise
                 finished.add(name)
     print(f"Compiled all {len(finished)} sources in {monotonic() - start:.2f} s. Checking axioms.", flush=True)
-    subprocess.run([sys.executable, str(ROOT / "audit_build.py"), str(output), *command],
+    subprocess.run([sys.executable, "-B", str(ROOT / "audit_build.py"), str(output), *command],
                    cwd=ROOT, env=env, check=True)
     print(f"Cold build and axiom audit: {len(finished)} sources, {monotonic() - start:.2f} s.",
           flush=True)
