@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={BB(6) holdout 696: the left-end closure, the first-wall obligation, and two locality obstructions},pdfauthor={Xiang Qiu}}
+\title{BB(6) holdout \#696: the left-end closure, the first-wall obligation, and two locality obstructions}
+\author{Xiang Qiu\\ {\small Independent researcher}}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Explorer's finite left-window closure for BB(6) holdout \#696 can be initialized at a kernel-checked blank-tape anchor. A single-residue guard rules out left-window origins of state \(F\) without a separate assumption about a token chain traversing the first segment. Maintaining the guard is a middle-tape problem. For ordinary contacts between the first two segments, we derive an exact wall-distance minimum and a sharp small-margin test. We give two locality obstructions, one by programming finite contact schedules and the other by preserving the anchor's entire first-segment projection. The true right neighbor excludes the specific latter path after two intervals. The constructions have no established blank-tape reachability. The blank-tape halting question remains open.
+\end{abstract}
+
+\section{The left window and its interface}
+We use the machine and blank start of \cite{qiu}:
+\begin{center}
+\small\verb|1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB|.
+\end{center}
+The only undefined instruction is \(F0\). A fresh trip starts in \(A\) on a new blank to the left of the work tape. Offsets are measured from that blank. A \emph{blip} is the three-step return with a zero at offset 1. A \emph{deep trip} has offset 1 equal to one; ordinary deep trips use the homogeneous sweep and the ordinary \(B0\) return. A normalized update comprises a deep trip and its following blip, if any. A \emph{segment} groups successive tape zeros (holes) in one residue class modulo three; a wall is the seam across consecutive holes of different classes. We use ordinary contact to mean a normalized trip at a unit-gap wall with the ordinary return and the stated countdown law in force.
+
+Explorer's PR \#658 introduced the padded left-window closure \cite{left}. Its window ends at offset 30 and it uses residue-compatible choices for offsets 31 and 32. Our independent reconstruction gives \ClosureStates{} windows and \ClosureEdges{} transitions, with \ClosureFReads{} visits to \(F\) in the padded execution. This is a script check of a finite projection. At the physical interface one must show that the real tape has the aligned collar supplying the pad. The kernel-checked anchor after \AnchorTrip{} trips supplies that collar through offset \AnchorCut{} at raw step \AnchorStep{}. The reconstructed graph contains this anchored window. After \ContactTrip{} trips, at raw step \ContactStep{}, a second kernel-checked anchor gives a fresh ordinary contact, where the first wall has right hole \(Q=\AnchorQ\) and left hole \(M=\AnchorM\). The two anchors also give left-window seeds for the finite graph calculation.
+
+\begin{proposition}[Left origin, kernel-checked]\label{prop:left}
+At a finite-support fresh trip suppose that offset 1 equal to one implies offset 2 equal to one, and that all zeros at offsets \(2,\ldots,c\) lie in one residue class modulo three. The trigger zero of an \(F\) episode whose preceding atom is absent or ordinary lies beyond \(c\). This applies to the start of the last episode in any fatal trip.
+\end{proposition}
+\begin{proof}
+Use the kernel-checked atom decomposition in \file{FirstFailure.lean}. A first episode would need the forbidden opener \(10\). Otherwise an ordinary atom ends at a zero \(p\), and the trigger zero is exactly at \(p+2\). Within the collar the two zeros would have to have the same residue. The fatal parser absorbs the maximal terminal chain of token atoms into the final episode, even if earlier episodes already resolved. It therefore supplies the absent-or-ordinary preceding atom required by the statement.
+\end{proof}
+
+This removes assumption (b), the proposed need to forbid a left-originating token chain from traversing the first segment. The other obligation is geometric: the aligned collar must be maintained, or its first failure must be dealt with. A successful fresh trip itself guarantees transport only through \(c-2\) in the new coordinates. The prepared witness checked in \file{FirstFailure.lean} attains this loss. Explorer's projected right-hand periodic profiles, including the depth-\(12\,000\) check in PR \#662, use a separate seed and an ordinary-entry interface \cite{right}. The earlier \(119\)-cell certificate and global progress theorem are independent results of \cite{qiu}.
+
+\section{The first-wall calculation}
+Consider an interval between normalized unit-gap contacts with the same first and second segments, both surviving, under the ordinary countdown law. Write \(Q_i=M_i+1\), where \(M_i\) is the offset of the last first-segment hole. Write \(d_i\) for the first persistent hole offset. The first contact removes \(r\ge1\) right-end lane slots from the first segment and reveals a replacement hole \(s\ge1\) lane slots into the second. The interval has \(N=1+r+s\) deep updates, \(b\) blips and terminal-blip indicator \(\beta\). Set \(B=b-\beta\). The first cut moves the left hole of the wall by \(3r\) cells, and each raw return moves the fresh origin one cell left. Therefore
+\begin{equation}\label{eq:floor}
+ M_1-M_0=1+s+b-2r,\qquad
+ \min_{\text{raw trip starts}}Q
+ =\min(Q_0,Q_1-\beta)
+ =\min(Q_0,Q_0+1+s-2r+B).
+\end{equation}
+Here the countdown lands two cells closer on each subsequent deep return, with at most one cell recovered by a blip. After the resetting update the lowest subsequent landing is just before the final optional blip. The model minimum is checked in \file{WallBudget.lean}. The transfer to raw trips uses the written ordinary-atom and gap-countdown laws.
+
+\paragraph{Compensation.}
+For left-marker cuts of lengths \(\lambda\), let \(A=\sum(\lambda-1)\) and \(C=\sum\lambda\). The shift of the first hole satisfies \(\Delta d=b-2N+3C\); each deep update either gives a blip or cuts the left marker, so \(C=A+N-b\). Hence
+\[
+ \Delta(2M+d)=3(1+s-r+A).
+\]
+When the first left cut occurs in the interval, its length \(\lambda\) can be read from the entry word by applying the needed power of \(1+X\) over \(\F\) and accounting for the first wall deletion. The hypotheses \(r\le2s+1\) and \(3(r-s-1)\le d_0-3+3(\lambda-1)\) suffice for \(\Delta M\ge0\). Indeed, before the first cut there are \(u=d_0-3\) consecutive blips, after it at least \(h=\min(N-u-1,3\lambda-2)\), and the remaining updates cannot contain consecutive left cuts. Substituting \(b\ge u+h+\lfloor(N-u-1-h)/2\rfloor\) in \eqref{eq:floor} gives the claim. When there is a cut, let \(a^*\) be the smallest integer at least \(\max(0,\lfloor(d_1-2)/3\rfloor)\) with parity \(d_1-d_0-N\). The final cut implies \(d_1\le4+3(\lambda-1)\), and the distance identity fixes the parity of \(A\). Thus \(2\Delta M\ge3(1+s-r+a^*)-(d_1-d_0)\). The arithmetic is checked in \file{MarkerBudget.lean}; the tape correspondence is written. Starting at \(M=\AnchorM\), nonnegative sums of these lower bounds on the successive complete \(16\)-interval windows starting at large retreats, and lower bounds of \(-19\) on their prefixes, would retain \(M\ge785\) at normalized endpoints. Here the partition takes a single interval when \(r\le s+1\), whose endpoint cannot lose margin. In the saved finite contact data the \FullWindows{} complete large-retreat windows have minimum total lower bound \(\WindowTotal\) and minimum available prefix lower bound \(\WindowPrefix\). The first-cut test adds \AddedCuts{} one-interval certificates in the separate short run. These observations leave the unbounded window condition open.
+
+\paragraph{Width and lead.}
+In lane slots the first width changes by \(1+s-C\). At a deep trip with first hole \(d\ge3\) and first wall gap \(g\ge1\), \(Q=d+3(w-1)+g\), so \(w\ge12\) gives \(Q\ge37\). On a full sweep with no first-segment marker or wall cut, the first segment gains a slot and every surviving competitor gains at most one, preserving its additive lead if identities are retained. With a surviving right neighbor a first-wall reset changes the lead over that neighbor by \(1+s-r-\lambda\), where \(\lambda=0\) if there is no left cut on the resetting trip. These are kernel-checked arithmetic statements with a written interpretation. In a raw synthetic example with the anchor's left window, wall offset and right tail, widths \(\LeadBefore\) become \(\LeadAfter\), while \(Q\) grows from \(\AnchorQ\) to \(\LeadWallAfter\). The radius or word of the right neighbor alone cannot bound \(r\): one may insert an arbitrarily long packed run at the right edge of a synthetically extended first segment.
+
+\begin{theorem}[One-interval collar]\label{thm:collar}
+Under the surviving same-neighbor hypotheses of \eqref{eq:floor}, either \(Q_0\ge51\) or \(Q_0\ge34,\ s\ge7\) suffices for the entire interval to have \(Q\ge34\) at raw trip starts. If its next normalized contact has \(Q_1\le50\), then \(Q_0\le92\).
+\end{theorem}
+\begin{proof}
+The virtual left clock is fixed by the starting word, the initial first-hole offset and the initial right trim of the first block. Its cumulative blip count is nondecreasing in the length queried. The corrected endpoint \(Q_1-\beta\) can therefore be bounded at \(s=1\) or \(s=7\), respectively. The coarse blip bound \(2b\ge r+s+\min(N,d_0-3)\), together with \(r\le w\) and \(r\le w-2\) at \(d_0=3\) in the surviving branch, reduces the exceptional cases to \(15\le w\le19,\ 3\le d_0\le8,\ w-r\le3\) or \(10\le w\le13,\ 3\le d_0\le7,\ w-r\le3\), respectively. The right-end run, the following missing hole when present, and the left endpoint leave at most one free coefficient. Both finite strips have corrected minimum 34. For the predecessor claim the same bound gives \(2Q_1\ge Q_0+8\) (using the stronger run bound if \(d_0=3\)). The arithmetic, monotonicity and finite strips are checked in \file{LeadClosure.lean}; \eqref{eq:floor} supplies the raw interface.
+\end{proof}
+The two thresholds are sharp in the ordinary model. Raw synthetic starts at \((Q_0,s)=(50,1)\) and \((34,6)\) give corrected endpoints \(\FirstSharp\) and \(\SecondSharp\). Their blank-tape reachability is open. On the saved data all \RegularIntervals{} complete interval minima are at least \SampleMin{}.
+
+\section{Two locality obstructions}
+\begin{theorem}[Forward schedule obstruction]\label{thm:forward}
+Any finite sequence of positive pairs \((r_i,s_i)\) can occur as consecutive ordinary same-neighbor first-wall contacts of a finite-support synthetic tape, jointly with any legal finite left-marker clock for those updates. The clock starts with \(d\ge3\), decreases \(d\) by one at an update with \(d>3\), and at \(d=3\) chooses any cut length \(\lambda\ge1\) and sets \(d'=1+3(\lambda-1)+3\).
+\end{theorem}
+\begin{proof}
+Represent each adjacent residue wall by its gap \(1+3c\). Place more initial zero clocks than the total number of required deep updates. At each update the first zero clock selects the return wall, earlier clocks decrease and later ones are untouched. Reset the first wall using the prescribed pairs and other selected walls with \((1,1)\). There is always a still unused zero clock while constructing this finite schedule. Thus the intended first contacts have the required spacing in deep updates. Blips do not alter these clocks.
+
+At each endpoint write the local hole word \(P\) inward in lane slots with constant coefficient one. A full pass multiplies by \(U=1+X\); an untouched endpoint is unchanged. At a right or left-marker cut of length \(j\) the endpoint map is \((UP+1)/X^j\). For a replacement on the right block it is \((P+1)/X^j\). Inverting modulo sufficient powers of \(X\) is possible since \(U\) has constant coefficient one. The endpoint of each target word has coefficient one, which fixes the requested cut exactly. Pad the two endpoint words of each segment with more unmarked slots than the sum of all displacements and the finite propagation radius. Their dependency regions are then disjoint throughout the schedule. With ordinary atoms between walls, the first available adjacent pair of holes supplies the required \(B0\) turn; the pad keeps the terminal blank beyond the visited part. This gives the claimed finite real execution by induction on the scheduled updates.
+\end{proof}
+The written construction is supported by independent raw replays. A synthetic tape sharing the anchor's left window and first five contact pairs subsequently loses \ForwardLoss{} cells in \(16\) contacts, while following an allowed left-window path. The same independence problem appears when actual wall pairs are paired with allowable padded left paths: the normalized graph admits a cycle with one blip per two deep updates, and its lower average bound \(1/2\) is sharp. The finite graph edges were checked by script. Lean checks the indicated path, cycle and edge inequality. A proof using independent left-window and wall constraints must exclude these pairings by additional joint information.
+
+\begin{proposition}[Backward obstruction for the full first-segment projection]\label{prop:reverse}
+Consider the graph of ordinary first-wall contact transitions projected to the full first segment, first-hole offset, first wall position and left window, allowing the right tape to vary. Every backward-closed set in this graph containing the risk entries must contain the actual blank anchor projection.
+\end{proposition}
+\begin{proof}
+The saved synthetic start matches the anchor through offset \AnchorQ{} inclusive. The raw execution gives \ReverseIntervals{} consecutive ordinary intervals through the first guard loss. Its last interval starts with \(Q=\ReverseEntryQ\), \(s=\ReverseEntryS\), then reaches \(Q=\ReverseFirstQ\) at raw step \ReverseLossStep{} measured from the synthetic start. It completes at \(Q=\ReverseEndQ\). The matching projected start and projected edges transport membership backwards. The tape and full labeled path are independently replayable. First-segment successor reconstruction with specified right trim admits a unique projected inverse on the applicable branches; \file{ReverseContacts.lean} checks the inverse arithmetic. This uniqueness is useful for finding the witness and is unnecessary for the backward membership argument.
+\end{proof}
+The synthetic tapes in both obstructions have no established reachability from the blank tape. The reverse witness completes the checked execution without visiting \(F\) or halting. Both results concern the stated projected relations.
+
+\section{What the true right word rules out}
+At the actual first-wall anchor the second-segment hole word \(W\), measured from its left hole, is \(\mathtt{\AnchorRightWord}\). Given a spacing \(s\), the left deletion first replaces \(W\) by \((W+1)/X^s\). Over the subsequent \(r+s\) sweeps the word is multiplied by \(U^{r+s}\) plus propagated far-end cut sources. In a cut at sweep \(e\), with previous degree \(d_e\), the added term at the interval output is \(X^{d_e+1}U^{r+s-e}\). Thus the next spacing reads \(\operatorname{ord}_X(W_{\mathrm{next}}+1)\). This formula assumes the same right block survives and is swept under the ordinary countdown.
+
+\file{ClockCheck.lean} checks the actual anchor, the first two left runs and all \FarSchedules{} choices of full passes or far-end cuts across the two intervals. The first two spacings are one and one. If the intervals complete in the regular model, the third right word is \(5\bmod 8\) and the third spacing is two. The synthetic path has third spacing one. The paths first differ in a tape cell at anchor-relative offset \EditedCell; flipping just that cell in the actual anchor also changes the third readout to one in a raw replay. The finite kernel calculation and the written tape interface exclude this labeled path from the true anchor. The recurrence consumes \(s\) low slots per contact, and further right cuts can enter the query as the block is trimmed. Reusing the proof indefinitely would require regenerating the queried prefix or controlling the neighboring clocks.
+
+\section{Scope of the failed approaches and the remaining claim}
+\begin{itemize}
+\item \textbf{Age alignment.} In \CohortRows{} recorded events from \CohortCount{} actual cohorts, equal source age, full right-edit history, cumulative left trim and both wall gaps still allow different readouts. Different left-edit times and locations leave a low coefficient after reanchoring.
+\item \textbf{Depth rescaling.} Across \DeepPairs{} sampled deep neighboring pairs, neither rounded multiplier \(1.24\) nor \(1.25\) hits the next depth. The profile is approximate at these scales.
+\item \textbf{Monotone segment profile.} The actual first-wall anchor already reverses the proposed monotone depth ordering in both span and hole count. Its surviving-block additive lead under ordinary sweeps does not cover cutting and changing neighbors.
+\item \textbf{Splitting the wall and the left window.} The forward construction permits choices independently licensed by the two summaries that have a negative net wall budget.
+\end{itemize}
+
+From the anchored \(Q=\AnchorQ\), at the first guard loss in a regular same-neighbor interval the entry satisfies
+\[
+ 34\le Q_0\le50,\qquad 1\le s\le6,\qquad Q_0+1+s-2r+B<34 .
+\]
+In the completed regular model the last inequality is the exact loss test within that strip. From a regular predecessor its entry \(Q_0\le50\) also forces the preceding \(Q\le92\). The remaining regular obligation is to exclude such an entry on the actual orbit, or prove safety and recovery at its first failing exit. The bounds also protect successful prefixes matching the virtual countdown until an anomalous interface. Wall changes, gap-two contacts and middle-originated token sweeps require separate arguments. This reduces the left-window question to the actual middle-tape trajectory.
+
+\section*{Reproduction and evidence}
+The companion evidence instructions list commands for raw witnesses, finite counts and Lean 4.34.0 modules. The script-generated \file{numbers.tex} reads the included evidence and verifier output. Kernel checks cover the named statements within their formal models. The protocol connecting the regular intervals to raw trips and the unbounded schedule construction use the written arguments. Counts of observed events, finite graph tests and raw replays carry finite scope. The evidence bundle records SHA-256 digests for all members. Earlier definitions and the full blank anchor are pinned to \cite{qiu}.
+
+\section*{Use of AI tools}
+The author used OpenAI Codex and Claude Code for exploratory calculations, drafting, Lean development and independent checks. The author takes responsibility for the claims and citations. The verification scope of each result is stated above.
+
+\begin{thebibliography}{9}\small
+\bibitem{qiu} X. Qiu. \emph{The BB(6) Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates}. 2026. \href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{Proofs and manuscript at revision \texttt{009aae7}}.
+\bibitem{left} busy-beaver-explorer. \emph{The left end is closed for any first-segment content}. 28 November 2026. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}{PR \#658}.
+\bibitem{right} busy-beaver-explorer. \emph{The right end followed exactly to depth 12,000}. 28 November 2026. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662}{PR \#662}; \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/fc73c0078065dd1da002bda16342609ad55aba9c}{repository snapshot \texttt{fc73c00}}.
+\end{thebibliography}
+\end{document}
