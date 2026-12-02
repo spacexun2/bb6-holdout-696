@@ -1,8 +1,10 @@
-# The left-end closure and first-wall obligation for BB(6) holdout #696
+# An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout #696
 
-This note by Xiang Qiu connects Explorer's left-window closure to a blank-tape Lean anchor, gives exact conditions for a regular first-wall interval to stay safe, and exhibits two obstructions to proving that safety from local summaries. It also checks that the actual right neighbor rules out one specific synthetic path. The halting status is open.
+This paper by Xiang Qiu connects Explorer's left-window closure to a blank-tape Lean anchor, gives an exact wall-distance minimum and a sharp risk strip in the regular same-neighbor model, and gives two obstructions to proving collar maintenance from local summaries. The actual right neighbor excludes one particular synthetic history. The blank-tape halting question remains open, and the synthetic histories have unproved blank reachability.
 
-[Read the research note (PDF)](note.pdf). The proof snapshot used here is [v1.3.2](https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b). The window closure and traveling profile are due to Explorer [#658](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658) and [#662](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662), respectively. The evidence archive contains our independent checks and constructed witnesses. Explorer code is cited upstream.
+[Paper (PDF)](note.pdf) · [TeX source](main.tex) · [Evidence archives](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.0) · [Companion paper on the exact gap iteration](https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.0/gap-iteration-note)
+
+The proof snapshot used here is [v1.3.2](https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b). The window closure and traveling profile are due to Explorer [#658](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658) and [#662](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662), respectively. The evidence archive contains constructed witnesses and checks by separate AI sessions. The written proofs remain unrefereed. Explorer code is cited upstream.
 
 ## Verify the evidence
 
@@ -32,6 +34,6 @@ Build the proof snapshot into a separate empty directory using the repository's 
 
     python -B restart-note/check_lean.py evidence-696 --lean-path /path/to/base-olean
 
-The restart checker audits ten certificate sources and their printed axiom dependencies. The full left projection is checked by finite script. The raw correspondence for the interval calculations and the unbounded synthetic schedule uses the written proof. The base 93 Lean file digests are covered by the parent repository checker.
+The restart checker audits ten certificate sources and their printed axiom dependencies. The archive records the earlier Lean and numerical audit outputs in `696-restart-2026-12-01/note-evidence/`. The full left projection is checked by finite script. The raw correspondence for the interval calculations and the unbounded synthetic schedule uses the written proof. The base 93 Lean file digests are covered by the parent repository checker.
 
-From the note source directory, run `pdflatex -no-shell-escape main.tex` twice, or run `tectonic main.tex`. The bibliography is part of the TeX source. Code and data have the repository's Apache-2.0 license. The note text is under CC BY 4.0.
+From the paper source directory, run `pdflatex -no-shell-escape main.tex` twice, or run `tectonic main.tex`. The bibliography is part of the TeX source. Code and data have the repository's Apache-2.0 license. The paper text is under CC BY 4.0.

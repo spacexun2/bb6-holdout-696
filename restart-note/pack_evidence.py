@@ -1,4 +1,4 @@
-"""Build and audit the evidence archive for the #696 first-wall note."""
+"""Build and audit the evidence archive for the #696 first-wall paper."""
 
 import argparse
 import gzip
@@ -19,6 +19,7 @@ from check_release import public_text
 
 STAGE_FILES = """
 cc/lend_check.js
+note-evidence/LEAN-AUDIT.txt note-evidence/NUMBERS-AUDIT.txt
 codex/FirstFailure.lean codex/FirstWallAnchor.lean codex/LeadClosure.lean
 codex/MarkerBudget.lean codex/ReverseContacts.lean codex/RightSpan.lean
 codex/SegmentSpan.lean codex/WallBudget.lean codex/WindowSplit.lean

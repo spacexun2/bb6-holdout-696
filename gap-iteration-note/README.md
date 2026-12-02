@@ -1,10 +1,10 @@
-# BB(6) holdout #696 remains open
+# BB(6) Holdout #696 as an Exact Integer Gap Iteration
 
 Theorem 1 gives an exact hole-gap iteration verified in Lean. Proposition 2 traces a hypothetical halt to the exterior history of the producer of the first protected singleton deletion, with mixed kernel and written evidence. Proposition 3 gives the near-left exclusion by written induction and finite checks. The independent reviews were conducted in separate AI sessions. The written proofs remain unrefereed.
 
-[Read the note](note.pdf) · [TeX source](main.tex) · [Novelty and attribution audit](NOVELTY.md)
+[Read the paper](note.pdf) · [TeX source](main.tex) · [Evidence archives](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.0) · [Novelty and attribution audit](NOVELTY.md)
 
-Proposition 3 uses the 1 December note's first-wall analysis. Its repository path is `restart-note/` at revision `420b32d0f983f44f123bb49e1a53a803d6807514`. The companion for that earlier note is `bb6-696-restart-evidence.zip`. [Earlier note at the cited revision](https://github.com/spacexun2/bb6-holdout-696/tree/420b32d0f983f44f123bb49e1a53a803d6807514/restart-note)
+Proposition 3 uses the first-wall analysis in *An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout #696*. Its companion archive is `bb6-696-restart-evidence.zip`. [Companion paper and evidence instructions](https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.0/restart-note)
 
 ## Reproduce the checks
 

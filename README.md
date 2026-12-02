@@ -4,7 +4,10 @@ This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Bound
 
 **[Diderot preprint (OA:e5fb9868)](https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d)** · [Read the paper (PDF)](bb6-holdout-696.pdf)
 
-[Follow-up note on the left-window interface and the first wall](restart-note/README.md)
+Two follow-up papers and their evidence archives are available in the [v1.4.0 release](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.0).
+
+- [BB(6) Holdout #696 as an Exact Integer Gap Iteration](gap-iteration-note/README.md)
+- [An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout #696](restart-note/README.md)
 
 We study the six-state, two-symbol machine `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB`, index 696 in Shawn Ligocki's BB(6) database. Its halting status from the blank tape remains open.
 
