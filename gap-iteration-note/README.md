@@ -1,8 +1,10 @@
 # BB(6) holdout #696 remains open
 
-This research note by Xiang Qiu gives an exact hole-gap iteration verified in Lean and a separately reviewed reduction from a hypothetical halt to an exterior history supplying the first protected singleton deletion.
+Theorem 1 gives an exact hole-gap iteration verified in Lean. Proposition 2 traces a hypothetical halt to the exterior history of the producer of the first protected singleton deletion, with mixed kernel and written evidence. Proposition 3 gives the near-left exclusion by written induction and finite checks. The independent reviews were conducted in separate AI sessions. The written proofs remain unrefereed.
 
 [Read the note](note.pdf) · [TeX source](main.tex) · [Novelty and attribution audit](NOVELTY.md)
+
+Proposition 3 uses the 1 December note's first-wall analysis. Its repository path is `restart-note/` at revision `420b32d0f983f44f123bb49e1a53a803d6807514`. The companion for that earlier note is `bb6-696-restart-evidence.zip`. [Earlier note at the cited revision](https://github.com/spacexun2/bb6-holdout-696/tree/420b32d0f983f44f123bb49e1a53a803d6807514/restart-note)
 
 ## Reproduce the checks
 
@@ -19,6 +21,6 @@ python -B check_near_left.py /path/to/extracted/evidence --graph
 
 The `check_lean.py` command builds the prerequisites from Git revision `009aae7f5a47b15c1b4020c433683840544fd27b`, rebuilds the exact gap theorem, and runs its executable controls. Use `--lean-path /path/to/base-olean` in place of `--base-repo` to reuse a compatible build. Use `--lean /path/to/lean` if the desired Lean binary is outside the search path. The near-left graph recreation uses Node.js. Omitting `--graph` runs the shorter exception checks. [Pinned Lean prerequisites](https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b)
 
-The archive includes the review records, mixed-evidence proofs, finite outputs, and exact theorem sources. The Lean command checks the exact gap equivalence and its controls. Some archived Lean sources document separately scoped components of the first-deletion reduction and near-left handoffs. The short numerical check rereads archived outputs. The full replay checkpoint is represented by its counters, size, and two SHA-256 digests.
+The archive includes the review records, mixed-evidence proofs, finite outputs, and exact theorem sources. The Lean command checks Theorem 1 and its controls. The complete recorded run from the pinned baseline is `evidence/N1-COLD-LEAN.log` in the archive. Some archived Lean sources document separately scoped components of Propositions 2 and 3. The short numerical check rereads archived outputs. The full replay checkpoint is represented by its counters, size, and two SHA-256 digests.
 
 Build the manuscript with `python -B build_note.py` and Tectonic, or with `python -B build_note.py --engine pdflatex` and TeX Live. The bibliography is part of the source. [Numerical macro audit](NUMBERS-AUDIT.tsv)

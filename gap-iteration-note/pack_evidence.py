@@ -31,7 +31,7 @@ OMISSION = "evidence/proof/frozen-replay/OMITTED-CHECKPOINT.json"
 
 # Allowlist of local project artifacts. Proof and data files retain their stage paths.
 EVIDENCE = """
-G4.md G5.md G7.md proof/STATEMENT.md proof/PROOF.md proof/OPEN.md proof/DEPENDENCIES.md
+N1-COLD-LEAN.log G4.md G5.md G7.md proof/STATEMENT.md proof/PROOF.md proof/OPEN.md proof/DEPENDENCIES.md
 proof/independent-g5/REVIEW.md proof/independent-g6/REVIEW.md
 proof/REPRODUCE.md
 proof/frozen-replay/FINAL.json proof/frozen-replay/FINAL.log

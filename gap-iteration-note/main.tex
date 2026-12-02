@@ -6,7 +6,6 @@
 \usepackage{booktabs,tabularx,array}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\F}{\mathbb F_2}
 \newcommand{\ord}{\operatorname{ord}_X}
@@ -44,6 +43,11 @@ showing the limits of several candidate summaries.
 \end{abstract}
 
 \section{Status and conventions}
+\noindent
+\textbf{Theorem~\ref{thm:gap} (\kernel).} Exact blank-run equivalence with the hole-gap iteration.\\
+\textbf{Proposition~\ref{prop:deletion} (mixed).} Halting requires an exterior history for the first deletion's producer.\\
+\textbf{Proposition~\ref{prop:near-left} (\written).} No fatal read through offset \(\LeftSafe\) from a fresh head.
+\par\medskip
 The machine is entry \#696 in Ligocki's zero-indexed holdout list
 \cite{ligocki}, in the standard six-state, two-symbol setting
 \cite{bbchallenge}. It has states \(A,\ldots,F\) and the transition table
@@ -66,7 +70,10 @@ completed count. A hole is a zero. A \emph{fresh} configuration has
 state \(A\) on a hole with every cell strictly to its left blank. A trip
 ends at the next such configuration or at \(F0\).
 Write \(H\) for its fresh head and \(R\) for its input historical right
-record. The moving cuts are
+record. Trip \(k\) starts at the fresh configuration with \(H=-k\).
+The start step is the number of instructions completed on reaching
+that configuration. The anchors and Table~\ref{tab:census} use this
+convention. The moving cuts are
 \[
  K=R-\WindowInset,\qquad C=R-\RightSafe,\qquad E=R-\GuardInset .
 \]
@@ -81,14 +88,21 @@ last hole. A nonfirst lane is protected when its first hole is at most
 \(C\).
 
 \paragraph{Evidence.}
-\kernel\ means checked by the Lean kernel with the dependencies listed
-in the companion archive. \written\ means a written argument with
-finite checks and independent review where cited. \finite\ means a
-computation on an explicitly delimited input. The kernel theorem concerns
-the executable Lean model and the original instruction table. The
-chronological protection reduction in Section~\ref{sec:reduction} has
-separate written steps. The C++ and Python replays provide finite
-evidence only.
+\kernel\ means checked by the Lean kernel.
+\written\ denotes an unrefereed written proof with finite checks where
+cited. Independent review in this note means that separate AI sessions
+compared the claims with their evidence without being given the expected
+verdict. The written proofs have had no line-by-line review by a human
+expert. Mixed evidence combines kernel-checked components with written
+steps. \finite\ means computation on an explicitly delimited input.
+
+The proof modules for Theorem~\ref{thm:gap} were built with Lean 4.34.0
+using \file{--trust=0} and replayed with \file{leanchecker}. The theorem
+uses only \file{propext}, \file{Classical.choice}, and \file{Quot.sound}.
+Interpreting it as a result about holdout \#696 also requires checking
+the transcription of the twelve table entries, the definitions of
+blank execution, fatal cell, and historical right record, and the
+prerequisite modules pinned at revision \texttt{009aae7} \cite{qiu}.
 
 \paragraph{Relation to the earlier preprint.}
 The earlier preprint (source version 1.3.2) establishes right-boundary
@@ -155,7 +169,7 @@ fold or fatal coordinate. From blank the initial gap list is empty
 and \(H=R=0\). The first iteration folds at coordinate \(1\) and
 returns with \(H=-1\), \(R=1\) after three completed instructions.
 
-\begin{theorem}[\kernel]
+\begin{theorem}[\kernel]\label{thm:gap}
 For every completed-instruction count \(n\), fatal coordinate \(x\)
 and record \(R_*\), the original blank execution reaches \(F0\) with
 \((n,x,R_*)\) if and only if the executable gap iteration from the blank
@@ -225,7 +239,7 @@ nonfirst protected packed lane, its incoming left and right gaps are
 protected deletion after the anchor. A packed lane has a hole at
 every lane slot from its first through its last hole.
 
-\begin{proposition}[Mixed evidence]
+\begin{proposition}[Mixed evidence]\label{prop:deletion}
 If the original blank run halts, there is a first post-anchor
 protected singleton deletion. The particular singleton it deletes
 was supplied by a strictly earlier qualifying cut. The last left root
@@ -242,7 +256,7 @@ Excluding this linked exterior history suffices for nonhalting.
 \toprule
 Link & What is established & Evidence scope\\ \midrule
 Fatal read to middle or near left & Raw \(R_{\rm fatal}=\max(R,x)\). Right-\(\RightSafe\) safety gives \(x\le C\). & \kernel. \file{HaltJoin.lean} also partitions the fatal positions at \(H+\LeftSafe\).\\
-Guard to first deletion & Through the first deleting trip's input the \(E\)-guard propagates on completed nondeleting trips. A guarded fatal input is impossible. & \written, twice independently reviewed; kernel anchor, actual trip projection and conditional first-failure join.\\
+Guard to first deletion & Through the first deleting trip's input the \(E\)-guard propagates on completed nondeleting trips. A guarded fatal input is impossible. & \written, with two separate AI reviews; kernel anchor, actual trip projection and conditional first-failure join.\\
 Deleted lane to its producer & Trace the deleted lane to its latest supplying edit. Admission, ordinary complete repaint, and a surviving left trim do not give the requisite singleton with its support. & \written\ history and kernel-backed finite exclusions.\\
 Producer to exterior history & Anchored source and visible cuts are excluded, including contact at each current window boundary. The exterior condition uses the root's own output cut and the input cut at each right visit. & \written\ with finite graph evaluation and independent audit.\\
 A qualifying cut to some deletion & The cut leaves adjacent holes at \(p-1,p\). In a nondeleting future they bar right progress beyond the pair, contradicting unbounded right progress. & \written\ persistence and composition; kernel progress conclusion.\\
@@ -361,7 +375,7 @@ synthetic controls satisfying the local tests and realizing the
 cut and deletion. Their blank reachability is unproved.
 
 \section{The near-left band}
-\begin{proposition}[Written induction, exhaustive finite graph, independent review]
+\begin{proposition}[Written induction, exhaustive finite graph, independent AI review]\label{prop:near-left}
 On every blank-reachable trip, a read of \(F0\) has offset greater than
 \(\LeftSafe\) from that trip's actual fresh head.
 \end{proposition}
@@ -518,7 +532,7 @@ Crossing-word observers & The base and refined summaries accept paths of \Crossi
 \begin{enumerate}
 \item On the blank orbit, exclude a first post-anchor protected
 singleton deletion whose own earlier qualifying packed cut is linked
-to it by the surviving lane history of Proposition~B.
+to it by the surviving lane history of Proposition~\ref{prop:deletion}.
 The most recent left root and every right contact must be exterior to
 their respective cuts \(K\); the same physical lane and its right
 neighbor must realize the phase, the first delay, and the ordered
@@ -562,9 +576,9 @@ paths are relative to the companion evidence root.
 \section*{Use of AI tools}
 Xiang Qiu directed the research and takes responsibility for the claims
 and citations. OpenAI Codex and Anthropic Claude Code assisted with
-exploratory calculations, drafting, Lean development, and independent
-checks. The evidence labels above
-give the verification scope of each result.
+exploratory calculations, drafting, and Lean development. Separate AI
+sessions performed the independent checks described above. These checks
+support the evidence labels and are distinct from human peer review.
 
 \appendix
 \section{Raw-to-Lean gaps in the conditional main chain}\label{app:hooks}
@@ -574,7 +588,7 @@ give the verification scope of each result.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{qiu} X. Qiu. \emph{The BB(6) Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates}. 2026. \href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{Diderot preprint}. \href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{Source and proofs at \texttt{009aae7}}.
-\bibitem{restart} X. Qiu. \emph{BB(6) holdout \#696: the left-end closure, the first-wall obligation, and two locality obstructions}. 1 December 2026. Companion local note, revision \texttt{420b32d}.
+\bibitem{restart} X. Qiu. \emph{BB(6) holdout \#696: the left-end closure, the first-wall obligation, and two locality obstructions}. 1 December 2026. \href{https://github.com/spacexun2/bb6-holdout-696/tree/420b32d0f983f44f123bb49e1a53a803d6807514/restart-note}{\file{restart-note/} at repository revision \texttt{420b32d}}.
 \bibitem{explorertrip} Busy Beaver Explorer. Machine analysis and Lean sources \file{Trip.lean} and \file{Token.lean}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/fc73c0078065dd1da002bda16342609ad55aba9c}{Frozen revision \texttt{fc73c00}}.
 \bibitem{explorerclip} Busy Beaver Explorer. \emph{Deep segments stay far from all-110 words}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/663}{PR \#663 and the pinned machine analysis}.
 \bibitem{explorergaps} Busy Beaver Explorer. Inverse mask and sweep lemmas in \file{Gaps.lean} and \file{XorLucas.lean}, frozen \#696 sources at the same revision \cite{explorertrip}.
@@ -584,6 +598,6 @@ give the verification scope of each result.
 \bibitem{bbchallenge} bbchallenge collaboration. \emph{BB(6)}. \href{https://wiki.bbchallenge.org/w/index.php?oldid=11713}{BusyBeaverWiki revision 11713}.
 \bibitem{ligocki} S. Ligocki. \emph{Shawn's BB(6) Holdouts}. \href{https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136/12}{Dataset and indexing convention}, 2023.
 \bibitem{busycoq} Busy Beaver Explorer. \emph{BusyCoq-linked duplicate halting reductions}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/717}{PR \#717}.
-\bibitem{cryptids} Google DeepMind. \emph{Transducer reduction for BB(6) machines}. \href{https://github.com/google-deepmind/cryptids/blob/72d8a9037eba8ed3ecdb3ebfad96ab012063ab9e/BusyBeaver/BB6/Accelerations/TransducerReduction/README.md}{Pinned formalization}.
+\bibitem{cryptids} M. Dos Santos, V. Veeriah, A. Havrilla, A. Bolt, G. Zuzic, S. Singh, and T. Zahavy. \emph{At the Limits of Computability: Steps Towards Autonomous AI Discovery on the Busy Beaver Frontier}. \href{https://arxiv.org/abs/2610.22603v2}{arXiv:2610.22603v2}, 2026. See also \href{https://github.com/google-deepmind/cryptids/blob/72d8a9037eba8ed3ecdb3ebfad96ab012063ab9e/BusyBeaver/BB6/Accelerations/TransducerReduction/README.md}{the pinned transducer reductions}.
 \end{thebibliography}
 \end{document}
