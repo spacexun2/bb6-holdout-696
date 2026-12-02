@@ -181,8 +181,9 @@ def scan(errors, require_pdf):
     built_pdf = ROOT / "paper" / "build" / "main.pdf"
     note_pdf = ROOT / "bb6-holdout-research-note.pdf"
     restart_pdf = ROOT / "restart-note" / "note.pdf"
-    if set(pdf) != {root_pdf, built_pdf, note_pdf, restart_pdf}:
-        errors.append("Expected the two main-paper copies, the research note and the first-wall note.")
+    gap_pdf = ROOT / "gap-iteration-note" / "note.pdf"
+    if set(pdf) != {root_pdf, built_pdf, note_pdf, restart_pdf, gap_pdf}:
+        errors.append("Expected the two main-paper copies and the three research notes.")
     elif root_pdf.read_bytes() != built_pdf.read_bytes():
         errors.append("The repository-root PDF differs from the built paper.")
     return text_count, link_count, pdf_pages

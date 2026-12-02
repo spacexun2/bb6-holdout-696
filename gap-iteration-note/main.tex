@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ord}{\operatorname{ord}_X}
+\newcommand{\lowbit}{\operatorname{lowbit}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\kernel}{\textit{Kernel}}
+\newcommand{\written}{\textit{Written}}
+\newcommand{\finite}{\textit{Finite}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+% pdfTeX otherwise derives its trailer ID from the temporary output path.
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\input{numbers}
+\hypersetup{pdftitle={BB(6) holdout 696 remains open. An exact hole-gap iteration and a first-deletion reduction},pdfauthor={Xiang Qiu}}
+\title{BB(6) holdout \#696 remains open\\[4pt]
+{\large An exact hole-gap iteration and a first-deletion reduction}}
+\author{Xiang Qiu\\ {\small Independent researcher}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The blank-tape halting status of BB(6) holdout \#696 remains open.
+We give an executable iteration on integer gaps between tape holes. Lean
+verifies equivalence to the original blank machine at the same completed
+instruction count, fatal cell, and historical right record. Separately, a
+mixed-evidence reduction shows that a halt would require a first protected
+singleton deletion. The particular cut that supplied its singleton has a
+restricted exterior history. The outstanding problem is to rule out that
+history on the blank orbit. We give the phase and clock conditions for this
+event, results of finite replay and held-out calibration, and witnesses
+showing the limits of several candidate summaries.
+\end{abstract}
+
+\section{Status and conventions}
+The machine is entry \#696 in Ligocki's zero-indexed holdout list
+\cite{ligocki}, in the standard six-state, two-symbol setting
+\cite{bbchallenge}. It has states \(A,\ldots,F\) and the transition table
+\begin{center}
+\begin{tabular}{c@{\quad}cc}
+\toprule
+& Read 0 & Read 1\\ \midrule
+\(A\)&\texttt{1RB}&\texttt{1LB}\\
+\(B\)&\texttt{1LC}&\texttt{0RD}\\
+\(C\)&\texttt{0LE}&\texttt{1LA}\\
+\(D\)&\texttt{0RF}&\texttt{1RA}\\
+\(E\)&\texttt{1LE}&\texttt{0LA}\\
+\(F\)&undefined&\texttt{0RB}\\ \bottomrule
+\end{tabular}
+\end{center}
+An entry gives write, move, and next state. The blank run starts with
+\(A\) at coordinate zero. Coordinates increase to the right. A halt is
+the read \(F0\), with its undefined instruction excluded from the
+completed count. A hole is a zero. A \emph{fresh} configuration has
+state \(A\) on a hole with every cell strictly to its left blank. A trip
+ends at the next such configuration or at \(F0\).
+Write \(H\) for its fresh head and \(R\) for its input historical right
+record. The moving cuts are
+\[
+ K=R-\WindowInset,\qquad C=R-\RightSafe,\qquad E=R-\GuardInset .
+\]
+The recorded window begins at \(K\), the protection band ends at
+\(C\), and the seam guard extends through \(E\).
+A lane is a maximal run of effective holes with the same residue
+modulo three in the ordered hole list in \([H,R]\). Effective holes
+omit \(H\) and the pending shallow marker (the hole one cell to the
+right of \(H\), if present).
+The gap at a seam is the right lane's first hole minus the left lane's
+last hole. A nonfirst lane is protected when its first hole is at most
+\(C\).
+
+\paragraph{Evidence.}
+\kernel\ means checked by the Lean kernel with the dependencies listed
+in the companion archive. \written\ means a written argument with
+finite checks and independent review where cited. \finite\ means a
+computation on an explicitly delimited input. The kernel theorem concerns
+the executable Lean model and the original instruction table. The
+chronological protection reduction in Section~\ref{sec:reduction} has
+separate written steps. The C++ and Python replays provide finite
+evidence only.
+
+\paragraph{Relation to the earlier preprint.}
+The earlier preprint (source version 1.3.2) establishes right-boundary
+safety and proves that from blank the machine either halts or reaches an arbitrary specified
+right cut. In particular an infinite blank run has an unbounded right
+record. Its single-trip transduction results give local raw rules
+and their costs \cite{qiu}. The present note uses that baseline to
+verify a total, executable integer-gap iteration for the whole blank
+orbit and to trace a hypothetical halt to the producer of the first
+protected deletion. The near-left exclusion uses the earlier
+first-wall analysis as an input \cite{restart}.
+
+\section{Exact integer gap iteration}\label{sec:gap}
+A fresh input on the blank orbit has \(H\le R\) and blank tape
+beyond \(R\). The same encoding applies to any such record-bounded
+fresh input. It determines a list of strictly positive gaps between
+successive holes from \(H\) through \(R\). With \(H\) as the initial
+hole, cumulative sums give all later holes in that interval. Cells
+not marked as holes inside the interval are ones. Cells outside it
+are blank. Store \(R\), or equivalently the width ending at \(R\).
+The implementation stores the number of ones before each successive
+zero and the trailing run of ones. This retains explicit endpoint
+holes through \(R\). The proof identifies raw zippers up to redundant
+outer blanks, with head, state and record included in the equality.
+
+Append virtual zeros at \(R+1,R+2\) to the parser input. The
+first \(A0\) leaves a marker at \(H\) and takes \(B\) to \(H+1\).
+At an outward \(B\) decision, let \(z_0\) be the previous old hole
+and \(z\) the next one. The head is \(z_0+e\), with \(e=1\) initially.
+Set \(d=z-z_0-e\).
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Condition & Action\\ \midrule
+\(d=0\) & Fold at \(z\).\\
+\(d=1,\ \text{following gap}=1\) & Read \(100\) at \(B\). Two completed steps lead to \(F0\) at \(z+1\).\\
+\(d=1,\ \text{following gap}\ge2\) & Consume token \(101\). Use \(z_0=z,\ e=2\) next.\\
+\(d\ge2\) & Consume \(1^d0\) as an ordinary atom. Use \(z_0=z,\ e=1\) next.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A completed token ensures that the next gap is at least two. This
+excludes \(d<0\) at its following decision. Each consumed atom advances
+the old-hole cursor. At the first virtual zero the parser either
+folds, reaches \(F0\) at the second zero, or consumes an ordinary atom
+and folds at the second zero. The right scan is therefore total as a
+gap computation.
+
+For each consumed atom set \(v=1\) if its successor is the fold or
+an ordinary atom with \(d=2\), and \(v=0\) otherwise. A long ordinary
+atom (\(d\ge3\)) emits a hole at \(z-3\), and an ordinary atom emits a
+hole at \(z\) when \(v=0\). A token emits one hole at \(z+1\) when
+\(v=1\). The fold cell becomes one. The old marker becomes one if the
+atom list is empty or begins with an ordinary atom with \(d=2\).
+The rest of the old suffix survives. The next head \(H-1\) is blank.
+For \(a\) atoms of total input length \(m\) the two completed costs are
+\[
+ 3+4m-6a\quad\text{on return},\qquad
+ 3+3m-6a\quad\text{on reaching } F0 .
+\]
+On each branch the output record is the maximum of \(R\) and the
+fold or fatal coordinate. From blank the initial gap list is empty
+and \(H=R=0\). The first iteration folds at coordinate \(1\) and
+returns with \(H=-1\), \(R=1\) after three completed instructions.
+
+\begin{theorem}[\kernel]
+For every completed-instruction count \(n\), fatal coordinate \(x\)
+and record \(R_*\), the original blank execution reaches \(F0\) with
+\((n,x,R_*)\) if and only if the executable gap iteration from the blank
+encoding reports \((n,x,R_*)\) at some finite iteration budget. On a
+successful iteration the raw return occurs at the least positive time
+at which \(A\) is fresh.
+\end{theorem}
+\begin{proof}[Proof outline]
+The gap encoder and decoder agree on a canonical fresh configuration,
+up to redundant outside blanks. The compiler decodes each parser result
+to the corresponding ordinary or token atom list; the two virtual holes
+give the terminal cases after the last recorded hole. Its emitted
+integer runs decode to the raw repaint; record-based truncation removes
+only virtual zeros. The atom and fold lemmas give the two costs and the
+record update.
+
+During the outward part the entry marker excludes a fresh \(A\) while
+the head is on or to its right. On the return, total left displacement
+equals duration, forcing every constituent move to be left. The step
+across the old frontier therefore gives the next fresh configuration,
+and the fatal branch has no intervening fresh configuration.
+These chronological facts are
+\file{advance_returns_at_next_fresh} and
+\file{advance_fatal_without_fresh} in \file{GapFrontier.lean}.
+
+For soundness, compose the exact raw costs over the finite successful
+gap prefix and use the matching raw fatal branch. For completeness,
+follow any actual raw halt. A defined raw prefix cannot pass an
+undefined instruction, and on a return the remaining raw time drops by
+the positive trip cost. Induction on that time gives a finite gap
+budget with the same fatal triple. The indexed and existential
+statements are \file{blank_raw_halt_at_iff_gap_budget} and
+\file{blank_raw_halt_iff_gap_budget} in \file{GapBudget.lean}.
+Appendix~\ref{app:evidence} identifies the checked sources.
+\end{proof}
+
+Explorer derived the outward and return sweeps, their ordinary and
+token atoms, the repaint stencil, and the constituent costs.
+These appear in \file{H696.trip}, \file{trip_steps}, \file{trip_tok},
+\file{rtok}, \file{tok_halt}, and \file{ca3_diff} \cite{explorertrip}.
+The ordinary cost here is the same as in \file{trip_steps} after
+substitution. The raw trip lemmas use the earlier Qiu zipper
+development \cite{qiu}. Explorer's left closure,
+right cycle, and finite right profile are attributed separately
+\cite{left,cycle,right}. For other machines, related formally checked
+accelerations include Explorer's comparison to a BusyCoq run-length
+equivalence and the DeepMind transducer reductions
+\cite{busycoq,cryptids}. The contribution here is the
+canonical integer representation, total executable dispatch and
+repaint, chronological next-return correspondence, and exact
+blank-run equivalence for both success and fatal branches. Exceptional
+edits, including a protected deletion on a completed trip, are
+within its domain. The theorem gives an equivalent dynamical system.
+Deciding the blank orbit remains open in either representation.
+The seam countdown below is a local specialization requiring a full
+token-free repaint of each passed lane and an actual aligned,
+nondeleting fold of the two retained lanes.
+
+\section{Reduction to the producer of the first deletion}\label{sec:reduction}
+Use the authenticated late fresh start at trip \AnchorTrip, completed
+step \AnchorStep, and record \AnchorRecord. A protected singleton
+deletion is a completed trip whose forward \(B0\) fold, at a unit
+seam before a nonfirst protected lane, erases its only hole. Call a
+post-anchor cut qualifying when it is a completed clean ordinary right cut of a
+nonfirst protected packed lane, its incoming left and right gaps are
+\((4,1)\), the right neighbor survives, and there is no earlier
+protected deletion after the anchor. A packed lane has a hole at
+every lane slot from its first through its last hole.
+
+\begin{proposition}[Mixed evidence]
+If the original blank run halts, there is a first post-anchor
+protected singleton deletion. The particular singleton it deletes
+was supplied by a strictly earlier qualifying cut. The last left root
+and every right contact in the producer's relevant clean right-only
+history are strictly exterior to their own moving \(K\). Exterior
+means that the root's leading hole lies below its output \(K\), and
+that each contact's fold cell lies below its input \(K\).
+Excluding this linked exterior history suffices for nonhalting.
+\end{proposition}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.22\linewidth}YY@{}}
+\toprule
+Link & What is established & Evidence scope\\ \midrule
+Fatal read to middle or near left & Raw \(R_{\rm fatal}=\max(R,x)\). Right-\(\RightSafe\) safety gives \(x\le C\). & \kernel. \file{HaltJoin.lean} also partitions the fatal positions at \(H+\LeftSafe\).\\
+Guard to first deletion & Through the first deleting trip's input the \(E\)-guard propagates on completed nondeleting trips. A guarded fatal input is impossible. & \written, twice independently reviewed; kernel anchor, actual trip projection and conditional first-failure join.\\
+Deleted lane to its producer & Trace the deleted lane to its latest supplying edit. Admission, ordinary complete repaint, and a surviving left trim do not give the requisite singleton with its support. & \written\ history and kernel-backed finite exclusions.\\
+Producer to exterior history & Anchored source and visible cuts are excluded, including contact at each current window boundary. The exterior condition uses the root's own output cut and the input cut at each right visit. & \written\ with finite graph evaluation and independent audit.\\
+A qualifying cut to some deletion & The cut leaves adjacent holes at \(p-1,p\). In a nondeleting future they bar right progress beyond the pair, contradicting unbounded right progress. & \written\ persistence and composition; kernel progress conclusion.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{proof}[Proof outline]
+The first two links use the actual raw fatal trip, with \(R\) measured on
+its input. Right safety at the fatal record \(\max(R,x)\) implies
+\(x\le C\). The late anchor supplies a defined prefix and a guard
+excluding gaps congruent to two modulo three through \(E\). Before
+the first deletion, the guard propagates after each completed trip:
+physical ancestry covers seams up to and including the first visible
+output hole, and the verified successor covers seams strictly after
+it through the new \(E\). The input and output cuts use their
+respective records during growth. An allowed promotion of the first lane removes
+one tracked entrance and preserves the later adjacencies. A fatal
+input at \(x\le C\) has a preceding effective double gap by the kernel
+fatal-gap lemma. Consequently it cannot still carry the guard. Some
+completed protected deletion must precede that fatal trip.
+
+Trace the singleton of the earliest such deletion backward through
+stutters to its latest supplying edit or admission. Its supporting
+tail persists. Otherwise the loss of a nonfirst support would already
+be a deletion, or loss at the first seam would require the very fold
+on the singleton being traced. The anchor contains no protected
+singleton. Multiplication by \(Y=1+X\) at a complete ordinary repaint
+gives a nonzero polynomial with even support. Surviving left trims
+and covered admissions give the wrong gap. At the remaining right fold, the supporting tail stays
+fixed and the leading hole advances left by three cells, reducing its
+left gap from four to one. The right gap at the fold is one. Explorer
+described the packed clipping and the subsequent left-touch deletion
+mechanism \cite{explorerclip}. The chronological argument identifies
+this particular producer.
+
+The continuous protected episode starts at the anchor or latest
+admission. A later admission starts a fresh episode. A separate finite
+check of the authenticated whole anchor words excludes them up to their
+first non-right edit. The anchored arrival graph excludes the covered
+admissions. A physical ancestry argument and the finite collar tables
+exclude the visible last left roots. The finite arrival graph also
+restricts positive-offset right contacts to checked exceptions. On
+the remaining right-only history a right clip retracts the contact
+while \(K\) is nondecreasing. The first contact at equality is
+excluded separately using its installing cut, the intervening
+possible left trims, and the subsequent visit in the same record
+epoch. This establishes the strict exterior condition on every
+retained contact and on the latest root.
+\end{proof}
+
+The last row of the table and the ancestry direction give an
+\emph{existential} cut--deletion equivalence on the post-anchor blank
+orbit. The proof leaves open whether the earliest qualifying cut
+produced the singleton in the first deletion. A deletion-to-halt
+implication remains open. Two synthetic histories agree on cut and deletion geometry
+and on the next \SamePrefixSteps{} raw instructions. One halts after
+\FatalControlSteps{} completed instructions from its seed. The other
+completes \NonfatalControlSteps{} post-deletion instructions in the
+observation. Their blank reachability is unproved. The second run's
+eventual outcome is open.
+
+\section{The exterior condition in lane coordinates}\label{sec:phase}
+\kernel\ checks the coefficient identities for ordinary right
+clipping in \file{PackedClip.lean}.
+In a surviving lane, use leading-coordinate polynomial \(P\) over
+\(\F\), with coefficient one at each hole and \(w=1+\deg P\).
+Put \(Y=1+X\). A full repaint gives \(YP\) after shifting the origin.
+A right clip gives \(YP+X^w\); a left trim with next old hole at slot
+\(s\) gives \((P+1)/X^s\). Under the clean physical interface the
+terminal right clip leaves a singleton exactly when
+\[
+ P=1+X+\cdots+X^{w-1}.
+\]
+The retreat is the length of the terminal run of holes. For a
+type-one seam with gap \(g\), the clock \((g-1)/3\) decreases by one
+on a shared complete pass. At a nondeleting aligned fold the new
+clock is the sum of the two facing retreats. The dangerous right fold
+has a packed input and left clock one. These geometric correspondences
+are \written\ in the stated ordinary interface. The inverse
+all-ones template and its dyadic periods are due to Explorer
+(\file{H696.reach_ones}, \file{mask_period} in \file{Gaps.lean};
+\file{closed_form} in \file{XorLucas.lean}) \cite{explorergaps}.
+The protected-prefix retreat law uses the earlier
+zipper development \cite{qiu}.
+
+For the clean right-only history after its last surviving ordinary left
+trim, let \(P,w\) refer to the fresh root. Let \(r\) be the left
+neighbor's tail retreat and \(s\) the target's leading replacement
+distance in lane slots at that trim. Then \(L=r+s\) is the reset left
+clock. Let \(\eta\) count shared repaints to the first right contact.
+Write \(\ord\) for order at \(X=0\) and \(\lowbit(B)\) for the value
+of the least nonzero binary bit of a positive integer \(B\).
+The reviewed phase condition is
+\[
+ \ord(1+Y^L P)=w+\eta,\qquad U=w+\eta,\qquad B=L-\eta-1\ge0 .
+\]
+Equivalently the zero extension of \(P\) agrees with \(Y^{-L}\) through
+degree \(w+\eta-1\). The first omitted nonzero coefficient is at \(w+\eta\). The first right
+contact is terminal when \(B=0\). For \(B>0\) the nonterminal visit requires
+\(c=\lowbit(B)\), \(d=U\bmod c\), and \(1\le d\le c-2\). The
+right neighbor must supply
+\[
+ s_{\rm right}=c-1-d,\qquad (U,B)\longmapsto(U+c-d,B-c).
+\]
+The new physical right seam clock is \(d+s_{\rm right}=c-1\).
+There are \(c-1\) shared repaints before the next contact.
+These are \written\ exact conditions in the clean schedule model.
+The polynomial right-clip identity alone provides no actual
+right-neighbor supply. For two successive nonterminal contacts, the
+first reset's surviving right word \(D\), rebased at its new lead,
+satisfies
+\(D\equiv 1+X\bmod X^{c-1}\), with its far-end clips included in the
+reviewed argument. The single-reset exterior case still allows
+synthetic controls satisfying the local tests and realizing the
+cut and deletion. Their blank reachability is unproved.
+
+\section{The near-left band}
+\begin{proposition}[Written induction, exhaustive finite graph, independent review]
+On every blank-reachable trip, a read of \(F0\) has offset greater than
+\(\LeftSafe\) from that trip's actual fresh head.
+\end{proposition}
+The defined prefix reaches the first-wall anchor at step \OldAnchorStep.
+The anchor's first-wall distance is \OldAnchorQ. From that anchor
+the induction checks the current trip before transferring a
+successful return to the next entry. Ordinary continuations use the
+finite closure with \LeftGraphStates{} states and \LeftGraphEdges{}
+edges and the high-wall entrance checks. A low tight
+deletion uses prefix membership supplied by the complete preceding
+interval, before the new seam spacing is chosen. A short gap-two
+return uses the exact reachable entry and the actual return image.
+The independent review reconstructed the ordinary closure and
+checked the two exceptional transfers against their full hypotheses.
+
+The Lean reflection certificate checks the local predicate for the
+entire eligible state table. The raw assembly also checks selected
+exceptional transfers for arbitrary suffixes.
+At endpoint \(\LeftTwentyFiveEndpoint\) it
+covers \LeftTwentyFiveCovered{} of \LeftTwentyFiveTotal{} rows, and at endpoint
+\(\LeftTwentySixEndpoint\) it covers \LeftTwentySixCovered{} of \LeftTwentySixTotal{} rows.
+The universal raw incidence proving that real exceptional entries
+meet those interfaces remains to be formalized. The previous
+left-window and first-wall note supplies the earlier anchor,
+conditional wall estimates, and two locality results \cite{restart}.
+
+\section{Finite measurements}\label{sec:measurements}
+All numbers in this section refer to the given finite inputs.
+\begin{itemize}
+\item \textbf{Geometry.} \SnapshotCount{} frozen complete tapes contain \MinBlocks--\MaxBlocks{}
+raw segments. \GrowthSnapshotCount{} growth snapshots cover only the recorded right slice.
+For \DeepRows{} neighboring-lane observations at depth
+\DeepMinimumDepth{} or greater, excluding the leftmost lane of each
+tape, the median depth ratio is \DepthRatio,
+median lane-width-to-depth ratio \WidthRatio, and median within-lane
+hole density \HoleDensity. Depth is measured from the current right
+record, and the lane width is measured in lane slots.
+\item \textbf{Traffic.} In the frozen replay, \SeamArrivals{} first forward
+arrivals at old seams include \SeamFolds{} folds at those seams, for a
+ratio of \TrafficRatio, across \SeamExposures{} seam exposures.
+One exposure counts an old seam for one trip.
+Repeated and return crossings are excluded.
+Within a fixed record, the fitted log slope of arrival rate per
+seam exposure against depth has median \TrafficSlope{} over
+\TrafficFitRecords{} fitted records.
+\item \textbf{Calibration.} The constant-rate fit used \TrainingPeriods{}
+complete growth periods and was frozen before scoring \HeldOutPeriods{}
+held-out periods with \HeldOutRoots{} eligible roots. Pooled summaries
+were available when the split was chosen. Eligible roots are surviving
+clean exterior left trims with lead depth at least \CalibrationMinDepth,
+lane width at least \CalibrationMinWidth, and nonnegative budget.
+Across the listed
+matched-prefix thresholds the next-coefficient agreement rates range
+from \ContinueLow\% to \ContinueHigh\%. The baseline with rate one half
+has smaller aggregate count errors than the fitted rate. In the broader
+phase census of \PhaseRoots{} roots, the only exact phase hit has no
+legal first request. There were therefore \ExactSupplierCount{} eligible
+supplier exposures in that census.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\multicolumn{4}{c}{First \(\ell\) coefficients match} &
+\multicolumn{4}{c}{Next coefficient matches among those roots} \\
+\cmidrule(lr){1-4}\cmidrule(lr){5-8}
+\(\ell\) & Observed & Fitted & Half-rate & Fitted & Half-rate & Observed & Rate \\
+\midrule
+\CalibrationRows
+\bottomrule
+\end{tabular}
+\caption{Held-out prefix and next-coefficient counts. A length \(\ell\)
+match fixes coefficients \(0\) through \(\ell-1\), with coefficient zero
+forced. Next-coefficient predictions use the observed length \(\ell\)
+count and concern coefficient \(\ell\).}
+\label{tab:calibration}
+\end{table}
+
+The frozen archive ends at trip \CensusTrip{} and step \CensusStep.
+It records \CensusExteriorFolds{} exterior ordinary folds, including
+\AlignedCount{} exterior aligned folds. The latter have minimum defect
+\CensusMinMissing, with \MissingOneCount{} such one-hole misses.
+Defect counts the holes missing from a fully packed input.
+The \NewSingletonCount{} ordinary exterior right cuts creating a
+singleton are all in Table~\ref{tab:census}. The final such cut is at
+trip \LastSingletonTrip. Their left clocks all exceed one. The
+table's age counts crossed four-record cycles. Blank-anchored
+lanes whose births predate the archive have unknown age.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+Trip & Start step & Lane & Width & Left clock & Age & Tail depth\\
+\midrule
+\NearMissRows
+\bottomrule
+\end{tabular}
+\caption{Exact exterior right cuts that leave a new singleton. The
+coordinate conventions and original instruction checks are in the
+evidence archive. This is a finite observation.}
+\label{tab:census}
+\end{table}
+
+A separate monitored continuation was frozen at raw step \FrozenStep,
+trip \FrozenTrip, and right record \FrozenRecord. Its aligned-fold
+counter is \FrozenAligned{} since the restart seed, with
+\FrozenPacked{} packed aligned folds, \FrozenDeletion{} protected singleton
+deletions, \FrozenTypeTwo{} protected type-two seam observations, and
+\FrozenFatal{} fatal reads. Its running minimum defect is \FrozenMinMissing.
+The fresh checkpoint tape is identified by its decompressed SHA-256
+\expandafter\file\expandafter{\FrozenHash}.
+The archive records its counters and digests for checking a retained
+copy of the tape. The finite replay horizon provides no induction.
+
+\section{Obstructions and stopped tests}
+A summary is a specified map from detailed configurations or histories
+to retained data. A certificate is an invariant on those data, with
+initial membership, transfer for every included concrete transition,
+and exclusion of the relevant bad event. Failure to find a certificate
+is scoped to its stated abstraction and test. A projected bad path may
+use mutually inconsistent representatives. Every synthetic construction
+in the table has unproved blank reachability.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}YY@{}}
+\toprule
+Test & Reason for stopping & Witness class and evidence file\\ \midrule
+Global-time binary kernels & Comparable residue subsequences kept separating at tested lengths. & Finite test without stabilization. \file{time-kernel/RESULT.md}\\
+Fixed absolute-cut wave & Equal shifted right words did not synchronize actual entry order at a fixed cut. & Real split histories. \file{G4.md}\\
+Negative far budget & Nonnegative budgets recur across the observed deep bins. & Real counterexample. \file{schedule/far-budget/BINS.tsv}\\
+Two depth bounds & The first-period mismatch bound and width bound each fail on archived roots. & Real counterexamples. \file{G5.md}\\
+Width-forced long supply & Arbitrarily wide clean words admit zero or one nonterminal reset. & Synthetic family and raw controls. \file{G5.md}\\
+Single-reset window tests & The retained right rows and geometric guards allow a fully exterior cut and deletion in supplied histories. & Synthetic controls, including an extension to an actual \(F0\). \file{schedule/SINGLE-RESET-OBSTRUCTION.md}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}YY@{}}
+\toprule
+Test (continued) & Reason for stopping & Witness class and evidence file\\ \midrule
+Common-ancestor rank & On a common transcript through the root the target and supply constraints can occupy disjoint residue classes, and a change after that prefix can cause the cut. & Synthetic split in the continuation. \file{joint-rank-g6/RESULT.md}\\
+Universal event sequence & Identically born lanes diverge under equal eligible-root indices. & Real split histories. \file{event-clock-audit-g6/RESULT.md}\\
+Arrival-indexed shielding & A left cut introduces a difference while the lane is thick. The observed pair later passes through a thin interval before the pass/fold outcomes diverge. Continuous thickness at a fixed cutoff remains open. & Real split histories. \file{G7.md}\\
+Lazy replay & The paired speeds \LazyEarlySpeed{} and \LazyLateSpeed{} times baseline miss the performance gate with exact monitoring. & Performance gate. \file{lazy-g8/evidence/late/next-3/TIMINGS.tsv}\\
+Crossing-word observers & The base and refined summaries accept paths of \CrossingBaseCols{} and \CrossingRefinedCols{} columns. The first joined full crossing words are incompatible. & Finite graph and disjoint concrete word languages. \file{crossing-g9/RESULT.md}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Open problems}
+\begin{enumerate}
+\item On the blank orbit, exclude a first post-anchor protected
+singleton deletion whose own earlier qualifying packed cut is linked
+to it by the surviving lane history of Proposition~B.
+The most recent left root and every right contact must be exterior to
+their respective cuts \(K\); the same physical lane and its right
+neighbor must realize the phase, the first delay, and the ordered
+replacement requests of Section~\ref{sec:phase}. This is a statement
+about a real orbit history, with anchor and admissions as above.
+\item Determine what further reachable conditions after deletion lead to
+\(F0\), or establish a recovery result. The existential cut--deletion
+equivalence leaves this direction open.
+\item Prove ordered arrival synchronization at the moving right edge.
+Compare successive complete growth cycles after aligning their right
+records. Suppose the right words agree one cell inside the earlier
+matching edge. If the ordered first arrivals at that inner cut,
+including folds at the cut, can be paired and each pair synchronizes
+under the raw transition rules, the matching edge moves right by at
+most one cell in a cycle. A trip folding before the cut leaves the
+compared suffix unchanged, and each synchronized pair has the same
+image there. Induction over the finite paired list gives the
+conditional transfer. Establishing this pairing on all future blank
+cycles remains open.
+\item Lift the remaining physical seam, producer and near-left
+incidence arguments into Lean. Appendix~\ref{app:hooks} lists the
+exact raw-to-Lean obligations.
+\end{enumerate}
+
+\section{Reproduction}
+The companion archive \file{bb6-696-gap-iteration-evidence.zip} contains
+the exact Lean modules, review records, fixed evidence, and the final
+fresh checkpoint's counters and digests.
+Its \file{MANIFEST.sha256} covers every payload member.
+\file{audit_numbers.py} regenerates the numerical macros and tables
+from the fixed evidence.
+\file{check_lean.py} rebuilds the named gap modules with Lean 4.34.0
+using the compatible pinned base proofs \cite{qiu}. The main
+kernel statement is independent of the exploratory Python code and
+does not require running the long replay. The companion checkers
+\file{check_exterior.py} and \file{check_near_left.py} reproduce
+finite tests for the exterior and near-left proofs, respectively.
+In the next appendix the
+paths are relative to the companion evidence root.
+
+\section*{Use of AI tools}
+Xiang Qiu directed the research and takes responsibility for the claims
+and citations. OpenAI Codex and Anthropic Claude Code assisted with
+exploratory calculations, drafting, Lean development, and independent
+checks. The evidence labels above
+give the verification scope of each result.
+
+\appendix
+\section{Raw-to-Lean gaps in the conditional main chain}\label{app:hooks}
+\input{open-hooks}
+\section{Evidence cross-reference}\label{app:evidence}
+\input{evidence-index}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{qiu} X. Qiu. \emph{The BB(6) Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates}. 2026. \href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{Diderot preprint}. \href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{Source and proofs at \texttt{009aae7}}.
+\bibitem{restart} X. Qiu. \emph{BB(6) holdout \#696: the left-end closure, the first-wall obligation, and two locality obstructions}. 1 December 2026. Companion local note, revision \texttt{420b32d}.
+\bibitem{explorertrip} Busy Beaver Explorer. Machine analysis and Lean sources \file{Trip.lean} and \file{Token.lean}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/fc73c0078065dd1da002bda16342609ad55aba9c}{Frozen revision \texttt{fc73c00}}.
+\bibitem{explorerclip} Busy Beaver Explorer. \emph{Deep segments stay far from all-110 words}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/663}{PR \#663 and the pinned machine analysis}.
+\bibitem{explorergaps} Busy Beaver Explorer. Inverse mask and sweep lemmas in \file{Gaps.lean} and \file{XorLucas.lean}, frozen \#696 sources at the same revision \cite{explorertrip}.
+\bibitem{cycle} Busy Beaver Explorer. \emph{The right end is a closed 12-entry cycle}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/584}{PR \#584}.
+\bibitem{left} Busy Beaver Explorer. \emph{The left end is closed for any first-segment content}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}{PR \#658}.
+\bibitem{right} Busy Beaver Explorer. \emph{The right end followed exactly to depth 12,000}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662}{PR \#662}.
+\bibitem{bbchallenge} bbchallenge collaboration. \emph{BB(6)}. \href{https://wiki.bbchallenge.org/w/index.php?oldid=11713}{BusyBeaverWiki revision 11713}.
+\bibitem{ligocki} S. Ligocki. \emph{Shawn's BB(6) Holdouts}. \href{https://discuss.bbchallenge.org/t/shawns-bb-6-holdouts/136/12}{Dataset and indexing convention}, 2023.
+\bibitem{busycoq} Busy Beaver Explorer. \emph{BusyCoq-linked duplicate halting reductions}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/717}{PR \#717}.
+\bibitem{cryptids} Google DeepMind. \emph{Transducer reduction for BB(6) machines}. \href{https://github.com/google-deepmind/cryptids/blob/72d8a9037eba8ed3ecdb3ebfad96ab012063ab9e/BusyBeaver/BB6/Accelerations/TransducerReduction/README.md}{Pinned formalization}.
+\end{thebibliography}
+\end{document}

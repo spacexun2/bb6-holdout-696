@@ -1,0 +1,160 @@
+macro_or_table_row	value	evidence_relative_path	derivation
+SuffixAnchorStep	2594120	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+SuffixAnchorTrip	2114	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+SuffixAnchorRecord	115	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+OldAnchorStep	2599725	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+OldAnchorTrip	2117	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+OldAnchorQ	805	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+AnchorStep	9224817	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+AnchorTrip	4059	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+AnchorHead	-4059	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+AnchorRecord	143	proof/PROOF.md	Read stated early suffix, first-wall, and late blank anchors separately.
+RightWindow	119	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+WindowInset	118	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+RightSafe	106	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+GuardInset	5	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+LeftSafe	41	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+LeftGraphStates	125368	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+LeftGraphEdges	232177	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+LeftGraphWidth	21	proof/PROOF.md	Read theorem parameters; right-window width is inclusive, left bound is a head offset.
+LeftTwentyFiveEndpoint	25	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+LeftTwentyFiveCovered	10	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+LeftTwentyFiveTotal	32	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+LeftTwentySixEndpoint	26	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+LeftTwentySixCovered	17	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+LeftTwentySixTotal	33	left41-g9/AUDIT.log	Endpoint 26 sums previously certified plus new rows. Endpoint 25 reads its verified total.
+OldGuardCounterTrip	4062	proof/OPEN.md	Archived actual clean trip refuting the older all-gap guard hypothesis.
+FrozenStep	596295434992690	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenTrip	33708820	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenRecord	323	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenAligned	2775540	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenMinMissing	4	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenPacked	0	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenDeletion	0	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenTypeTwo	0	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenFatal	0	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenUTC	2026-12-02T15:36:03Z	proof/frozen-replay/FINAL.json; proof/frozen-replay/FINAL.log	Read monitor counters and cross-check the final log (counters start at the continuation seed).
+FrozenHash	3f21e131f5511296c5b0f124752484d71b674f0d5b1dfa8d0c18db6904af305a	proof/frozen-replay/FINAL.json	Recorded SHA-256 commitments for the raw and compressed tape. Actual tape hashes, size, and header are checked when FINAL.bits.gz is supplied.
+FrozenCompressedHash	31d75e4ed90c4d8d92702f6fd13dee6c5d7f93dcd87b6d4575cc9c333d5fa400	proof/frozen-replay/FINAL.json	Recorded SHA-256 commitments for the raw and compressed tape. Actual tape hashes, size, and header are checked when FINAL.bits.gz is supplied.
+CensusStep	141244133203026	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+CensusTrip	16403684	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+CensusRecord	311	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+AlignedCount	1820882	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+CensusExteriorFolds	9110499	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+CensusMonitorAligned	1820886	near-miss-g8/frozen/CHECKPOINTS.tsv	Last frozen census endpoint; count aligned exterior folds, excluding four monitor-only folds.
+MissingOneCount	3	near-miss-g8/frozen/DISTRIBUTIONS.tsv; near-miss-g8/frozen/CHECKPOINTS.tsv	Read exterior_missing histogram; minimum occupied bin and count of bin one.
+CensusMinMissing	1	near-miss-g8/frozen/DISTRIBUTIONS.tsv; near-miss-g8/frozen/CHECKPOINTS.tsv	Read exterior_missing histogram; minimum occupied bin and count of bin one.
+NewSingletonCount	9	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/frozen/CHECKPOINTS.tsv	Filter exterior ordinary cuts with more than one old hole. Last step is the trip start.
+LastSingletonTrip	28292	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/frozen/CHECKPOINTS.tsv	Filter exterior ordinary cuts with more than one old hole. Last step is the trip start.
+LastSingletonStep	426863380	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/frozen/CHECKPOINTS.tsv	Filter exterior ordinary cuts with more than one old hole. Last step is the trip start.
+NearMissRows[1]	4641 | 11963549 | 13 | 6 | 5 | unknown | 122	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[2]	5763 | 18329179 | 14 | 6 | 5 | unknown | 147	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[3]	6113 | 20596445 | 14 | 6 | 2 | unknown | 169	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[4]	16641 | 148524529 | 22 | 2 | 8 | 10 | 141	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[5]	17215 | 159017395 | 22 | 4 | 4 | 10 | 147	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[6]	18826 | 190000862 | 22 | 2 | 4 | 11 | 169	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[7]	19243 | 198375079 | 22 | 3 | 3 | 11 | 175	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[8]	20276 | 219829820 | 22 | 2 | 3 | 11 | 187	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+NearMissRows[9]	28292 | 426863380 | 24 | 7 | 2 | 12 | 212	near-miss-g8/frozen/SINGLETON.tsv; near-miss-g8/FROZEN-LITERAL.log	Trip | start step | lane | inclusive lane width | (left gap - 1)/3 | crossed birth cycles or unknown | R - tail.
+SnapshotCount	6	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+GrowthSnapshotCount	42	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+GrowthRows	768	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+MinBlocks	54	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+MaxBlocks	65	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+MinAnalyzedBlocks	53	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+MaxAnalyzedBlocks	63	structure-g6/SNAPSHOTS.tsv	Count full endpoints and clipped growth snapshots; min/max over raw full tapes.
+DeepMinimumDepth	131072	structure-g6/SNAPSHOTS.tsv; structure-g6/GEOMETRY.tsv	Pool full snapshots at depth >= 131072, excluding each leftmost analyzed lane. Median of exact integer ratios.
+DeepRows	106	structure-g6/SNAPSHOTS.tsv; structure-g6/GEOMETRY.tsv	Pool full snapshots at depth >= 131072, excluding each leftmost analyzed lane. Median of exact integer ratios.
+DepthRatio	1.24969	structure-g6/SNAPSHOTS.tsv; structure-g6/GEOMETRY.tsv	Pool full snapshots at depth >= 131072, excluding each leftmost analyzed lane. Median of exact integer ratios.
+WidthRatio	0.06660	structure-g6/SNAPSHOTS.tsv; structure-g6/GEOMETRY.tsv	Pool full snapshots at depth >= 131072, excluding each leftmost analyzed lane. Median of exact integer ratios.
+HoleDensity	0.49995	structure-g6/SNAPSHOTS.tsv; structure-g6/GEOMETRY.tsv	Pool full snapshots at depth >= 131072, excluding each leftmost analyzed lane. Median of exact integer ratios.
+SeamExposures	934804846	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/TRAFFIC-TOTAL.tsv	Sum integer counters over disjoint record/depth bins; divide arrivals by folds.
+SeamArrivals	45559887	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/TRAFFIC-TOTAL.tsv	Sum integer counters over disjoint record/depth bins; divide arrivals by folds.
+SeamFolds	9111006	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/TRAFFIC-TOTAL.tsv	Sum integer counters over disjoint record/depth bins; divide arrivals by folds.
+SeamCrosses	36448881	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/TRAFFIC-TOTAL.tsv	Sum integer counters over disjoint record/depth bins; divide arrivals by folds.
+TrafficRatio	5.000533	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/TRAFFIC-TOTAL.tsv	Sum integer counters over disjoint record/depth bins; divide arrivals by folds.
+TrafficFitRecords	67	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/PROPORTIONALITY-FIT.tsv	Per-record OLS of log(arrivals/exposures) on log(sum depth/exposures), then median across fitted records.
+TrafficSlope	1.020	structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv; structure-g6/PROPORTIONALITY-FIT.tsv	Per-record OLS of log(arrivals/exposures) on log(sum depth/exposures), then median across fitted records.
+CalibrationMinDepth	119	calibration-g6/DESIGN.md	Read the registered minimum depth and lane width.
+CalibrationMinWidth	32	calibration-g6/DESIGN.md	Read the registered minimum depth and lane width.
+HeldOutPeriods	10	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+HeldOutRoots	5282800	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+TrainingPeriods	31	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+TrainingFitEight	5405	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+TrainingFitSixteen	22	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+CalibrationFit	0.5025778832	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json	Pool complete held-out periods at width >=32 and budget >=0; fit p=(K16/K8)^(1/8) on training.
+ContinueLow	49.53	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+ContinueHigh	50.53	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+FitPrefixError	10,707.97	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+FairPrefixError	1,271.40	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+FitNextError	1,844.24	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+FairNextError	376.50	calibration-g6/PERIODS.tsv; schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/MODEL.json; calibration-g6/SCORE.tsv	Continuation percentages are 100*K_(m+1)/K_m. Forecast error sums absolute pooled count deviations.
+CalibrationRows[1]	4 | 661566 | 670,616.58 | 660,350.00 | 332,488.44 | 330,783.00 | 330952 | 50.03\%	schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/SCORE.tsv	m | K_m | fitted/fair prefix forecasts | fitted/fair next forecasts | K_(m+1) | continuation percent.
+CalibrationRows[2]	8 | 41305 | 42,784.63 | 41,271.88 | 20,758.98 | 20,652.50 | 20459 | 49.53\%	schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/SCORE.tsv	m | K_m | fitted/fair prefix forecasts | fitted/fair next forecasts | K_(m+1) | continuation percent.
+CalibrationRows[3]	12 | 2561 | 2,729.61 | 2,579.49 | 1,287.10 | 1,280.50 | 1294 | 50.53\%	schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/SCORE.tsv	m | K_m | fitted/fair prefix forecasts | fitted/fair next forecasts | K_(m+1) | continuation percent.
+CalibrationRows[4]	16 | 165 | 174.15 | 161.22 | 82.93 | 82.50 | 82 | 49.70\%	schedule/rank-calibration-g5/SURVIVAL.tsv; calibration-g6/SCORE.tsv	m | K_m | fitted/fair prefix forecasts | fitted/fair next forecasts | K_(m+1) | continuation percent.
+PhaseRoots	9110583	schedule/phase-census/COUNTS.tsv; schedule/phase-census/PHASE-PASS.tsv	Sum disjoint root counts; exposure means positive-budget exact match with a legal first request residue.
+PhaseSubgroupCount	116	schedule/phase-census/COUNTS.tsv; schedule/phase-census/PHASE-PASS.tsv	Sum disjoint root counts; exposure means positive-budget exact match with a legal first request residue.
+ExactPhaseCount	1	schedule/phase-census/COUNTS.tsv; schedule/phase-census/PHASE-PASS.tsv	Sum disjoint root counts; exposure means positive-budget exact match with a legal first request residue.
+ExactSupplierCount	0	schedule/phase-census/COUNTS.tsv; schedule/phase-census/PHASE-PASS.tsv	Sum disjoint root counts; exposure means positive-budget exact match with a legal first request residue.
+GapCases	8191	gap-kernel-g9/CONTROLS.log	Literal-vs-Lean-executable differential controls; sum 2^width over the tested body widths.
+GapReturns	6538	gap-kernel-g9/CONTROLS.log	Literal-vs-Lean-executable differential controls; sum 2^width over the tested body widths.
+GapFatals	1653	gap-kernel-g9/CONTROLS.log	Literal-vs-Lean-executable differential controls; sum 2^width over the tested body widths.
+GapMaxWidth	12	gap-kernel-g9/CONTROLS.log	Literal-vs-Lean-executable differential controls; sum 2^width over the tested body widths.
+GapRealControls	19	gap-kernel-g9/CONTROLS.log	Literal-vs-Lean-executable differential controls; sum 2^width over the tested body widths.
+FatalControlSteps	437075	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+FatalControlCell	25	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+FatalControlRecord	813	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+FatalControlDeletionStep	71311	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+NonfatalControlSteps	1000000214	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+NonfatalControlTotalSteps	1000071339	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+NonfatalControlDeletionStep	71125	reverse-g6/runs-final-short/SUMMARY.tsv; reverse-g6/runs-final-long/SUMMARY.tsv; gap-kernel-g9/CONTROLS.log	Fatal time from synthetic seed; surviving time counted from its deletion. Blank reachability unproved.
+SamePrefixSteps	468	reverse-g6/CONTRAST.log	Literal post-deletion comparison, including the first unequal read.
+SamePrefixCells	172	reverse-g6/CONTRAST.log	Literal post-deletion comparison, including the first unequal read.
+FirstDifferentCell	111	reverse-g6/CONTRAST.log	Literal post-deletion comparison, including the first unequal read.
+CrossingBaseCols	2	crossing-g9/COUNTS-AND-WITNESSES.json	Count columns in each shortest accepting path of the finite observer abstraction.
+CrossingRefinedCols	3	crossing-g9/COUNTS-AND-WITNESSES.json	Count columns in each shortest accepting path of the finite observer abstraction.
+LazyEarlySpeed	0.656	lazy-g8/evidence/late/old-2/TIMINGS.tsv; lazy-g8/evidence/late/next-3/TIMINGS.tsv	Median of paired dense/separate elapsed-time ratios, with identical endpoint hashes.
+LazyLateSpeed	0.673	lazy-g8/evidence/late/old-2/TIMINGS.tsv; lazy-g8/evidence/late/next-3/TIMINGS.tsv	Median of paired dense/separate elapsed-time ratios, with identical endpoint hashes.
+LazyPairs	5	lazy-g8/evidence/late/old-2/TIMINGS.tsv; lazy-g8/evidence/late/next-3/TIMINGS.tsv	Median of paired dense/separate elapsed-time ratios, with identical endpoint hashes.
+LazySliceTrips	512	lazy-g8/evidence/late/old-2/TIMINGS.tsv; lazy-g8/evidence/late/next-3/TIMINGS.tsv	Median of paired dense/separate elapsed-time ratios, with identical endpoint hashes.
+WavePairs	1215	G4.md	Read matched update-sequence counts of archived fixed-cut and moving-cut probes.
+WaveFixedMatches	0	G4.md	Read matched update-sequence counts of archived fixed-cut and moving-cut probes.
+WaveMovingMatches	1215	G4.md	Read matched update-sequence counts of archived fixed-cut and moving-cut probes.
+EventClockPairs	33	event-clock-g6/t1.pairs.tsv	Count comparable persistent-birth pairs and their recorded word/spacing divergences.
+EventClockDivergences	29	event-clock-g6/t1.pairs.tsv	Count comparable persistent-birth pairs and their recorded word/spacing divergences.
+TimeKernelNonblips	4849314	time-kernel/RESULT.md	Read the archived binary-kernel probe size and common row length.
+TimeKernelRowLength	64	time-kernel/RESULT.md	Read the archived binary-kernel probe size and common row length.
+
+evidence_relative_path	sha256_of_archived_file
+G4.md	64c3d09da34242fa1d4f39063a5c625b7e75054c3c3d7c2c6dbadb03376e98bc
+calibration-g6/DESIGN.md	c6147412b7dd98896615813f10d9d6fb240adad78a87d093999098bf6684ecab
+calibration-g6/MODEL.json	f77068825ec80b4e6a9346d47a866482136d5c2b0786830947e5e9d8f6a8f795
+calibration-g6/PERIODS.tsv	073fadc3f21fba09a9fd68bde87ce89ffef59b69507633e51734d0ba1e1d0c6d
+calibration-g6/SCORE.tsv	16c558b7e6a7d60ea49de15269828af119429e79d68658bae4981219fa5a7a32
+crossing-g9/COUNTS-AND-WITNESSES.json	9903b98f0fb1210ea0591f44b23cb50d817a9881f05f6020b9e1bb1d29458833
+event-clock-g6/t1.pairs.tsv	7bf6575e962a6b3fc4b99ffd0718813fcf776862745550858123d0d799e4293b
+gap-kernel-g9/CONTROLS.log	ac851a28f80a2ddc2bbcb9999aa7f784f8b19b6fae07bb6aee878cf206dd5464
+lazy-g8/evidence/late/next-3/TIMINGS.tsv	96ae6f511d8dad11dd9efb956135077cd7d62b37c8db8a170961c1a57b132e4d
+lazy-g8/evidence/late/old-2/TIMINGS.tsv	5110cc5bc58e2291b7a6b25775e068b9f1971c55ed84dc5464fe6856b655c84a
+left41-g9/AUDIT.log	df2600662829bb4a25c9e8082abc5fc316d68149d439f984c6af749a91214f8e
+near-miss-g8/FROZEN-LITERAL.log	a47741baae789edd9a95c0f9f8aa4de3fdc1f11365d4c62db2ac26517f304793
+near-miss-g8/frozen/CHECKPOINTS.tsv	1cff0b49d67c5a7d939821c33c3dc93828582c4fccbd750d9dc235f3eb4f4592
+near-miss-g8/frozen/DISTRIBUTIONS.tsv	23d2345329c8a4a1f85975255a4789faa8828a32a54b411d139c8eefdedbe1e1
+near-miss-g8/frozen/SINGLETON.tsv	c8c8d0d6a77b3287e4c71c48c2fe34bbfc0d9f823c345be05bd202991b548483
+proof/OPEN.md	2b87b646e5139d45d581b3836d8029d9f530705607e0a221f03d457f7e940487
+proof/PROOF.md	de39930040ef2933cafde70ed803c6126783ff1dcf87d4d0727600063b3fa56e
+proof/frozen-replay/FINAL.json	3f77743dee3eb85d68642790d59362ed31f7f19f03ff58a45e5376a62920f0f6
+proof/frozen-replay/FINAL.log	62dfa55d238cad9b3092f531444730e865e5dbacce47dfafe4e38d1cf6f6f1cf
+reverse-g6/CONTRAST.log	ee6f9476e74ddc9188895dd4b3d414c0560a9b7617204ce74e423557932d35a6
+reverse-g6/runs-final-long/SUMMARY.tsv	d1220f57c09b103c510e9842e02f162cda06ecb00baf0304e09ce0ee3276f771
+reverse-g6/runs-final-short/SUMMARY.tsv	f43b1dd33b4c7dbec1940226776ac662a1f59c114f40910f9c5cc9909ea9f78a
+schedule/phase-census/COUNTS.tsv	d43b3ecb45363af725bb93a651cf48a2b96e3f7feb8a9d0a2f3290b78c8caac9
+schedule/phase-census/PHASE-PASS.tsv	521d6c5d2bd61c69d928f6f77b7d7975f40d0476807ae2ffcfb40032350cef3f
+schedule/rank-calibration-g5/SURVIVAL.tsv	f27d6373badc2b1e06620a273866bc67a71ccbbef50ece19ebea0ccfcf342c9d
+structure-g6/GEOMETRY.tsv	fce26edf3fdca0103145ad2e0585e6f42c7c7fa97bec02e31ae6c029df1eb1d9
+structure-g6/PROPORTIONALITY-FIT.tsv	3580719e7c007e1b3646c4357bb645c559c55c63da9b6929c057087c2026474b
+structure-g6/SNAPSHOTS.tsv	fc3f85929b4bba5e2776fc362b47ba813845833dfe9696cabac230adcc2f7647
+structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv	1529ad383d369baca11e4a949f1186c7523c2bb946a25da4ddfbce13fae2ff2a
+structure-g6/TRAFFIC-TOTAL.tsv	ef8a9d7cde38a3b8acb36ea7ce0122458491a92835abe9a8dec640cec2a72844
+time-kernel/RESULT.md	a3733f02f8f0e09db9f14688cfb8594669f59daa845f972d57435db42cb0def7
