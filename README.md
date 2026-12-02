@@ -2,7 +2,7 @@
 
 This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates*, by **Xiang Qiu** (Independent researcher; GitHub: spacexun2).
 
-**[Read the paper (PDF)](bb6-holdout-696.pdf)**
+**[Diderot preprint (OA:e5fb9868)](https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d)** · [Read the paper (PDF)](bb6-holdout-696.pdf)
 
 [Follow-up note on the left-window interface and the first wall](restart-note/README.md)
 
@@ -93,14 +93,14 @@ v1.1 corrects the attribution of prior work by busy-beaver-explorer in the paper
 
 ## Citation
 
-Cite [revision v1.3.1](https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1) for the revised manuscript. Version v1.2.1 identifies the earlier proof snapshot, and v1.3 identifies the original evidence bundle.
+Cite the [Diderot preprint OA:e5fb9868](https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d). The manuscript corresponds to [GitHub v1.3.2](https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.2). The [v1.3 evidence release](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.3) contains the finite replay data and companion note.
 
 ```bibtex
 @misc{qiu2026bb6696,
   author = {Qiu, Xiang},
   title = {The {BB(6)} Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates},
   year = {2026},
-  howpublished = {GitHub, revision v1.3.1},
-  url = {https://github.com/spacexun2/bb6-holdout-696/tree/v1.3.1}
+  howpublished = {Diderot preprint {OA:e5fb9868}},
+  url = {https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}
 }
 ```
