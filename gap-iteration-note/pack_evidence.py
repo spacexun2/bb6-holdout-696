@@ -96,7 +96,6 @@ RELATED = """
 tape-language-2026-12-02/left/REPORT.md
 tape-language-2026-12-02/review-left/REPORT.md
 residue-2026-12-02/kernel41/REPORT.md
-family-roots-2026-12-02/SCHEDULE.md
 """.split()
 
 # Entries in the printed index cite representative files. The archive manifest hashes all files.
@@ -330,7 +329,7 @@ def collect_note(files):
     required = {"main.tex", "note.pdf", "audit_numbers.py", "numbers.tex", "NUMBERS-AUDIT.tsv", "open-hooks.tex",
                 "check_lean.py", "pack_evidence.py", "evidence-index.tex",
                 "check_exterior.py", "EXTERIOR-ARTIFACTS.tsv",
-                "check_near_left.py", "NEAR-LEFT-ARTIFACTS.tsv"}
+                "check_near_left.py", "NEAR-LEFT-ARTIFACTS.tsv", "SCHEDULE.md"}
     optional = {"README.md", "build_note.py", "NOVELTY.md", "REVIEW.md", "REVIEW-RESPONSE.md",
                 "REVIEW-RECHECK.md", "NEAR-LEFT-REVIEW.md"}
     files.update({f"{NOTE}/{name}": (HERE / name).read_bytes() for name in required | {

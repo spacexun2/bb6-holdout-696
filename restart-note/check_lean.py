@@ -34,7 +34,7 @@ def main():
         source = file.read_text(encoding="utf-8")
         if re.search(r"(?m)^\s*axiom\s|\b(sorry|admit|native_decide)\b", source):
             raise SystemExit(f"Unexpected proof command in {file.name}")
-        proc = subprocess.run([args.lean, "--tstack=262144", file.name], env=env,
+        proc = subprocess.run([args.lean, "--trust=0", "--tstack=262144", file.name], env=env,
                               cwd=file.parent, capture_output=True, encoding="utf-8", timeout=600)
         print(f"[{file.relative_to(root).as_posix()}]", flush=True)
         if proc.returncode or proc.stderr:

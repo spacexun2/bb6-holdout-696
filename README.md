@@ -4,7 +4,7 @@ This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Bound
 
 **[Diderot preprint (OA:e5fb9868)](https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d)** · [Read the paper (PDF)](bb6-holdout-696.pdf)
 
-Two follow-up papers and their evidence archives are available in the [v1.4.0 release](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.0).
+Two follow-up papers and their evidence archives are available in the [v1.4.1 release](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.1).
 
 - [BB(6) Holdout #696 as an Exact Integer Gap Iteration](gap-iteration-note/README.md)
 - [An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout #696](restart-note/README.md)

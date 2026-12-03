@@ -21,7 +21,7 @@ overnight	regime/graph19/Graph19.lean	evidence/regime/graph19/Graph19.lean	1ebe7
 overnight	regime/graph19/VisibleAdmissions.lean	evidence/regime/graph19/VisibleAdmissions.lean	3ab206b11152634ebf3cf3b78980beff21f882376253b2724f197be1f854ff31	Lean retained admission computation
 overnight	regime/graph19/RESULT.md	evidence/regime/graph19/RESULT.md	b223051d2fbdcf7a8bdb0f37da62254b4db52a8fa8c9733f113f2d699fead3dc	Retained component and admission scope
 overnight	proof/independent-g6/REVIEW.md	evidence/proof/independent-g6/REVIEW.md	0d5e0b89acbe16187c7e43dc94397fbf6821ced6ec32a98fbcf345ae48cacfce	Review of the strict exterior coverage and chronology
-codex	family-roots-2026-12-02/SCHEDULE.md	evidence/related/family-roots-2026-12-02/SCHEDULE.md	bf8b0e8960d9fe20cd893f613cae0dcb7085cefa152e56ce99a71d70a523349c	Written clock and phase recurrence
+paper	gap-iteration-note/SCHEDULE.md	evidence/related/family-roots-2026-12-02/SCHEDULE.md	3a30ae01d4e3c4e861ee267051a5530176732b849674a469f1a3ec79c1d5ecf8	Written clock and phase recurrence
 codex	family-roots-2026-12-02/projection/check.py	evidence/related/family-roots-2026-12-02/projection/check.py	cd35203866b8f5e8856e2a0053813eba4153499710b8d1865567294dd6849609	Wide graph reconstruction and original visible-root driver
 codex	family-roots-2026-12-02/projection/witness.py	evidence/related/family-roots-2026-12-02/projection/witness.py	f80fb197dde88982d55772392bdeec16f1a01da711081d7d7d6a06b05d1f6450	Synthetic controls for the visible-root checker
 codex	family-roots-2026-12-02/projection/RESULT.md	evidence/related/family-roots-2026-12-02/projection/RESULT.md	cd1b7582765c7aad38575af157ff9041bb46b5af59cf7600cdf9d67d9a358b4a	Written projection and right-trim ancestry audit

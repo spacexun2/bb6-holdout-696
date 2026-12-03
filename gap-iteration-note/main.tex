@@ -349,7 +349,8 @@ distance in lane slots at that trim. Then \(L=r+s\) is the reset left
 clock. Let \(\eta\) count shared repaints to the first right contact.
 Write \(\ord\) for order at \(X=0\) and \(\lowbit(B)\) for the value
 of the least nonzero binary bit of a positive integer \(B\).
-The reviewed phase condition is
+The written phase condition (proved by backward induction in the
+archived \file{SCHEDULE.md}, Phase condition) is
 \[
  \ord(1+Y^L P)=w+\eta,\qquad U=w+\eta,\qquad B=L-\eta-1\ge0 .
 \]
@@ -587,7 +588,7 @@ support the evidence labels and are distinct from human peer review.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{qiu} X. Qiu. \emph{The BB(6) Holdout \#696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates}. 2026. \href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{Diderot preprint}. \href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{Source and proofs at \texttt{009aae7}}.
-\bibitem{restart} X. Qiu. \emph{An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout \#696}. 2026. \href{https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.0/restart-note}{Published manuscript and evidence instructions}. The original formulation is at revision \texttt{420b32d}.
+\bibitem{restart} X. Qiu. \emph{An Anchored Left-Window Reduction and Two Locality Obstructions for BB(6) Holdout \#696}. 2026. \href{https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.1/restart-note}{Published manuscript and evidence instructions}. The original formulation is at revision \texttt{420b32d}.
 \bibitem{explorertrip} Busy Beaver Explorer. Machine analysis and Lean sources \file{Trip.lean} and \file{Token.lean}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/fc73c0078065dd1da002bda16342609ad55aba9c}{Frozen revision \texttt{fc73c00}}.
 \bibitem{explorerclip} Busy Beaver Explorer. \emph{Deep segments stay far from all-110 words}. \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/663}{PR \#663 and the pinned machine analysis}.
 \bibitem{explorergaps} Busy Beaver Explorer. Inverse mask and sweep lemmas in \file{Gaps.lean} and \file{XorLucas.lean}, frozen \#696 sources at the same revision \cite{explorertrip}.

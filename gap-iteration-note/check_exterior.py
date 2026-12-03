@@ -18,10 +18,14 @@ OVERNIGHT = WORKTREE / "overnight-2026-12-02"
 ANCHOR_SOURCE = "residue-2026-12-02/anchor/tape-4059.bits"
 ANCHOR = WORKTREE / ANCHOR_SOURCE
 ENDPOINTS = WORKTREE / "packed-cut-2026-12-02/endpoints"
-ARCHIVE_DIRS = {"overnight": "evidence/", "codex": "evidence/related/", "base-git": "evidence/base/"}
-OVERLAY_DIRS = {"overnight": OVERNIGHT, "codex": WORKTREE, "base-git": Path()}
+ARCHIVE_DIRS = {"overnight": "evidence/", "codex": "evidence/related/",
+                "base-git": "evidence/base/", "paper": "evidence/related/"}
+OVERLAY_DIRS = {"overnight": OVERNIGHT, "codex": WORKTREE, "base-git": Path(), "paper": Path()}
 # The anchor is a bare bit word. The bundle reserves .bits for tapes with a header.
-ARCHIVE_NAMES = {("codex", ANCHOR_SOURCE): "residue-2026-12-02/anchor/tape-4059.txt"}
+ARCHIVE_NAMES = {
+    ("codex", ANCHOR_SOURCE): "residue-2026-12-02/anchor/tape-4059.txt",
+    ("paper", "gap-iteration-note/SCHEDULE.md"): "family-roots-2026-12-02/SCHEDULE.md",
+}
 SOURCES = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
 FORBIDDEN = (
     re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]"),
@@ -63,6 +67,8 @@ def from_sources(row, stage, base_repo):
     name = row["original_path"]
     if row["origin"] == "base-git":
         return subprocess.check_output(["git", "-C", str(base_repo), "show", f"{BASE}:{name}"], timeout=30)
+    if row["origin"] == "paper":
+        return (TABLE.parent.parent / name).read_bytes()
     root = stage if row["origin"] == "overnight" else stage.parent
     return (root / name).read_bytes()
 

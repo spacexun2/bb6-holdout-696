@@ -2,7 +2,7 @@
 
 This paper by Xiang Qiu connects Explorer's left-window closure to a blank-tape Lean anchor, gives an exact wall-distance minimum and a sharp risk strip in the regular same-neighbor model, and gives two obstructions to proving collar maintenance from local summaries. The actual right neighbor excludes one particular synthetic history. The blank-tape halting question remains open, and the synthetic histories have unproved blank reachability.
 
-[Paper (PDF)](note.pdf) · [TeX source](main.tex) · [Evidence archives](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.0) · [Companion paper on the exact gap iteration](https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.0/gap-iteration-note)
+[Paper (PDF)](note.pdf) · [TeX source](main.tex) · [Evidence archives](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.1) · [Companion paper on the exact gap iteration](https://github.com/spacexun2/bb6-holdout-696/tree/v1.4.1/gap-iteration-note)
 
 The proof snapshot used here is [v1.3.2](https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b). The window closure and traveling profile are due to Explorer [#658](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658) and [#662](https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662), respectively. The evidence archive contains constructed witnesses and checks by separate AI sessions. The written proofs remain unrefereed. Explorer code is cited upstream.
 
