@@ -417,6 +417,16 @@ The new physical right seam clock is \(d+s_{\rm right}=c-1\).
 There are \(c-1\) shared repaints before the next contact.
 These are \written\ exact conditions in the clean schedule model of
 successive ordinary right contacts and shared repaints of the same lanes.
+For a history satisfying the phase condition for a terminal aligned
+packed cut, a \written\ necessary condition at a legal nonterminal
+first contact supplying the required replacement is
+\(\eta+1\le\lowbit(s_{\rm right}+1)\). If at least one whole repaint separates the preceding
+effective edit from the producing left trim, then
+\(\eta+1=\lowbit(L)=\lowbit(s_{\rm right}+1)\) in the nonterminal
+case, and \(L=\eta+1=\lowbit(U)\) in the terminal case. The finite
+check for \(1\le L,w\le\ParityBound\) found no violation among
+\ParityPhasePasses{} phase passes. These tests leave all cases of
+open problem~1 unresolved. See \file{supplement/README.md}.
 The polynomial right-clip identity alone provides no actual
 right-neighbor supply. For two successive nonterminal contacts, the
 first reset's surviving right word \(D\), rebased at its new lead,
@@ -573,6 +583,15 @@ Single-reset window tests & The retained right rows and geometric guards allow a
 \begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}YY@{}}
 \toprule
 Test (continued) & Reason for stopping & Witness class and evidence file\\ \midrule
+Lane geometry and parity & Copy the tape at blank-run trip \ReplantTrip{} and flip
+\ReplantLeftFlips{} cells inside the left neighbor and \ReplantTargetFlips{}
+inside the target. Endpoints, ordering, gaps, and hole-count parities
+stay fixed, and lanes from the third onward are identical. A packed
+\((4,1)\) right cut occurs after \ReplantSteps{} instructions. The
+continuation passes the forbidden-factor and seam checks, the
+right-window transition checks, and the five-lane parity-and-gap filter.
+& Synthetic replant of a real tape.
+\file{supplement/README.md}\\
 Common-ancestor rank & On a common transcript through the root the target and supply constraints can occupy disjoint residue classes, and a change after that prefix can cause the cut. & Synthetic split in the continuation. \file{joint-rank-g6/RESULT.md}\\
 Universal event sequence & Identically born lanes diverge under equal eligible-root indices. & Real split histories. \file{event-clock-audit-g6/RESULT.md}\\
 Arrival-indexed shielding & A left cut introduces a difference while the lane is thick. The observed pair later passes through a thin interval before the pass/fold outcomes diverge. Continuous thickness at a fixed cutoff remains open. & Real split histories. \file{G7.md}\\

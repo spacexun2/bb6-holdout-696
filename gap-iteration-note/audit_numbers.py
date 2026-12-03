@@ -12,6 +12,7 @@ import io
 import json
 from pathlib import Path
 import re
+from runpy import run_path
 from statistics import median
 
 
@@ -520,6 +521,13 @@ def main():
         calibration(evidence)
         controls(evidence)
         obstruction_numbers(evidence)
+        code = "supplement/check.py"
+        flips = "supplement/cells.json"
+        checker = run_path(str(evidence.file(code)))
+        for name in ("ANCHOR", "WIDE", "EDGES"):
+            evidence.file(checker[name])
+        values = checker["evaluate"](evidence.root, evidence.json(flips))
+        evidence.add(code, "Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.", **values)
     if args.list_inputs:
         print("\n".join(sorted(evidence.inputs)))
         return

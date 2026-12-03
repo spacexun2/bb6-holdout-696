@@ -125,9 +125,16 @@ EventClockPairs	33	event-clock-g6/t1.pairs.tsv	Count comparable persistent-birth
 EventClockDivergences	29	event-clock-g6/t1.pairs.tsv	Count comparable persistent-birth pairs and their recorded word/spacing divergences.
 TimeKernelNonblips	4849314	time-kernel/RESULT.md	Read the archived binary-kernel probe size and common row length.
 TimeKernelRowLength	64	time-kernel/RESULT.md	Read the archived binary-kernel probe size and common row length.
+ReplantTrip	4084	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
+ReplantLeftFlips	4	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
+ReplantTargetFlips	66	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
+ReplantSteps	104971	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
+ParityBound	96	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
+ParityPhasePasses	1701	supplement/check.py	Replay from the archived anchor with the listed flips and recount the inverse-series parity tests.
 
 evidence_relative_path	sha256_of_archived_file
 G4.md	64c3d09da34242fa1d4f39063a5c625b7e75054c3c3d7c2c6dbadb03376e98bc
+base/696-campaign-2026-11-28T0015/wide/WideData.lean	d4d60ce502a04a9c1aca320a9057f724aca4570a04ed695e6d1028bb18c89a0f
 calibration-g6/DESIGN.md	c6147412b7dd98896615813f10d9d6fb240adad78a87d093999098bf6684ecab
 calibration-g6/MODEL.json	f77068825ec80b4e6a9346d47a866482136d5c2b0786830947e5e9d8f6a8f795
 calibration-g6/PERIODS.tsv	073fadc3f21fba09a9fd68bde87ce89ffef59b69507633e51734d0ba1e1d0c6d
@@ -146,6 +153,8 @@ proof/OPEN.md	2b87b646e5139d45d581b3836d8029d9f530705607e0a221f03d457f7e940487
 proof/PROOF.md	de39930040ef2933cafde70ed803c6126783ff1dcf87d4d0727600063b3fa56e
 proof/frozen-replay/FINAL.json	3f77743dee3eb85d68642790d59362ed31f7f19f03ff58a45e5376a62920f0f6
 proof/frozen-replay/FINAL.log	62dfa55d238cad9b3092f531444730e865e5dbacce47dfafe4e38d1cf6f6f1cf
+regime/collar-kernel/PROJECTIONS.tsv	11efaa09a9bf647190f85c61572e52543816dcad823f25020094c23d080ae60c
+related/residue-2026-12-02/anchor/tape-4059.txt	ac8872d1ea7f64c309a08c107f5dce313b45cd7e4a61306e25e8560f44f2d907
 reverse-g6/CONTRAST.log	ee6f9476e74ddc9188895dd4b3d414c0560a9b7617204ce74e423557932d35a6
 reverse-g6/runs-final-long/SUMMARY.tsv	d1220f57c09b103c510e9842e02f162cda06ecb00baf0304e09ce0ee3276f771
 reverse-g6/runs-final-short/SUMMARY.tsv	f43b1dd33b4c7dbec1940226776ac662a1f59c114f40910f9c5cc9909ea9f78a
@@ -157,4 +166,6 @@ structure-g6/PROPORTIONALITY-FIT.tsv	3580719e7c007e1b3646c4357bb645c559c55c63da9
 structure-g6/SNAPSHOTS.tsv	fc3f85929b4bba5e2776fc362b47ba813845833dfe9696cabac230adcc2f7647
 structure-g6/TRAFFIC-BY-RECORD-DEPTH.tsv	1529ad383d369baca11e4a949f1186c7523c2bb946a25da4ddfbce13fae2ff2a
 structure-g6/TRAFFIC-TOTAL.tsv	ef8a9d7cde38a3b8acb36ea7ce0122458491a92835abe9a8dec640cec2a72844
+supplement/cells.json	4a2b3b34f565f111abdff3d6fbb492fcfc99e65f82ccf5733edb4a32d08654b0
+supplement/check.py	84a069883b3ce3d637222dc53c81a6b0bcd60d11772f89b699804b3e9211c0c4
 time-kernel/RESULT.md	a3733f02f8f0e09db9f14688cfb8594669f59daa845f972d57435db42cb0def7

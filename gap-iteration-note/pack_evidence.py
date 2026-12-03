@@ -241,6 +241,8 @@ def check_checkpoint(files):
 def collect_evidence(stage):
     paths = sorted(set(EVIDENCE) | set(MODULES) | {EXECUTABLE} | set(CONTROL_INPUTS))
     files = {f"evidence/{name}": (stage / name).read_bytes() for name in paths}
+    for name in ("README.md", "check.py", "cells.json"):
+        files[f"evidence/supplement/{name}"] = (HERE / "supplement" / name).read_bytes()
     for name in RELATED:
         files[f"evidence/related/{name}"] = (stage.parent / name).read_bytes()
     for row in check_exterior.inventory():
