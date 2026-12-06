@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\blank}{\varepsilon}
+\newcommand{\Lk}{\mathcal L}
+\title{Right-Window Exclusion and Producer Ancestry for Busy Beaver Holdout 696}
+\author{Xiang Qiu\\\small Independent researcher}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Blank-tape halting remains open for Busy Beaver holdout 696. On the right,
+Lean verifies that after a blank-reachable anchor at trip 4,059, every F1 read
+at the moving cut $R-118$ avoids eleven designated 119-bit patterns. A
+separate reduction characterizes blank halting by whether a successful trip
+produces two adjacent zeros whose left cell is first recontacted in state~D.
+We rule out such a D arrival for producer prefixes with one ordered residue
+run modulo three, give an exact spacing criterion for two runs, and bound the
+number of intermediate trips in the first-arrival test. Using exact predecessor
+automata and early blank base cases, we prove that any dangerous blank-orbit
+producer has span at least 31, and at least 86 when its prefix has two ordinary
+endpoints. Conversely, a synthetic family shows that arbitrarily deep legal
+ancestry together with a genuine 244-cell blank collar still admits two-run D
+arrivals, controlled by whether a width parameter is a power of two. Over
+guarded fresh inputs, the same mechanism shows that the exact reachability
+relation is not rational and that the unary-budgeted halting language is not
+context-free.
+\end{abstract}
+
+\section{Machine and scope}
+
+Each entry gives the symbol written, a unit move to the left or right,
+and the next state. The blank input starts in A at zero on the all-zero
+tape. Completed clocks exclude the unique undefined read F0.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Read & A & B & C & D & E & F\\
+\midrule
+0 & 1RB & 1LC & 0LE & 0RF & 1LE & ---\\
+1 & 1LB & 0RD & 1LA & 1RA & 0LA & 0RB\\
+\bottomrule
+\end{tabular}
+\end{center}
+A fresh head is in A at a zero with a blank ray to its left.
+A successful trip from a fresh head $h$ returns to a fresh head
+$h-1$. Its outward parse consists of tokens $101$ and ordinary atoms
+$1^e0$ for $e\ge2$. At an atom boundary the parser is in B. A zero
+there is a fold, while $100$ gives F0. An ordinary endpoint is the
+closing zero of an ordinary atom. The right record $R$ is the largest
+coordinate visited so far, including the current head.
+
+We distinguish Lean kernel checks, written arguments, and finite
+computations. The accompanying repository provides the Lean proof
+modules and standalone verification scripts. Where the proof combines
+them, we indicate the finite part explicitly. Synthetic initial tapes
+have unproved blank reachability. A genuine right collar authenticates
+its own cells and local excursion.
+
+\section{A moving right-window exclusion}
+\label{sec:window}
+
+At the fresh head $-4059$ on the blank orbit, $R=143$ and the
+completed clock is $9{,}224{,}817$. Put $K=R-118$. A row below
+represents a 119-bit word on $[K,R]$, with the bit at $K$ least
+significant. Let $\mathcal D$ denote this set of words. Row numbers
+use the earlier Wide table of \cite{base}.
+\begin{center}\small
+\begin{tabular}{rlrl}
+\toprule Row & Hexadecimal word & Row & Hexadecimal word\\
+\midrule
+353 & \texttt{7bb76efbfefbb7dbb6dfb7ffedffed} & 486 & \texttt{7acf9f36dfb6cfb7fdfefffefbfffb}\\
+354 & \texttt{7bb76efbfefbb7dbb6dfb7ffedfb6d} & 488 & \texttt{7acf9f36dfb6fdbefdbedffedb7ffb}\\
+389 & \texttt{7acf9f36dfb6cfb7fdfecdb7fb6ffb} & 490 & \texttt{7acf9ffffbbfddf6ddf6fbfeffeffb}\\
+398 & \texttt{7acf9f36dfb6cfb7fdfefffefbfdfb} & 492 & \texttt{7acffbfffb37d9b7f9b7db7edfedfb}\\
+406 & \texttt{7acf9f36dfb6fdbefdbedffedb7dbb} & 494 & \texttt{7acffbfffb37d9b7fffedfeefbefbb}\\
+470 & \texttt{7bb76efbfefbb7dbb6dfb7ffedff6d} & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Anchored exclusion, Lean kernel]
+For every defined configuration of the blank run from step
+$9{,}224{,}817$ onward, an F1 read at $K$ has current word on
+$[K,R]$ outside $\mathcal D$.
+\end{theorem}
+\begin{proof}
+Use the outer cut $R-124$. When the head is left of this cut,
+a step either leaves its 125-cell suffix unchanged or enters it from
+the left in A, B, D or F. Start a local visit at the cut in each
+of these states. Execute against the suffix with zero extension to
+the right. End the visit when the head steps left of its original cut
+or encounters F0. After a return, retain the 125 cells ending at the
+new record. Raw steps agree until that exit because no read below the
+old cut is required. At exit the head lies left of the new cut.
+
+The anchor slice $[19,143]$ and all 344 edges of a closed 86-word
+graph are kernel checked. Every excursion finishes within the checked
+fuel, and each of the 323 returns has its successor in the graph.
+For every inspected read the test for F1 uses the instantaneous record
+and word. No read satisfies the excluded condition. Induction on raw
+prefix length, with a case for a prefix ending inside a visit,
+transfers the exclusion. The 21 F0 leaves in the graph are terminal
+edges under the four allowed entrance states. The formal theorem is
+\texttt{blank\_F1\_word\_excluded} in \texttt{RightWindow125Raw.lean}.
+\end{proof}
+
+A separate width-244 computation has 515,437 words and 2,061,748
+excursions. The largest terminal F0 offset from an entrance is 38.
+The same written framing at width 244 gives $R-x\ge205$ for any
+later F0 at $x$, since an inside terminal has local record at least
+243 and F0 outside the visit is left of $R-243$. This wider bound uses
+a finite computation and written framing. For the one-sided criterion
+below, the earlier kernel bound $x\le R-106$ already suffices
+\cite{base}.
+
+\section{First contact with a produced pair}
+\label{sec:producer}
+
+Write $O$ for the ordinary endpoints of a successful trip and $f$ for
+its fold. The output hole indicator on $[h,f]$ is
+\begin{equation}
+[s=h]\oplus[s=f-1]\oplus[s\in O]\oplus[s+3\in O].
+\label{eq:paint}
+\end{equation}
+Here a hole is a zero and $\oplus$ is addition modulo two. The outward
+pass leaves adjacent ones at $e-1,e$ for each ordinary endpoint $e$,
+leaves a one at $h$, and turns each token into zeros. B0 writes a one
+at $f$. The return sweep fills other zeros between pairs, except at
+the first cells in state C, which are $f-1$ and $e-3$ for the
+ordinary endpoints. If such a C cell is an endpoint or the old head,
+it retains its one. Otherwise it leaves zero, giving the cancellations
+in \eqref{eq:paint}. Cells past the fold are copied. The ordinary
+parse and trip dynamics build on \cite{explorer,base,gap}.
+
+A \emph{producer} for a barrier $y$ is a successful trip with
+consecutive ordinary endpoints $y,y+4$. Let
+$E=(e_1<\cdots<e_m=y)$ collect its ordinary endpoints through $y$.
+The \emph{span} is $d=y-h$. The left test starts at the next fresh head
+$h-1$, on the actual returned tape strictly to the left of $y$. It
+stops upon first arrival at $y$ or any earlier F0. That tape is fixed
+by $h,E$ via \eqref{eq:paint}. At return the four bits on
+$[y-2,y+1]$ are $1100$. A subsequent trip that returns without
+reaching $y$ leaves those bits intact. The outward parser then
+reaches $y$ in A or D if it arrives there. D0 leads directly to F0
+at $y+1$.
+
+\begin{lemma}[Left gate, written proof]
+If the left test arrives in D, the incoming producer word on
+$[y-3,y+4]$ was $11101110$. Also $y-3\notin E$, and no intervening
+returning trip folded at $y-3$.
+\end{lemma}
+\begin{proof}
+If the returned bit at $y-3$ is one, an entrance in B, D or F
+across $111$ first reaches $y$ in A. An A1 entrance bounces and
+leaves the one. Thus the gate persists across any return before first
+recontact. A B0 fold at $y-3$ installs it, and an exit left before
+recontact cannot change the other two ones. By \eqref{eq:paint}, the
+gate also exists at producer output if $y-3\in E$ or if $y-3=h$.
+Both are incompatible with D. When neither holds, the atom ending
+at $y$ has three leading ones immediately before its zero, or is a
+short atom preceded by a token ending in one. The ordinary endpoint at
+$y+4$ is separated from $y$ by four and consumes exactly $1110$.
+\end{proof}
+
+\begin{proposition}[First-arrival reduction, written proof]
+The blank machine halts exactly when some producer on its blank orbit
+has a left test arriving in D.
+\end{proposition}
+\begin{proof}
+The sufficient direction is the D0,F0 sequence just described.
+For the converse the earlier blank anchor and right bound put a
+hypothetical fatal $100$ inside the previously visited record.
+Let its final two zeros be $y,y+1$. Take the most recent successful
+trip whose fold reached $y$. Such a trip exists because the record had
+reached the subsequent fatal read. Its fold covers both sites: folding
+at either zero would write a one there and contradict the fatal input.
+The writing trip's head is strictly to the left of $y$. If it started
+at $y$, producing a zero there would force a B0 fold at $y$ on the
+very next trip, contradicting either maximality or the stated fatal
+input. An earlier head to the right of $y$ is ruled out by the next
+trip, which starts one cell left and has fold strictly below $y$.
+
+A pair of consecutive output holes cannot include $f-1$. Indeed, if
+$y=f-1$, then $y+1=f$ holds the $1$ written by B0. If $y+1=f-1$, then
+$y=f-2>h$. Let $z$ be the last ordinary endpoint before $f$, or $h$ if
+no ordinary endpoint occurs in $[h,f]$. The terminal cluster of $k\ge0$
+complete tokens $101$ gives $f=z+3k+1$, so $f-2=z+3k-1$.
+If $k=0$, the site $f-2=z-1$ is not an ordinary endpoint by
+separation. If $k\ge1$, it is strictly beyond the last ordinary
+endpoint. Also $f-2+3=f+1$ lies beyond the fold. Since
+$h<f-2<f-1$, \eqref{eq:paint} forces bit $1$ at $f-2$. With both boundary
+corrections absent at the pair, the two hole equations in
+\eqref{eq:paint} and ordinary gaps at least three force the
+endpoints $y,y+4$. These endpoints are consecutive. No intervening
+trip has reached $y$, by the choice of the writing fold. Thus the
+fatal trip first recontacts $y$ in D.
+\end{proof}
+
+\section{Residue runs and the decision bound}
+
+An ordered residue run is a maximal consecutive sublist of $E$
+with the same residue modulo three. Within a run, endpoint gaps are
+positive multiples of three.
+
+\begin{theorem}[One and two runs, written proof]
+A producer with one residue run always has first arrival A. With two
+residue runs, first arrival is D exactly when the gap between the
+runs is five and all internal endpoint gaps in the second run are
+six. The internal condition is vacuous for one endpoint. In the
+remaining two-run cases the first arrival is A.
+\end{theorem}
+\begin{proof}
+If the left test already begins with two ones to the right of its
+fresh head, keep it. Otherwise $h$ is zero and a three-instruction
+shallow trip at $h$ writes ones at $h-1,h$. The holes through $y$
+after this normalization are
+$(E\triangle(E-3))\cap(h,y]$. In one run, every hole is reached as an
+ordinary endpoint, since the normalized head supplies the first two
+ones and subsequent hole gaps are at least three.
+
+In two runs put $a$ at the last endpoint of the first run and put $b$
+three cells before the first endpoint of the second, satisfying $h<a<b$.
+Both are holes after repaint. In their order $b-a=g_{\mathrm{seam}}-3$,
+where $g_{\mathrm{seam}}\ge4$ is the endpoint seam gap. If $b-a\ge3$,
+all holes remain ordinary. If $b-a=1$, B0
+folds at $b$. The contribution at $a$ in \eqref{eq:paint} cancels
+with the fold correction at $b-1=a$. There is no ordinary endpoint
+at $a+3$ in that fold. Remaining left holes end at or before $a-3$,
+and the first surviving right hole is at least $b+3$. Following the
+optional shallow return, this makes every hole through $y$ ordinary.
+
+If $b-a=2$, the scan enters the second run in token phase. Each next
+hole at distance three sustains this phase. A gap of at least six
+converts it to ordinary phase for the rest of the run. Thus a D
+arrival requires a hole in every slot of the second run. Index these
+slots from $b$ through $y$. The hole bit in a slot is the XOR of the
+endpoint bit at that slot and the next one. The endpoint bit at $b$
+and the bit after $y$ are zero, while the bit at $y$ is one. All
+holes are present exactly when the endpoint bits alternate, giving
+the spacing-six condition.
+\end{proof}
+
+In the kernel, \texttt{ordinary\_through\_run} and
+\texttt{two\_runs\_iff} check the normalized phase recurrence,
+\texttt{consecutive\_holes\_iff\_alternating} proves the XOR
+condition, and \texttt{raw\_token\_finish} verifies the terminal
+raw token chain. The geometric derivation from an arbitrary producer,
+including the first shallow trip and the unit-gap fold, is written.
+
+\begin{theorem}[Finite decision bound, written proof]
+For a fixed prefix $E$ of $r$ residue runs, the left test decides
+one of A arrival, D arrival, or earlier F0 after at most
+$2^{r+2}+1$ complete intervening trips. For each fixed $r_0$ the
+language of marked physical endpoint words with $r\le r_0$ and
+D arrival is effectively regular.
+\end{theorem}
+\begin{proof}
+Temporarily add two blank sentinels at $y,y+1$ and confine the
+calculation to times before reaching $y$. In the normalized tape each
+endpoint interval $[e_i-3,e_i]$ contributes holes of one residue,
+with interiors disjoint and equal endpoints cancelling. Deleting
+empty groups cannot increase the number of residue runs. With the
+second sentinel there are at most $b=r+1$ blocks. The previously
+proved confined rank $2^b-1-v$ is positive and strictly decreases on
+each successful normalized round below the cut \cite{rank}. Its flags
+in $v$ mark gaps greater than one between consecutive blocks. A
+normalized round comprises a nonshallow trip followed by at most one
+shallow trip. Counting at most $2^b-2\le 2^{r+1}-2$ confined normalized rounds (at most
+two raw trips each), at most one trip for the initial normalization, and
+at most two trips for the exiting round gives at most
+$2(2^{r+1}-2)+3=2^{r+2}-1\le 2^{r+2}+1$ complete intervening trips. For
+fixed $r_0$,
+use finitely many padded tracks, one per trip. The atom grammar
+recognizes the outward parse and marks the fold and ordinary
+endpoints. Bounded lookahead of three checks \eqref{eq:paint}, and
+the unchanged suffix and final D test are regular. Projection
+onto the input track and a finite union over the number of returns
+give the language.
+\end{proof}
+
+For fixed endpoint count there is also an effective gap quotient.
+Write $e_0=h$ and $g_i=e_i-e_{i-1}$ for $1\le i\le m$ (every $g_i\ge3$).
+After $j$ complete returns each hole and the fresh head can be
+labelled by an original endpoint or $h$, plus an offset of at least
+$-3(j+1)$. The sparse outward parser compares these labels, including
+read-ahead with offsets at most four. If all gaps are clipped at any
+$C>3(J+1)+4$, label order and equality are unchanged up to exit
+through $J$ returns. Labels on opposite sides of a clipped gap
+have separation greater than the maximum offset difference. Repaint,
+copying and cancellation preserve the correspondence by induction.
+Consequently the clipped grid $\{3,\ldots,24\}^m$ certifies the
+following all-width verdicts for $m\le3$. Every representative
+exits within five complete returns, verified by the literal and
+sparse programs in \texttt{producer\_basin.py}.
+\begin{center}
+\begin{tabular}{c p{0.44\linewidth} r r r}
+\toprule
+$m$&Condition for D& A& D& Earlier F0\\
+\midrule
+1&None&22&0&0\\
+2&$g_2=5$&462&22&0\\
+3&$(g_2\ne5,\ g_3=5)$ or $(g_2,g_3)=(5,6)$&10,142&484&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=3$, earlier F0 occurs exactly at $(g_2,g_3)=(5,4)$.
+The counts refer to clipped representatives.
+
+\section{Exact inverse images and all-time span bounds}
+\label{sec:inverse}
+
+A complete fresh word records the cells from $h+1$ to $R$. The
+successful map $T$ is a partial finite-state transduction whose states
+retain a pending boundary bit $a\in\{0,1\}$ (initially $0$, with $\bar a=1-a$):
+\begin{center}\small
+\begin{tabular}{ccccccc}
+\toprule
+Input & $S_a$ & $O_a$ & $T_a$ & $E_a$ & $L$ & $C$\\
+\midrule
+$0$ & $(C,\bar a 1)$ & $(T_a,\varepsilon)$ & F0 & $(S_0,\bar a 11)$ & $(S_0,011)$ & $(C,0)$\\
+$1$ & $(O_a,\varepsilon)$ & $(E_a,\varepsilon)$ & $(S_1,a11)$ & $(L,a)$ & $(L,1)$ & $(C,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $O_a,T_a,E_a$ track the prefixes $1,10,11$ of an atom, $L$ reads
+the tail of a long ordinary atom $1^e0$ ($e\ge3$), and $C$ copies the
+suffix after a B0 fold. At end of the recorded word the parser supplies
+at most two virtual zeros until reaching $C$ or F0. A failed token has no
+return. The successful recorded length increases by
+$1+\max(0,f-R)\in\{1,2,3\}$.
+
+If $A$ recognizes a target language of complete recorded words,
+compute $T^{-1}(A)$ by pairing the streaming mode with the state of
+$A$ after the output so far, advancing the latter on all emitted
+bits. Acceptance tests the EOF output. Repeat for any fixed number
+of earlier trips. A different encoding that identifies words after
+appending trailing zeros requires a padding-invariant target or a
+canonicalizing map. The endpoint-cylinder tests use the former, and
+the recursive guard check trims trailing zero padding before testing
+the guard.
+
+Write $G$ for the empty word and the words ending in one with no
+factor $000$, $001110$ or $0100$. The streaming guard satisfies
+$T(G)\subseteq G$. Its finite closed product holds the input guard,
+output guard, and transducer mode, and checks every accepting EOF.
+Lean verifies this streaming closure in \texttt{trip\_preserves\_G}.
+The raw trip and streaming return agree for the presentation with an
+explicit fold in \texttt{raw\_explicit\_fold}. The remaining
+implicit-zero bookkeeping in the full exact interpretation is
+written. In particular all fresh blank words belong to $G$.
+
+\begin{theorem}[All-time span bounds, written proof with finite checks]
+On the blank orbit a producer whose left test reaches D has
+$d\ge31$. If there are exactly two ordinary endpoints through $y$,
+then $d\ge86$.
+\end{theorem}
+\begin{proof}
+For $d\le30$ enumerate the separated endpoint tuples, omitting those
+with $y-3$ in the tuple by the gate lemma, and evaluate the left test.
+For each D tuple construct a DFA checking its prescribed endpoints
+through $y+4$ and requiring a successful fold later. Iterate exact
+preimages until the first empty graph. Every one of the 7,506 D
+classes is empty at depth 31. The two largest spans, 29 and 30,
+have 1,615 and 2,351 classes with maximum surviving depths 29 and 30.
+This check admits arbitrary predecessor lengths and valid folds.
+The first 31 blank trips have seven pairs in the tested span and
+all reach A. Any later blank producer would have 31 complete prior
+returns, which the empty preimage excludes.
+
+For two endpoints, a D tuple has the form $(q,q+5)$ relative to the
+fresh head, with its next endpoint at $q+9$. The depth-24 fixed
+tests exclude $3\le q\le69$ from $G$. Because $T(G)\subseteq G$,
+intersecting with $G$ at each inverse step preserves the full preimage
+from $G$. The recursively $G$-restricted preimage for each $70\le q\le80$
+first empties at depth 26. Blank trips 0 through 25 (checked through 29
+for the depth-30 threshold below) supply the remaining finite base case.
+This gives $q\ge81$ and hence $d=q+5\ge86$.
+\end{proof}
+
+For each depth from 26 through 30 the $G$-restricted synthetic
+threshold is exact. There are explicit depth-30 witnesses at $81,82,83$.
+In a 30-stage transducer cascade, a specified prefix produces 82
+leading ones. The entire state tuple then returns to itself on one
+additional one and emits a single symbol~$1$. Inserting $n$ such symbols
+therefore extends the first run by $n$ and gives $q=84+n$.
+\texttt{prefix30} and \texttt{all\_insertions30} check the unflushed
+prefix and loop. The final suffix, endpoint witnesses and guarded
+preimage tests remain finite computations with a written argument.
+Related depth-24 tests and pumps give thresholds 52 for arbitrary
+seeds and 70 for seeds in $G$. These thresholds quantify over
+synthetic ancestry at the stated depths.
+
+\paragraph{The immediate writer.}
+Suppose a returning parent starts strictly left of $y-3$ and folds
+at $f\ge y+4$. It writes $11101110$ on $[y-3,y+4]$ exactly when
+its ordinary endpoints on $[y-3,y+7]$ are $y-3,y,y+7$.
+In particular $f\ge y+8$. For $f=y+4$ the last cell is the
+fold's one. For $f=y+5$, \eqref{eq:paint} and the fold marker
+force an ordinary endpoint at $y$ followed only by complete tokens
+through $y+4$, but four cells cannot consist of complete tokens.
+For $f\ge y+6$ there is no marker in the tested word. If its zero
+at $y$ came from an endpoint at $y+3$, its one at $y+3$ and zero
+at $y+4$ would force both $y+6$ and $y+7$ to be endpoints, which
+violates separation. The endpoint must therefore be at $y$.
+The bits at $y-3$, $y+1$ and $y+4$, together with separation,
+give the two other endpoints and exclude all others in the stated
+range. Substitution proves the converse.
+
+An independent forward check iterates
+$\Lk_0=G,\ \Lk_{k+1}=\{\blank\}\cup T(\Lk_k)$. Every $\Lk_k$ is
+regular and contains the blank orbit. By expansion it is the union of
+the first $k$ blank stages and $T^k(G)$. Strict growth in length
+implies exact agreement with blank on words of length at most $k$.
+The computed $\Lk_{11}$ contains no D producer of span at most 18,
+independently confirming that subrange. Exact language inclusion at
+each stage accompanies the direct comparison against raw execution on
+all words of length at most 12.
+
+\section{A synthetic family with a genuine right collar}
+\label{sec:synthetic}
+
+The following finite donor is taken from two blank checkpoints at
+completed clocks $10{,}492{,}038$ and $10{,}505{,}525$. Their heads
+are $-4334,-4335$, with records 143 and 145. In the first trip, the
+rightward arrival at $-100$ is in A. The local excursion first exits
+at $-101$ after 793 instructions. Its new record is 145, and it
+produces the second 244-cell suffix on $[-98,145]$. Denote the two
+suffixes by $C,C'$. The blank provenance is a finite raw check.
+\texttt{donor\_raw} and \texttt{donor\_slice} verify the whole local
+excursion and output using the kernel, at any translated entrance
+and with an arbitrary left stack.
+
+\begin{theorem}[Arbitrarily deep two-run ancestry, written proof]
+For any integers $W\ge4$ and $u\ge0$ there is a finite synthetic
+fresh input with $2W-4$ complete predecessors before a producer of
+span $6W-3+u$. Its initial trip sets a real right record with collar
+$C'$, and all later trips up to the final dispatch stay to the left
+of that collar. The final dispatch halts precisely for dyadic $W$.
+The nondyadic dispatch returns.
+\end{theorem}
+\begin{proof}
+The construction places central holes at $0,y$. Successive ordinary
+repaints give their translated copies of $(1+X)^j$ over $\mathbb F_2$.
+The spacings of the other holes force the deep folds to decrease
+after the initial record-setting trip. The final dispatch tests
+whether all coefficients of $(1+X)^{W-1}$ are odd.
+
+Put $h_0=-W-2-u$, $y=3W-1$, $a_0=6W-3$, and
+$a_i-a_{i-1}=3(W-1-i)+1$ for $1\le i\le W-2$. Fill the interval
+strictly between $h_0$ and $L=a_{W-2}+12$ with ones except for
+holes at $0,y,a_0,\ldots,a_{W-2}$. Place $C$ on $[L,L+243]$.
+The initial outward scan reaches $L$ in A and the donor excursion
+sets the real record $L+245$. The collar after the first completed
+trip is $C'$.
+
+At deep entry $j$, with head $h_0-2j$, track the retained part of
+each initial hole $z$ by $z-3s$ for the nonzero coefficients of
+$(1+X)^j$ over $\mathbb F_2$. Repaint at an ordinary group gives
+exactly the next multiplication by $1+X$ in the part before the
+fold marker. For $1\le j\le W-2$ put $i=W-1-j$. The last
+relevant segment ends at the first site of the $a_i$ group.
+Successive group seams there have gaps
+$3(i-\ell)+1$ from the $a_{\ell-1}$ tail to the $a_\ell$ leader.
+The first unit gap is at $\ell=i$, so the fold is $a_{i-1}+1$.
+For the next entry the cutoff is $a_{i-1}-3(j+1)$.
+Equation~\eqref{eq:paint} on that interval uses old ordinary
+indicators only through $a_{i-1}-3j$, before the fold marker.
+The leftmost old head mark is then removed by exactly one shallow
+trip, since the preceding first ordinary endpoint was more than
+three cells to its right. This proves the induction on the retained
+prefix. The initial donor fold is beyond the prefix used at $j=1$.
+
+At $j=W-2$ the fold is $a_0+1$, and the $y$ tail and $a_0$
+leader give consecutive ordinary endpoints $y,y+4$. The prefix has
+two residue runs. After the shallow trip, the candidate middle holes
+are $2+3s$ for $0\le s<W$, with occupancy given by the coefficients of
+$(1+X)^{W-1}$, and the last site is $y$. All slots are holes
+exactly when $W$ is a power of two, by the binary factorization of
+$(1+X)^{W-1}$. In that case the raw token chain reaches D at $y$
+and F0 at $y+1$. A missing slot converts the scan to ordinary
+before its next hole. The last hole is present, so the scan reaches
+$y$ in A and folds at $y+1$. Counting the preceding deep and
+shallow trips gives the stated ancestry and span.
+\end{proof}
+
+\section{Limits on exact language models}
+
+The spacings in Section~\ref{sec:synthetic} give quadratic tape length,
+so the Parikh semilinearity argument uses a second,
+affine-length family. For each integer $W\ge4$, set
+$h=-W-2$, $y=3W-1$, $b=6W-3$, $c=12W+30$ and
+$R=c+6W+1$. In $(h,R]$ use ones except for holes at
+$0,y,b$ and $c,c+2,\ldots,c+6W$. Its body is
+\[
+ w_W=1^{W+1}0\,1^{3W-2}0\,1^{3W-3}0\,1^{6W+32}(01)^{3W+1}.
+\]
+It belongs to $G$. The active alternating supplier at deep trip $j$
+has left edge $c-3j$ and ends at $z_j=c+6j$. All its holes have
+one residue. The later holes are still at $z_j+2,z_j+4,\ldots$
+through their original end. An ordinary endpoint at $z_j$ is
+followed by a token and the fold at $z_j+4$. Repaint expands the
+left edge by three and preserves the residue. The marker at
+$z_j+3$ and next untouched hole at $z_j+6$ give the next active
+end. The three central groups evolve freely through deep trip
+$W-2$ by \eqref{eq:paint}: all their seams have gap at least four,
+and the first hole is at least four cells beyond the head. Each deep
+trip preceding the final dispatch has one shallow successor. At the
+last dispatch the leading site from $b$ is $y+1$. Thus
+dispatch $2W-1$ halts at $y+1$ iff $W$ is dyadic, by the same slot
+calculation. All earlier dispatches return without increasing $R$.
+At nondyadic $W$ dispatch $2W-1$ also returns. The constructed
+starting words are synthetic.
+
+\begin{theorem}[Language obstructions, written proof]
+For arbitrary fresh words in $G$, the language of halting within an
+attached unary trip budget is not context-free. The language of
+existential reachability of an attached exact recorded length is not
+context-free. Consequently even the length query, considered as a
+two-tape relation, is not rational, and neither is the full
+successful reachability relation on these inputs.
+\end{theorem}
+\begin{proof}
+Take the inverse morphism which encodes each consecutive run in
+$w_W$ with its own letter, its three zero separators with a fixed
+letter, each alternating pair by one letter, and each unary budget
+symbol by another letter. Intersect with the regular language
+requiring these blocks in order and one delimiter. If the budget
+language were context-free, its Parikh image in the six run counts
+would be semilinear \cite{parikh}. On the affine line of counts
+$(W+1,3W-2,3W-3,6W+32,3W+1,2W-1)$ the auxiliary word is
+unique. Restriction to this line and projection to $W$ preserve
+Presburger definability \cite{presburger}. This would make the powers
+of two from four upward an ultimately periodic unary set, contrary
+to their unbounded successive gaps.
+
+The initial length is $19W+33$. Every completed return through the
+designated dispatch adds one. The dyadic branch stops at length
+$21W+31$. The nondyadic branch attains $21W+32$. Testing reachability
+of $21W+32$ selects the nondyadic widths on the affine line and gives
+the same contradiction. A rational two-tape length relation would
+give a pushdown recognizer on the delimiter language: simulate its
+transducer while pushing one marker per unary symbol emitted,
+then pop against the unary input beyond the delimiter. A rational
+full reachability relation would project to this rational length
+relation by mapping both output letters to one.
+\end{proof}
+
+Both obstructions persist with a genuine collar. Replace the
+alternating tail by $(01)^{3W-6}C$, beginning $C$ at
+$L=c+6(W-2)$. The last pre-producer fold lies at $L-2$ and leaves
+a marker at $L-3$. The producer reads the ordinary ending at the
+marker followed by the ones at $L-2,L-1$, giving A entry into $C$.
+The donor excursion grows the record by two and gives $C'$. The
+central calculation and dispatch budget are unchanged. The requested
+nondyadic length is now $21W+264$. In the bounded auxiliary alphabet
+the fixed suffix is represented by a single extra marker. The
+adjacent-zero condition on $C$ ensures that the original guarded input
+still belongs to $G$. All complete fresh words through the
+designated witness have collar $C$ or $C'$. The argument requires
+the collar only at those complete fresh times.
+
+The finite forward approximants in Section~\ref{sec:inverse} each
+contain infinitely many immediate F0 inputs. Take the last $k$
+predecessors in the dyadic family, with arbitrarily large $W$, to
+place such inputs in $T^k(G)$. An equality of consecutive
+approximants would force them all to equal the blank orbit by
+pointwise convergence, whereas that orbit has at most one immediate
+F0 word. This proves strictness of this forward hierarchy. The
+language lower bounds concern exact queries over arbitrary guarded
+inputs. A safety invariant tailored to blank remains possible.
+
+The language of all forward queries $w\#1^k$ with
+$w\in\Lk_k$ is therefore nonregular as well. If
+$w_i\in\Lk_i\setminus\Lk_{i+1}$, the suffix $\#1^{i+1}$
+distinguishes $w_i$ from $w_j$ for every $j>i$.
+
+\section{Rank, remaining question, and evidence}
+
+We also test whether the confined rank can be lifted across record
+growth into an autonomous arithmetic update rule capable of bypassing the
+left-side obstruction. An extension of the confined rank uses $U=R+2-b$, with $b$ and
+$v$ evaluated through two virgin zeros beyond the current record.
+At a common distant sentinel $s$ the confined rank is
+$2^{s-U}-1-v$, since appending adjacent virgin holes contributes
+blocks and zero high flags. Strict descent at arbitrarily large
+$s$ makes $(U,v)$ increase lexicographically over successive
+normalized returns. It bounds the count of returns that lose a
+block. In three archived controls, the genuine and edited branches
+have the same head, record and rank at fresh trip 6018 and can have
+different ranks at the next normalized return. The edited branches
+have unproved blank reachability. This refutes an autonomous exact
+update on the indicated summary over a class containing those
+histories.
+
+The blank problem now asks whether a genuine returning trip can
+produce a prefix whose left test reaches D. One residue run is
+excluded. The two-run case requires an exact ordered spacing pattern.
+Requiring a genuine right collar and any fixed minimum number of
+successful predecessors still admits synthetic D witnesses. The
+blank-reachable intersection remains open.
+The exact gap iteration \cite{gap}, the anchored left-window work
+\cite{left}, and the two-sided stack representations \cite{deepmind}
+give complementary descriptions of the same machine.
+
+\begin{center}\small
+\begin{tabular}{p{0.42\linewidth}p{0.48\linewidth}}
+\toprule
+Claim & Evidence\\
+\midrule
+125-cell exclusion on the blank run & Lean 4.34.0, including raw framing and blank anchor\\
+Guard closure, explicit-fold bridge, phase and XOR rules, pump cycle,
+and local donor & Lean components, with the scope stated above\\
+31 and 86 on the blank run & Written inverse-image argument, finite language tests and blank bases\\
+Blank provenance of the 244-cell donor $C,C'$ and the 205-cell bound & Finite raw donor checks, and separate finite wide graph with written framing\\
+Arbitrary-width families and language lower bounds & Written proofs with finite controls on synthetic tapes\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Lean built the proofs at trust level zero.
+The \texttt{leanchecker} replay uses pinned imports. Printed axiom
+dependencies are among \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The accompanying \texttt{VERIFICATION.md} records source hashes,
+exact reproduction commands, and the verification scope. The imported raw machine must encode the
+stated twelve entries and coordinate conventions.
+
+\begin{samepage}
+\paragraph{Use of AI tools.}
+Xiang Qiu directed the research and takes responsibility for the
+claims and citations. OpenAI ChatGPT assisted in developing the
+derivations and finite checkers. Separate Codex sessions independently
+audited portions of the written arguments and checked the formal and
+finite components. No human expert has reviewed the full proof line by
+line. The independent AI checks are distinct from peer review.
+\end{samepage}
+
+\begin{thebibliography}{9}
+\bibitem{base} X. Qiu, \emph{The BB(6) Holdout \#696: Machine-Checked
+Right-Boundary Safety, Global Progress, and Obstructions to Local
+Certificates},
+\href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{preprint} and
+\href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{commit \texttt{009aae7}}.
+\bibitem{rank} X. Qiu, confined rank and raw no-bounded-run theorem,
+\href{https://github.com/spacexun2/bb6-holdout-696/blob/009aae7f5a47b15c1b4020c433683840544fd27b/696-campaign-2026-11-28T0426/NoBoundedRun.lean}{\texttt{NoBoundedRun.lean}}.
+\bibitem{gap} X. Qiu, \emph{BB(6) Holdout \#696 as an Exact Integer
+Gap Iteration},
+\href{https://projectdiderot.com/papers/5177d727-a9a5-4098-bcee-045e3302e8ca}{preprint}.
+\bibitem{left} X. Qiu, \emph{An Anchored Left-Window Reduction and
+Two Locality Obstructions for BB(6) Holdout \#696},
+\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.2}{release v1.4.2}.
+\bibitem{explorer} Fractal Geometry Explorer, holdout 696,
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662}{right-end analysis, PR 662} and
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/issues/661}{attribution, issue 661}.
+\bibitem{deepmind} Google DeepMind, two-sided stack reductions,
+\href{https://github.com/google-deepmind/cryptids/pull/55}{Cryptids PR 55}.
+\bibitem{parikh} R. J. Parikh, On context-free languages,
+\emph{J. ACM} 13 (1966), 570--581,
+\href{https://doi.org/10.1145/321356.321364}{DOI}.
+\bibitem{presburger} S. Ginsburg and E. H. Spanier, Semigroups,
+Presburger formulas, and languages, \emph{Pacific J. Math.} 16
+(1966), 285--296,
+\href{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf}{publisher PDF}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,48 @@
+Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Building ProducerGuard
+'Holdout696.Ancestry.trip_preserves_G' depends on axioms: [propext, Quot.sound]
+Building ProducerTrip
+'Holdout696.Ancestry.raw_explicit_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.Ancestry.raw_explicit_fold_preserves_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProducerRuns
+'Holdout696.Ancestry.ordinary_through_run' does not depend on any axioms
+'Holdout696.Ancestry.two_runs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.Ancestry.consecutive_holes_iff_alternating' does not depend on any axioms
+'Holdout696.Ancestry.raw_token_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProducerPump
+'Holdout696.Ancestry.prefix30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holdout696.Ancestry.all_insertions30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProducerDonorData
+Building ProducerDonorBatch0
+Building ProducerDonorBatch1
+Building ProducerDonorBatch2
+Building ProducerDonorBatch3
+Building ProducerDonor
+'Holdout696.Ancestry.donor_slice' does not depend on any axioms
+'Holdout696.Ancestry.donor_raw' depends on axioms: [propext, Quot.sound]
+replaying ProducerGuard
+replaying ProducerTrip
+replaying ProducerRuns
+replaying ProducerPump
+replaying ProducerDonorData
+replaying ProducerDonorBatch0
+replaying ProducerDonorBatch1
+replaying ProducerDonorBatch2
+replaying ProducerDonorBatch3
+replaying ProducerDonor
+All 10 ancestry modules replayed.
+replaying RightWindow125Data
+replaying RightWindow125Batch0
+replaying RightWindow125Batch1
+replaying RightWindow125Batch2
+replaying RightWindow125Batch3
+replaying RightWindow125Batch4
+replaying RightWindow125Batch5
+replaying RightWindow125Batch6
+replaying RightWindow125Batch7
+replaying RightWindow125Batch8
+replaying RightWindow125Batch9
+replaying RightWindow125Batch10
+replaying RightWindow125
+replaying RightWindow125Raw
+All 14 modules replayed.

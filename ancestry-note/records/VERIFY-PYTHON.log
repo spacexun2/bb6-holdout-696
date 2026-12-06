@@ -1,0 +1,148 @@
+=== producer_basin ===
+m 1 classes 22 counts [('A', 22)] max_completed_intervening_trips 1
+m 2 classes 484 counts [('A', 462), ('D', 22)] max_completed_intervening_trips 3
+m 3 classes 10648 counts [('A', 10142), ('D', 484), ('F0-left', 22)] max_completed_intervening_trips 5
+ordered_residue_run_tests one 120 two 28800
+first_gap_counterexample (3, 3, 4, 7, 10, 4, 4, 4, 4, 5) y 48 outcome F0-left 17
+first_gap_counterexample (4, 3, 4, 7, 10, 4, 4, 4, 4, 5) y 49 outcome D 19
+Synthetic starts; blank-tape reachability is unproved.
+=== image_filtration ===
+raw trip vs transducer, whole words: 8191
+depth | minimal DFA states | shortest immediately fatal word | length | surviving D classes (span <=18 / =18)
+0 | 9 | 1 | 1 | 82/27
+1 | 25 | 1101 | 4 | 76/24
+2 | 55 | 111101 | 6 | 50/18
+3 | 166 | 1101101101 | 10 | 26/12
+4 | 383 | 11101111101101 | 14 | 4/3
+5 | 643 | 1101101101101101 | 16 | 2/1
+6 | 1244 | 11011111111101101 | 17 | 2/1
+7 | 2377 | 111011111111101101101 | 21 | 1/1
+8 | 4019 | 11111011111101101101101 | 23 | 1/1
+9 | 8843 | 11011011011111101101101101 | 26 | 1/1
+10 | 15756 | 11110110111011111111111101101 | 29 | 1/1
+11 | 27365 | 111110110101101101100110101111 | 30 | 0/0
+exact image checks against the raw table: 8191 words per depth, 0..11
+=== backwards ===
+raw/transducer finite words: 1023
+span 3 survivors 0 0 0 0 0 0 0 0 0 0 0 0
+span 4 survivors 0 0 0 0 0 0 0 0 0 0 0 0
+span 5 survivors 0 0 0 0 0 0 0 0 0 0 0 0
+span 6 survivors 0 0 0 0 0 0 0 0 0 0 0 0
+span 7 survivors 0 0 0 0 0 0 0 0 0 0 0 0
+span 8 survivors 1 1 1 1 0 0 0 0 0 0 0 0
+endpoint depths 3,8=3
+span 9 survivors 1 1 1 1 0 0 0 0 0 0 0 0
+endpoint depths 4,9=3
+span 10 survivors 1 1 1 1 1 0 0 0 0 0 0 0
+endpoint depths 5,10=4
+span 11 survivors 2 2 1 1 1 0 0 0 0 0 0 0
+endpoint depths 3,6,11=1 6,11=4
+span 12 survivors 3 3 2 2 2 0 0 0 0 0 0 0
+endpoint depths 3,7,12=1 4,7,12=4 7,12=4
+span 13 survivors 3 3 3 2 2 0 0 0 0 0 0 0
+endpoint depths 4,8,13=4 5,8,13=2 8,13=4
+span 14 survivors 6 6 6 4 2 1 0 0 0 0 0 0
+endpoint depths 3,6,9,14=5 3,8,14=3 3,9,14=3 5,9,14=2 6,9,14=2 9,14=4
+span 15 survivors 9 9 8 6 5 3 2 0 0 0 0 0
+endpoint depths 3,6,10,15=6 3,7,10,15=1 3,10,15=3 4,7,10,15=6 4,9,15=4 4,10,15=5 6,10,15=2 7,10,15=2 10,15=4
+span 16 survivors 12 12 10 9 7 4 3 0 0 0 0 0
+endpoint depths 3,7,11,16=1 3,8,11,16=3 3,11,16=3 4,7,11,16=6 4,8,11,16=1 4,11,16=5 5,8,11,16=6 5,10,16=4 5,11,16=4 7,11,16=6 8,11,16=2 11,16=4
+span 17 survivors 17 17 16 13 11 7 6 1 0 0 0 0
+endpoint depths 3,6,9,12,17=3 3,6,11,17=7 3,6,12,17=6 3,9,12,17=6 3,12,17=4 4,8,12,17=1 4,9,12,17=3 4,12,17=5 5,8,12,17=6 5,9,12,17=2 5,12,17=4 6,9,12,17=6 6,11,17=4 6,12,17=4 8,12,17=2 9,12,17=2 12,17=6
+span 18 survivors 27 27 23 20 18 11 11 3 2 1 1 0
+endpoint depths 3,6,9,13,18=3 3,6,10,13,18=1 3,6,13,18=6 3,7,10,13,18=1 3,7,12,18=1 3,7,13,18=1 3,8,13,18=3 3,9,13,18=8 3,10,13,18=4 3,13,18=4 4,7,10,13,18=4 4,7,12,18=6 4,7,13,18=6 4,10,13,18=4 4,13,18=7 5,9,13,18=2 5,10,13,18=4 5,13,18=4 6,9,13,18=6 6,10,13,18=2 6,13,18=4 7,10,13,18=6 7,12,18=10 7,13,18=6 9,13,18=2 10,13,18=6 13,18=6
+total survivors 82 82 72 60 49 26 22 4 2 1 1 0
+immediate-parent writer types [('inherit', 69), ('inherit/partial', 11), ('inherit/partial/whole', 2)]
+classes allowing full immediate overwrite [(4, 9, 15), (7, 12, 18)]
+partial fold offsets and class counts [(-2, 2), (-1, 11)]
+specific prefix 3 shortest deepest seed '01000111'
+specific finite support 3 shortest deepest seed '01000111'
+blank producer trips 0..10: one pair at trip 8, span 9, E=(3,9), first arrival A
+depth-10 seed 10100101, absolute folds 4 0 7 -2 10 -4 12 14 -7 16 18 -10 then F0 at 9
+fixed tape all ancestor words by depth [['0011110111'], ['111000111'], ['01000111'], []]
+independent raw classifications sampled 256 finite-support seeds
+27 gap patterns with arbitrary first endpoint all admit 11 ancestors as producer patterns
+unbounded first-gap minimized states at depth 24 31887
+unbounded first-gap depth-24 seed 101010101010000000011100011100000111 producer endpoints 52,57,61; F0 at 34
+All witnesses are synthetic; blank-tape reachability is unproved.
+extended census: span, number of D tuples, greatest certified ancestry depth
+19 37 8
+20 54 12
+21 80 11
+22 118 13
+23 167 17
+24 247 16
+25 360 15
+26 523 18
+27 758 23
+28 1114 20
+=== pump24 ===
+q=3..72 depth 0..24 unrestricted minima 3 3 3 3 5 12 12 18 18 19 24 25 25 25 31 37 40 40 40 49 49 49 49 50 52
+q=3..72 depth 0..24 G minima 3 3 5 14 14 20 20 26 30 33 33 39 40 40 52 52 52 57 58 58 64 64 65 70 70
+G holes above minima {2: [6, 7, 9, 12], 3: [16], 4: [16], 9: [35], 10: [35], 12: [42], 13: [42], 15: [54], 16: [54]}
+q=3..72, exactly 24 ancestors: unrestricted positives 52..72, G positives 70..72
+G boundary witnesses {70: '101111001101110111001100101101110101101011001011110111', 71: '1011110011011101110011001011011101011010110011011110111', 72: '10111100110111011100110010110111010111101110011011110111'}
+unrestricted pump depth 24 U=101010101010000000011100011100 V=000111 emitted leading ones 51 q=52+n
+G pump depth 24 U=10111100110111011100110010110111010110101100111 V=1011110111 emitted leading ones 71 q=73+n
+blank trips 0..29: zero producers with first endpoint gaps 5,4
+=== descending_folds ===
+Donor: trips 4334/4335; records 143/145; A entry, 793 instructions, peak offset 245.
+W u prior_trips span attained_record producer_fold F0 completed_instructions
+4 0 4 21 289 22 12 1180
+4 7 4 28 289 22 12 1285
+8 0 12 45 371 46 24 3200
+8 7 12 52 371 46 24 3417
+16 0 28 93 679 94 48 17908
+16 7 28 100 679 94 48 18349
+32 0 60 189 1871 190 96 130304
+32 7 60 196 1871 190 96 131193
+64 0 124 381 6559 382 192 1014340
+64 7 124 388 6559 382 192 1016125
+128 0 252 765 25151 766 384 8069840
+128 7 252 772 25151 766 384 8073417
+W=4..34: 4 first arrivals D/F0; 27 first arrivals A/successful fold.
+The synthetic initial tapes have unproved blank-tape reachability.
+=== unary_budget ===
+widths tested: 4..64, 127, 128, 129
+F0 widths on dispatch 2W-1: 4 8 16 32 64 128
+exactly 6 F0 and 58 returns on the designated dispatch
+all preceding deep and shallow fold coordinates checked from the literal table
+reachable complete length 21W+32 occurs exactly on the 58 nondyadic test widths
+fixed genuine collar: 64 cases, same 6 F0 / 58 returns; length 21W+264 on exactly the nondyadic widths
+Synthetic starts; blank-tape reachability is unproved.
+=== span29 ===
+29 1615 29
+=== span30 ===
+30 2351 30
+=== early ===
+Early blank: all seven relevant endpoint pairs first reach A [(8, (3, 9)), (12, (4, 14, 17)), (15, (7,)), (19, (5, 21, 25, 28)), (19, (5, 21)), (26, (3, 12)), (29, (3, 6, 9, 19, 22, 25))]
+=== q70-74 ===
+70 empty 26
+71 empty 26
+72 empty 26
+73 empty 26
+74 empty 26
+=== q75-79 ===
+75 empty 26
+76 empty 26
+77 empty 26
+78 empty 26
+79 empty 26
+=== q80 ===
+80 empty 26
+=== q81 ===
+81 witness 01011101010110010101101111011100101111011110111001011110111
+=== q82 ===
+82 witness 010111010101100101011011110111001011110111101110011011110111
+=== q83 ===
+83 witness 0101110101011001010110111101110010111100110010111001011110111
+=== pump ===
+G pump depth 30 U=0101110101011001010110111101110010111101111011100111 V=1011110111 emitted leading ones 82 q=84+n
+=== rank ===
+Rank and exact raw trip agree on 2048 inputs; blank raw/macro agree (512, 83, 180872)
+=== rank-controls ===
+Saved-orbit edited control (-29,) (7236, -26, 167, 28675004)
+Saved-orbit edited control (-29, -53) (7294, -26, 167, 29104322)
+Saved-orbit edited control (-29, -32, -35) (7460, 167, 30435682)
+fatal producer (edits, fatal trip, producer trip, span, endpoints, runs, intervening returns, first arrival) (-29,) 7236 7190 7163 1174 14 45 D
+fatal producer (edits, fatal trip, producer trip, span, endpoints, runs, intervening returns, first arrival) (-29, -53) 7294 7281 7254 1222 14 12 D
