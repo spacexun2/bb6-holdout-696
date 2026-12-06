@@ -16,6 +16,10 @@ def main():
     parser.add_argument("--bin-dir", type=Path, help="Lean 4.34.0 bin directory")
     parser.add_argument("--memory-mb", type=int, default=1024)
     parser.add_argument("--timeout", type=int, default=120, help="Seconds per module")
+    parser.add_argument(
+        "--imports", action="append", default=[], type=Path,
+        help="Additional directories of precompiled imports, in search order",
+    )
     parser.add_argument("--replay-only", action="store_true")
     args = parser.parse_args()
 
@@ -33,15 +37,24 @@ def main():
     if not args.replay_only and output.exists() and any(output.iterdir()):
         parser.error("--output must be empty for a rebuild")
     output.mkdir(parents=True, exist_ok=True)
-    env = {**os.environ, "LEAN_PATH": str(output)}
+    imports = [path.resolve() for path in args.imports]
+    if any(not path.is_dir() for path in imports):
+        parser.error("Each --imports path must be an existing directory")
+    env = {**os.environ, "LEAN_PATH": os.pathsep.join(map(str, [output, *imports]))}
+    env["PATH"] = str(Path(lean).parent) + os.pathsep + env.get("PATH", "")
     options = dict(env=env, cwd=ROOT, check=True, timeout=args.timeout)
-    version = subprocess.check_output([lean, "--version"], **options, text=True)
+    version = subprocess.run(
+        [lean, "--version"], **options, capture_output=True, text=True
+    ).stdout
     if "version 4.34.0," not in version:
         parser.error(f"Expected Lean 4.34.0, got {version.strip()}")
     print(version.strip(), flush=True)
 
     if not args.replay_only:
         for name in order:
+            if any((path / f"{name}.olean").is_file() for path in imports):
+                print(f"Reusing {name}", flush=True)
+                continue
             print(f"Building {name}", flush=True)
             subprocess.run(
                 [lean, "--trust=0", "-j", "1", "-M", str(args.memory_mb),
@@ -50,7 +63,7 @@ def main():
                 **options,
             )
     for name in order:
-        if name.startswith(("Producer", "RightWindow125")):
+        if name.startswith(("Producer", "RightWindow125", "RightWindow143")):
             subprocess.run([checker, "-v", name], **options)
 
 

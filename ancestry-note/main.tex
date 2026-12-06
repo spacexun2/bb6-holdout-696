@@ -7,6 +7,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{cutstrengthening}{Strengthening of Theorem 1}
 \newcommand{\blank}{\varepsilon}
 \newcommand{\Lk}{\mathcal L}
 \title{Right-Window Exclusion and Producer Ancestry for Busy Beaver Holdout 696}
@@ -18,7 +19,9 @@
 Blank-tape halting remains open for Busy Beaver holdout 696. On the right,
 Lean verifies that after a blank-reachable anchor at trip 4,059, every F1 read
 at the moving cut $R-118$ avoids eleven designated 119-bit patterns. A
-separate reduction characterizes blank halting by whether a successful trip
+143-cell Lean certificate and a finite check of the earlier blank prefix
+exclude state F itself at that cut for all defined blank-run times. A separate
+reduction characterizes blank halting by whether a successful trip
 produces two adjacent zeros whose left cell is first recontacted in state~D.
 We rule out such a D arrival for producer prefixes with one ordered residue
 run modulo three, give an exact spacing criterion for two runs, and bound the
@@ -111,6 +114,33 @@ edges under the four allowed entrance states. The formal theorem is
 \texttt{blank\_F1\_word\_excluded} in \texttt{RightWindow125Raw.lean}.
 \end{proof}
 
+\begin{cutstrengthening}
+At every defined time $t$ on the blank run,
+$h_t=R_t-118$ implies $q_t\ne\mathrm F$.
+\end{cutstrengthening}
+\begin{proof}
+At the same blank-reachable anchor, take the window $[1,143]$ and
+hold the entrance cut $R-142$ fixed during each visit. The monitor still
+uses the instantaneous cut $R-118$. The closed graph has 1,139
+words and 4,556 entries in A, B, D and F. Of these, 4,066 return
+to the graph and 490 terminate at F0. The longest excursion executes
+471 instructions. Neither F0 nor F1 occurs at the monitor, including
+terminal reads. The framing used above covers every defined prefix of a
+visit. Exterior heads cannot hit the monitor, and the return position
+is to the left of the new entrance cut. Lean checks the post-anchor
+statement, including the physical anchor slice and the lift to raw
+instructions, in \texttt{blank\_no\_F\_at\_cut} in
+\texttt{RightWindow143Raw.lean}.
+
+For $0\le t<9{,}224{,}817$, a literal finite check of the blank prefix
+counts 1,096 visits to the monitor and no F state there. The anchor
+configuration belongs to the post-anchor argument. These two time
+ranges give the result.
+\end{proof}
+The finite search over widths 119 through 142 leaves at least one
+abstract F1 at the monitor at each width. Thus 143 is minimal for this
+anchor, set of entrance states and closure construction.
+
 A separate width-244 computation has 515,437 words and 2,061,748
 excursions. The largest terminal F0 offset from an entrance is 38.
 The same written framing at width 244 gives $R-x\ge205$ for any
@@ -197,8 +227,11 @@ separation. If $k\ge1$, it is strictly beyond the last ordinary
 endpoint. Also $f-2+3=f+1$ lies beyond the fold. Since
 $h<f-2<f-1$, \eqref{eq:paint} forces bit $1$ at $f-2$. With both boundary
 corrections absent at the pair, the two hole equations in
-\eqref{eq:paint} and ordinary gaps at least three force the
-endpoints $y,y+4$. These endpoints are consecutive. No intervening
+\eqref{eq:paint} require one endpoint from $\{y,y+3\}$ and one from
+$\{y+1,y+4\}$. The choices $(y,y+1)$, $(y,y+4)$,
+$(y+3,y+1)$ and $(y+3,y+4)$ have absolute distances $1,4,2,1$,
+respectively. The minimum ordinary gap of three leaves only
+$(y,y+4)$. These endpoints are consecutive. No intervening
 trip has reached $y$, by the choice of the writing fold. Thus the
 fatal trip first recontacts $y$ in D.
 \end{proof}
@@ -257,7 +290,7 @@ including the first shallow trip and the unit-gap fold, is written.
 \begin{theorem}[Finite decision bound, written proof]
 For a fixed prefix $E$ of $r$ residue runs, the left test decides
 one of A arrival, D arrival, or earlier F0 after at most
-$2^{r+2}+1$ complete intervening trips. For each fixed $r_0$ the
+$2^{r+2}-1$ complete intervening trips. For each fixed $r_0$ the
 language of marked physical endpoint words with $r\le r_0$ and
 D arrival is effectively regular.
 \end{theorem}
@@ -275,7 +308,7 @@ normalized round comprises a nonshallow trip followed by at most one
 shallow trip. Counting at most $2^b-2\le 2^{r+1}-2$ confined normalized rounds (at most
 two raw trips each), at most one trip for the initial normalization, and
 at most two trips for the exiting round gives at most
-$2(2^{r+1}-2)+3=2^{r+2}-1\le 2^{r+2}+1$ complete intervening trips. For
+$2(2^{r+1}-2)+3=2^{r+2}-1$ complete intervening trips. For
 fixed $r_0$,
 use finitely many padded tracks, one per trip. The atom grammar
 recognizes the outward parse and marks the fold and ordinary
@@ -288,13 +321,14 @@ give the language.
 For fixed endpoint count there is also an effective gap quotient.
 Write $e_0=h$ and $g_i=e_i-e_{i-1}$ for $1\le i\le m$ (every $g_i\ge3$).
 After $j$ complete returns each hole and the fresh head can be
-labelled by an original endpoint or $h$, plus an offset of at least
-$-3(j+1)$. The sparse outward parser compares these labels, including
+labelled by an original endpoint or $h$, plus an offset $\delta$ with
+$-3(j+1)\le\delta\le0$. The sparse outward parser compares these labels, including
 read-ahead with offsets at most four. If all gaps are clipped at any
 $C>3(J+1)+4$, label order and equality are unchanged up to exit
 through $J$ returns. Labels on opposite sides of a clipped gap
 have separation greater than the maximum offset difference. Repaint,
 copying and cancellation preserve the correspondence by induction.
+For $J=5$, the choice $C=24$ exceeds $3(J+1)+4=22$.
 Consequently the clipped grid $\{3,\ldots,24\}^m$ certifies the
 following all-width verdicts for $m\le3$. Every representative
 exits within five complete returns, verified by the literal and
@@ -331,9 +365,12 @@ $1$ & $(O_a,\varepsilon)$ & $(E_a,\varepsilon)$ & $(S_1,a11)$ & $(L,a)$ & $(L,1)
 \end{center}
 Here $O_a,T_a,E_a$ track the prefixes $1,10,11$ of an atom, $L$ reads
 the tail of a long ordinary atom $1^e0$ ($e\ge3$), and $C$ copies the
-suffix after a B0 fold. At end of the recorded word the parser supplies
-at most two virtual zeros until reaching $C$ or F0. A failed token has no
-return. The successful recorded length increases by
+suffix after a B0 fold. At the end of the recorded word, $C$ is already
+complete. From $S_a$, one zero completes a fold. From $O_a$, two
+zeros give $T_a$ and then F0. From $T_a$, one zero gives F0.
+From $E_a$ or $L$, the first zero closes the ordinary atom in $S_0$
+and the second completes the fold. Each supplied zero advances the
+physical record by one. The successful recorded length increases by
 $1+\max(0,f-R)\in\{1,2,3\}$.
 
 If $A$ recognizes a target language of complete recorded words,
@@ -540,6 +577,7 @@ Presburger definability \cite{presburger}. This would make the powers
 of two from four upward an ultimately periodic unary set, contrary
 to their unbounded successive gaps.
 
+For the fresh head $h$ and input $w=w_W$, set $R_0=h+|w|$.
 The initial length is $19W+33$. Every completed return through the
 designated dispatch adds one. The dyadic branch stops at length
 $21W+31$. The nondyadic branch attains $21W+32$. Testing reachability
@@ -615,6 +653,7 @@ give complementary descriptions of the same machine.
 Claim & Evidence\\
 \midrule
 125-cell exclusion on the blank run & Lean 4.34.0, including raw framing and blank anchor\\
+All-time state-F exclusion at the moving cut & Lean kernel from step 9,224,817 onward. Finite literal check of the earlier blank prefix.\\
 Guard closure, explicit-fold bridge, phase and XOR rules, pump cycle,
 and local donor & Lean components, with the scope stated above\\
 31 and 86 on the blank run & Written inverse-image argument, finite language tests and blank bases\\
@@ -627,9 +666,11 @@ Arbitrary-width families and language lower bounds & Written proofs with finite 
 Lean built the proofs at trust level zero.
 The \texttt{leanchecker} replay uses pinned imports. Printed axiom
 dependencies are among \texttt{propext}, \texttt{Classical.choice},
-and \texttt{Quot.sound}. The accompanying \texttt{VERIFICATION.md} records source hashes,
-exact reproduction commands, and the verification scope. The imported raw machine must encode the
-stated twelve entries and coordinate conventions.
+and \texttt{Quot.sound}. The accompanying \texttt{README.md} and
+\texttt{SHA256SUMS} give reproduction commands and hashes.
+\texttt{records/VERIFY-LEAN.log} and \texttt{records/VERIFY-PYTHON.log}
+record the verification scope. The imported raw machine must encode
+the stated twelve entries and coordinate conventions.
 
 \begin{samepage}
 \paragraph{Use of AI tools.}
