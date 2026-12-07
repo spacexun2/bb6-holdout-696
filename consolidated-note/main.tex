@@ -40,21 +40,20 @@
 \maketitle
 \enlargethispage{3.0\baselineskip}
 \begin{abstract}
-Whether Busy Beaver holdout 696 halts from a blank tape remains open.
-Lean verifies an exact iteration on the distances between successive
-zeros. It preserves the instruction count, the position of a halt, and
-the furthest position visited to the right. From step \(2{,}594{,}120\),
-any halt must occur at least \(106\) cells left of that furthest
-position, by a Lean theorem. A written reduction says that halting is
-equivalent to the following event. A trip processes two consecutive
-ordinary blocks (runs of at least two ones ending in zero), the second
-exactly \(1110\), and leaves a pair of adjacent zeros. The head's next
-visit to the left zero \(y\) is in state D.
-Written arguments and finite checks show that the sweep must start
-at least \(31\) cells left of \(y\), or \(86\) for one class of
-sweeps. Constructed tapes illustrate why keeping a fixed part of the
-tape can lose decisive information. Their reachability from blank tape
-is unproved.
+Whether Busy Beaver holdout 696 halts from blank tape remains open.
+Lean verifies that iteration on gaps between zeros preserves steps,
+the halting cell and the right record. From step \(2{,}594{,}120\), any
+halt lies at least \(106\) cells left of that record, by a Lean theorem.
+A written reduction equates halting with a first revisit in state D
+to the left zero of a pair produced by consecutive ordinary blocks
+(runs of at least two ones ending in zero), the second \(1110\).
+A written argument with finite checks puts the producing sweep's
+start at least \(31\) cells left of that zero. Under the stated tape
+and boundary assumptions, a written argument with local Lean lemmas
+and finite checks gives agreement with a fixed column reference before
+the first guard failure. A written construction over guarded fresh
+inputs gives non-context-free languages for unary-budget halting and
+exact-length reachability.
 \end{abstract}
 
 \section{Introduction}
@@ -2867,7 +2866,7 @@ calculation. All earlier dispatches return without increasing $R$.
 At nondyadic $W$ dispatch $2W-1$ also returns. The constructed
 starting words are synthetic.
 
-\begin{theorem}[Language obstructions, written proof]
+\begin{theorem}[Language obstructions, written proof]\label{th:language}
 For arbitrary fresh words in $G$, the language of halting within an
 attached unary trip budget is not context-free. The language of
 existential reachability of an attached exact recorded length is not
@@ -2936,13 +2935,14 @@ This appendix lists the public evidence for every
 local file named in this paper. The labels below identify release
 assets; the right column gives the path within the corresponding
 ZIP. Explorer's and DeepMind's sources are cited at their original
-repositories. The evidence ZIP contains the column analyses and
+repositories. Figure~\ref{fig:proof-dependencies} maps selected
+conclusions to their proof interfaces. The evidence ZIP contains the column analyses and
 independent checks. Its English README gives commands, expected
 outputs and running times. The English account of the column
 argument is Appendix~\ref{app:column}.
 
 \begin{itemize}
-\item \textbf{Consolidated}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.6.0/bb6-696-consolidated-evidence.zip}{consolidated evidence ZIP (v1.6.0)}.
+\item \textbf{Consolidated}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.6.1/bb6-696-consolidated-evidence.zip}{consolidated evidence ZIP (v1.6.1)}.
 \item \textbf{Gap}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.4.2/bb6-696-gap-iteration-evidence.zip}{gap iteration evidence (v1.4.2)}.
 \item \textbf{Restart}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.4.2/bb6-696-restart-evidence.zip}{left-window evidence (v1.4.2)}.
 \item \textbf{Ancestry}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.5.1/bb6-696-producer-ancestry-evidence.zip}{right-window and ancestry evidence (v1.5.1)}.
@@ -3045,6 +3045,41 @@ Restart & \path{696-restart-2026-12-01/reviews/right-clock-2026-12-01/ClockCheck
 \end{longtable}
 \endgroup
 % END ARTIFACT TABLE
+
+\begin{figure}[!htbp]
+\centering
+\footnotesize
+\newcommand{\dependencybox}[1]{\fbox{\parbox[c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright #1}}}
+\begin{tabular}{@{}p{.23\linewidth}@{\hspace{.012\linewidth}}c@{\hspace{.012\linewidth}}p{.27\linewidth}@{\hspace{.012\linewidth}}c@{\hspace{.012\linewidth}}p{.32\linewidth}@{}}
+\textbf{Starting point} && \textbf{Proof interface} && \textbf{Conclusion and scope}\\[3pt]
+\dependencybox{Raw blank run} & \(\longrightarrow\) &
+\dependencybox{Kernel: trip costs, gap encoding and raw equivalence} & \(\longrightarrow\) &
+\dependencybox{Exact gap iteration, Theorem~\ref{th:gap} (kernel)}\\\addlinespace[3pt]
+\dependencybox{Raw blank run} & \(\longrightarrow\) &
+\dependencybox{Kernel: 119-cell anchor and right-window safety; separate rank and progress proof} & \(\longrightarrow\) &
+\dependencybox{Right-boundary safety and progress, Theorem~\ref{th:right} (kernel)}\\\addlinespace[3pt]
+\dependencybox{Raw blank run} & \(\longrightarrow\) &
+\dependencybox{Kernel: 143-cell check after the late anchor; finite raw replay before it} & \(\longrightarrow\) &
+\dependencybox{All-time exclusion at \(R-118\), Theorem~\ref{th:moving} (mixed)}\\\addlinespace[3pt]
+\dependencybox{Raw blank run and right-boundary safety} & \(\longrightarrow\) &
+\dependencybox{Local Lean guard and anchor checks; written tape geometry and finite checks} & \(\longrightarrow\) &
+\dependencybox{Protected-deletion restriction and near-left bound, Appendix~\ref{app:left} (mixed)}\\\addlinespace[3pt]
+\dependencybox{Raw blank run} & \(\longrightarrow\) &
+\dependencybox{Written first-arrival reduction; local Lean rules and finite inverse-image checks for the span bounds} & \(\longrightarrow\) &
+\dependencybox{Halting equivalence and producing-sweep bounds, Section~\ref{s:left} (written equivalence; mixed bounds)}\\\addlinespace[3pt]
+\dependencybox{Reached part of the blank run under the hypotheses of Proposition~\ref{th:column}} & \(\longrightarrow\) &
+\dependencybox{Written tape and virtual-head interfaces; finite phase and seed checks; local Lean rules} & \(\longrightarrow\) &
+\dependencybox{Agreement with the reference before the first global guard failure, Proposition~\ref{th:column} (conditional, mixed)}\\\addlinespace[3pt]
+\dependencybox{Synthetic fresh words satisfying the input guard} & \(\longrightarrow\) &
+\dependencybox{Written parametric construction and semilinearity argument} & \(\longrightarrow\) &
+\dependencybox{Language and relation lower bounds, Theorem~\ref{th:language} (written)}\\
+\end{tabular}
+\caption{Proof paths and their evidence. Kernel labels on the right
+refer to conclusions formalized from the raw blank run. A mixed label
+may include Lean checks of individual steps; written interfaces and
+finite computations retain their stated scopes.}
+\label{fig:proof-dependencies}
+\end{figure}
 
 \begin{thebibliography}{99}
 \bibitem{base} X. Qiu, \emph{The BB(6) Holdout \#696: Machine-Checked
