@@ -106,20 +106,20 @@ cover scans built from runs of ones followed by zeros.
 halting run. Those results are used or independently rederived here.
 Google DeepMind's \href{https://github.com/google-deepmind/cryptids/commit/0190be4d8e6361128fa18c4d279021cdf5df16f3}{\texttt{0190be4}}
 revision gives a complementary Lean model in
-\href{https://github.com/google-deepmind/cryptids/blob/0190be4d8e6361128fa18c4d279021cdf5df16f3/BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_HHH0RB.lean\#L1292}{\texttt{has\_stack\_reduction}}.
+\href{https://github.com/google-deepmind/cryptids/blob/0190be4d8e6361128fa18c4d279021cdf5df16f3/BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_HHH0RB.lean\#L1292}{\texttt{has\_stack\_reduction}} \cite{deepmind}.
 It encodes the two sides of the head as stacks of words, with a finite
 control that specifies how to continue or detect a halt. This supplies
 an exact reduction for the same machine.
 
 Explorer still labels this machine open at
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/79bf6dcd868779d91879daad58531c1bb4d5752e}{\texttt{79bf6dc}}.
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/4b4ff0967481823389808a9f21c78ec98259955f}{PR 662}
+Explorer's right-end analysis \cite{explorer}
 tracks the right end to depth \(12{,}000\) under a condition on deeper arrivals.
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/7781d8ed2301fd8c8c7db702e04f9f561563ce05}{PR 731}
 compares observed reset distances with a coin-flip model.
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/790}{PR 790}
 reports a finite simulation of \(1.1\times10^{10}\) instructions.
-The \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/f5c02c157bf25865b282c1c0482c0de9aedd2a28/holdouts/ONE_LEMMA_AWAY.md}{December 6 note at \texttt{f5c02c1}}
+Explorer's December 6 note \cite{explorersufficient}
 asks whether, after \(8.5\times10^6\) instructions, the interior avoids
 creating an isolated \(1\) before the turn, keeping the trip within
 the ordinary exclusive-or rule and preventing such a \(1\) from using
@@ -150,17 +150,18 @@ entries, the corresponding lower bound is 86 cells. These are
 all-time bounds obtained by ruling out predecessor histories, using
 finite checks within the written argument.
 
-\paragraph{How to read the results.}
-Section 2 builds the description of a trip directly from the
-transition table. The account then passes from the exact gap iteration
-to the safety statements near the right end and to the conditions on a
-fatal return from the left. A later section compares part of the tape
-with a fixed source of changes. That comparison applies only while
-the ordinary evolution remains valid, up to the first failure of the
-condition that keeps neighboring groups apart. Synthetic examples
-then explain what these reductions leave to prove. The complete
-proofs and the checks supporting each statement belong in the
-appendices.
+\paragraph{Relation to the earlier papers.}
+This account restates four earlier preprints by the author in common
+notation. The originals remain available as published.
+Section~\ref{s:gaps} follows \cite{gap}. Section~\ref{s:right} uses
+right-boundary safety and progress from \cite{base} and the moving-cut
+exclusions from \cite{ancestry}. Section~\ref{s:left} combines the left guard
+\cite{left}, protected deletion \cite{gap}, and first arrival and span
+\cite{ancestry}. Section~\ref{s:obstruction} revisits the synthetic examples
+\cite{base,left,ancestry}. The column comparison (Section~\ref{s:column}
+and Appendix~\ref{app:column}) and the discussion of Explorer's December 6
+and 7 notes (Section~\ref{s:relations}) extend the coverage. Worked examples
+accompany the results. The appendices provide the proofs and evidence.
 
 \paragraph{Evidence and AI tools.}
 A kernel result is a statement checked in Lean 4.34.0. Its application
@@ -237,7 +238,7 @@ execution.
 
 \begin{figure}[!htbp]
 \centering
-{\offinterlineskip\vbox{%
+\leavevmode{\offinterlineskip\vbox{%
 % BEGIN GENERATED SPACE-TIME
 \TapeRow{}{\TapeTick{-40}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{-30}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{-20}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{-10}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{0}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{10}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{20}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}\TapeTick{}}
 \TapeRow{0}{\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeHead\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero\TapeZero}
@@ -282,7 +283,7 @@ execution.
 \TapeRow{}{\TapeZero\TapeHead\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne}
 \TapeRow{40}{\TapeHead\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeZero\TapeOne\TapeOne\TapeOne\TapeOne}
 % END GENERATED SPACE-TIME
-}}
+}}\par
 \caption{Tape at the fresh starts of trips \(0\) through \(40\), from
 top to bottom. The horizontal scale gives physical coordinates,
 with the initial head at \(x=0\). Dark cells are ones, pale cells
@@ -292,7 +293,7 @@ or, so the cell at \(x=2\) in row 13 is a one.}
 \end{figure}
 
 \section{Exact iteration on integer gaps}\label{s:gaps}
-At a fresh start, write \(H\) for the head position and \(R\) for the
+In the gap iteration of \cite{gap}, at a fresh start, write \(H\) for the head position and \(R\) for the
 right record. The encoding takes a tape that is all zero to the right of \(R\).
 Starting at the zero at \(H\), list the positive
 distances between successive zeros through \(R\). The cumulative sums
@@ -343,6 +344,7 @@ The theorem transfers a halting verdict in either direction and
 supplies no verdict by itself.
 
 \section{Safety at the right boundary}\label{s:right}
+The following window constructions follow \cite{base,ancestry}.
 A right window of width \(w\) consists of cells \(R-w+1,\dots,R\).
 The coordinate \(R-w+1\) is its entrance cut. An \emph{anchor} is a
 specified configuration known to occur on the blank run. Starting
@@ -388,7 +390,7 @@ need not be reachable from blank.
 A \emph{lane} is a maximal run of consecutive zeros in the ordered
 zero list whose coordinates have the same residue modulo three.
 The gap between two adjacent lanes is their \emph{seam}.
-The earlier left-window argument works with a \emph{guard}: an opening
+The earlier left-window argument \cite{left} works with a \emph{guard}: an opening
 one must be followed by a one, and all zeros in the specified near-left
 interval must share a residue modulo three.
 An F episode on the outward scan consists of a possibly empty
@@ -659,6 +661,7 @@ real seed ever gives either pattern, and what the raw machine would
 do after a guard failure, remain open.
 
 \section{What partial tape descriptions can miss}\label{s:obstruction}
+The examples below use constructions from \cite{base,left,ancestry}.
 A description that retains only selected cells can identify two
 different tapes. A proof by a closed set of such descriptions has
 to allow every transition represented by an accepted description.
@@ -695,7 +698,7 @@ The table lists implications supported by the identified statements.
 Here \(\mathcal P_D\) means the successful-producer event in
 Proposition~\ref{th:producer}, \(S\) a protected singleton deletion
 on the anchored blank run, and \(C\) a column guard failure during
-the ordinary comparison. For the DeepMind model, a halting outcome
+the ordinary comparison. For the DeepMind model \cite{deepmind}, a halting outcome
 means one reached by a finite sequence of sound stack moves starting
 at its blank-reachable initial stack configuration. The model also
 admits descriptions whose blank reachability has not been shown.
@@ -716,7 +719,7 @@ Reachable stack halt \(\Longleftrightarrow\) blank halt
 An arbitrary stack halting description \(\Longrightarrow\) blank halt
   & Unknown even with a valid description. Blank reachability is an additional obligation.\\
 Explorer's proposed sufficient condition \(\Longrightarrow\neg\mathcal P_D\)
-  & Written consequence of the proposed orbit-wide sufficiency claim, by Proposition~\ref{th:producer}. Explorer's later note changes the proposed way of proving that condition, since absence of isolated ones is not preserved by a trip \cite{explorerpascal}.\\
+  & Written consequence of the proposed orbit-wide sufficiency claim \cite{explorersufficient}, by Proposition~\ref{th:producer}. Explorer's later note changes the proposed way of proving that condition, since absence of isolated ones is not preserved by a trip \cite{explorerpascal}.\\
 \(C\Longrightarrow\mathcal P_D\) or \(S\), and \(\mathcal P_D\) or \(S\Longrightarrow C\)
   & Unknown. The column model stops giving a raw continuation at its guard failure.\\
 No isolated ones or the Pascal-depth test versus \(S\), \(C\), or a stack halt
@@ -1185,7 +1188,7 @@ below, the earlier kernel bound $x\le R-106$ already suffices
 
 \section{Left restrictions and predecessor calculations}\label{app:left}
 \subsection{The left window and its interface}
-We use the machine and blank start of \cite{qiu}:
+We use the machine and blank start of \cite{base}:
 \begin{center}
 \small\verb|1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB|.
 \end{center}
@@ -1246,9 +1249,9 @@ fresh trip transports the guard through \(c-2\) in the new coordinates.
 The prepared witness checked in \file{FirstFailure.lean} attains the
 two-cell bound on the transported guard length. The witness contains an off-residue hole already at the next offset. Explorer's projected right-hand periodic profiles, including the
 depth-\(12\,000\) check in PR \#662, use a separate seed and an
-ordinary-entry interface \cite{right}. The earlier \(119\)-cell
+ordinary-entry interface \cite{explorer}. The earlier \(119\)-cell
 certificate and global progress theorem are independent results of
-\cite{qiu}.
+\cite{base}.
 
 \subsection{The first-seam calculation}
 Consider an interval between normalized unit-gap contacts with the same first and second lanes, both surviving, under the ordinary countdown law. Write \(Q_i=M_i+1\), where \(M_i\) is the offset of the last first-lane hole. Write \(d_i\) for the offset of the first hole that belongs to the first lane, omitting a pending shallow trip marker. The first contact removes \(r\ge1\) right-end lane slots from the first lane and reveals a replacement hole \(s\ge1\) lane slots into the second. The interval has \(N=1+r+s\) deep updates, \(b\) shallow trips and terminal-shallow trip indicator \(\beta\), which is one when the final normalized update includes a shallow trip and zero otherwise. Set \(B=b-\beta\). The first cut moves the left hole of the seam by \(3r\) cells, and each raw return moves the fresh origin one cell left. Therefore
@@ -1627,7 +1630,7 @@ inverse all-ones template, obtained by undoing the repaint multiplications, and 
 (\nolinkurl{H696.reach_ones}, \nolinkurl{mask_period} in \nolinkurl{Gaps.lean};
 \nolinkurl{closed_form} in \nolinkurl{XorLucas.lean}) \cite{explorergaps}, and
 the retreat law for a protected prefix uses the earlier zipper development
-\cite{qiu}.
+\cite{base}.
 
 For the clean right-only history after its last surviving ordinary left
 trim, let \(P,w\) refer to the fresh root just after that trim. Let \(r\) be the left
@@ -1823,7 +1826,7 @@ These endpoints are the two landing offsets for the exceptional returns.
 The proof that all actual exceptional entries meet those interfaces
 remains to be formalized. The previous
 left-window and first-wall note supplies the earlier anchor,
-conditional wall estimates, and two locality results \cite{restart}.
+conditional wall estimates, and two locality results \cite{left}.
 
 \subsection{First contact with a produced pair}
 \label{sec:producer}
@@ -2929,7 +2932,7 @@ $w_i\in\Lk_i\setminus\Lk_{i+1}$, the suffix $\#1^{i+1}$
 distinguishes $w_i$ from $w_j$ for every $j>i$.
 
 \section{Reproduction and verification scope}\label{app:reproduce}
-Appendix~\ref{app:reproduce} lists the public evidence for every
+This appendix lists the public evidence for every
 local file named in this paper. The labels below identify release
 assets; the right column gives the path within the corresponding
 ZIP. Explorer's and DeepMind's sources are cited at their original
@@ -2939,7 +2942,7 @@ outputs and running times. The English account of the column
 argument is Appendix~\ref{app:column}.
 
 \begin{itemize}
-\item \textbf{Here}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.6.0/bb6-696-consolidated-evidence.zip}{consolidated evidence ZIP (v1.6.0)}.
+\item \textbf{Consolidated}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.6.0/bb6-696-consolidated-evidence.zip}{consolidated evidence ZIP (v1.6.0)}.
 \item \textbf{Gap}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.4.2/bb6-696-gap-iteration-evidence.zip}{gap iteration evidence (v1.4.2)}.
 \item \textbf{Restart}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.4.2/bb6-696-restart-evidence.zip}{left-window evidence (v1.4.2)}.
 \item \textbf{Ancestry}: \href{https://github.com/spacexun2/bb6-holdout-696/releases/download/v1.5.1/bb6-696-producer-ancestry-evidence.zip}{right-window and ancestry evidence (v1.5.1)}.
@@ -2947,19 +2950,20 @@ argument is Appendix~\ref{app:column}.
 
 Published Lean verification used Lean 4.34.0 at trust level zero.
 The checked declarations report axioms among \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}. The column
-log in Here records separate compilation of four local modules
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The consolidated
+evidence ZIP records separate compilation of four local modules
 and kernel replay of two of them. The written raw-machine
 interface lies outside that verification.
 
 Three scripts check the figure data against the twelve-entry
 machine table: \file{generate_trip.py}, \file{generate_space_time.py},
 and \file{generate_producer_figure.py}. With
-\texttt{--write} they regenerate the corresponding TeX.
+\texttt{-{}-write} they regenerate the corresponding TeX.
 \file{check_column_examples.py} runs short checks from the saved
 anchor and reads the archived logs. Two pdfLaTeX passes build the
-manuscript. The file index also accompanies the \file{check_file_references.py}
-checker. The evidence ZIP retains the recorded runs rather than
+manuscript. The evidence ZIP includes \file{file-locations.tsv} and
+the script \file{check_file_references.py} that validates its entries.
+The evidence ZIP retains the recorded runs rather than
 requiring them for the short checks.
 
 For the column model, the twelve-phase input table uses
@@ -2987,6 +2991,34 @@ left-window proofs and corresponding finite tables.
 \toprule Asset & Exact path in ZIP \\ \midrule\endhead
 Ancestry & \path{scripts/right_window_audit.py}\\
 Ancestry & \path{verify_lean.py}\\
+Consolidated & \path{audit/compare.py}\\
+Consolidated & \path{audit/comparisons.log}\\
+Consolidated & \path{audit/finite.c}\\
+Consolidated & \path{audit/lean.log}\\
+Consolidated & \path{audit/literal.c}\\
+Consolidated & \path{check_file_references.py}\\
+Consolidated & \path{columns/DIAGONAL.zh-CN.md}\\
+Consolidated & \path{columns/FROZEN-INTERVAL.zh-CN.md}\\
+Consolidated & \path{columns/GHOST.zh-CN.md}\\
+Consolidated & \path{columns/INTEGER.zh-CN.md}\\
+Consolidated & \path{columns/SECTION.zh-CN.md}\\
+Consolidated & \path{columns/STATIONARY.zh-CN.md}\\
+Consolidated & \path{columns/TRINOMIAL.zh-CN.md}\\
+Consolidated & \path{columns/integer_seed.json}\\
+Consolidated & \path{columns/right_calendar.cpp}\\
+Consolidated & \path{columns/right_calendar.log}\\
+Consolidated & \path{columns/section_raw.cpp}\\
+Consolidated & \path{columns/tape-4059.txt}\\
+Consolidated & \path{file-locations.tsv}\\
+Consolidated & \path{independent/regionD-29-entrances.log}\\
+Consolidated & \path{independent/regionD-control-last-event-flipped.log}\\
+Consolidated & \path{independent/regionD.js}\\
+Consolidated & \path{paper/check_column_examples.py}\\
+Consolidated & \path{paper/generate_producer_figure.py}\\
+Consolidated & \path{paper/generate_space_time.py}\\
+Consolidated & \path{paper/generate_trip.py}\\
+Consolidated & \path{prior/v1.3.2/NoBoundedRun.lean}\\
+Consolidated & \path{prior/v1.3.2/OrdinaryObstruction.lean}\\
 Gap & \path{evidence/gap-kernel-g9/GapBudget.lean}\\
 Gap & \path{evidence/gap-kernel-g9/GapFrontier.lean}\\
 Gap & \path{evidence/join-kernel/HaltJoin.lean}\\
@@ -3003,33 +3035,6 @@ Gap & \path{evidence/schedule/boundary-audit/IDEA-CHECK.log}\\
 Gap & \path{evidence/schedule/boundary-audit/REPORT.md}\\
 Gap & \path{evidence/schedule/visible/RESULT.md}\\
 Gap & \path{evidence/supplement/README.md}\\
-Here & \path{audit/compare.py}\\
-Here & \path{audit/comparisons.log}\\
-Here & \path{audit/finite.c}\\
-Here & \path{audit/lean.log}\\
-Here & \path{audit/literal.c}\\
-Here & \path{check_file_references.py}\\
-Here & \path{columns/DIAGONAL.zh-CN.md}\\
-Here & \path{columns/FROZEN-INTERVAL.zh-CN.md}\\
-Here & \path{columns/GHOST.zh-CN.md}\\
-Here & \path{columns/INTEGER.zh-CN.md}\\
-Here & \path{columns/SECTION.zh-CN.md}\\
-Here & \path{columns/STATIONARY.zh-CN.md}\\
-Here & \path{columns/TRINOMIAL.zh-CN.md}\\
-Here & \path{columns/integer_seed.json}\\
-Here & \path{columns/right_calendar.cpp}\\
-Here & \path{columns/right_calendar.log}\\
-Here & \path{columns/section_raw.cpp}\\
-Here & \path{columns/tape-4059.txt}\\
-Here & \path{independent/regionD-29-entrances.log}\\
-Here & \path{independent/regionD-control-last-event-flipped.log}\\
-Here & \path{independent/regionD.js}\\
-Here & \path{paper/check_column_examples.py}\\
-Here & \path{paper/generate_producer_figure.py}\\
-Here & \path{paper/generate_space_time.py}\\
-Here & \path{paper/generate_trip.py}\\
-Here & \path{prior/v1.3.2/NoBoundedRun.lean}\\
-Here & \path{prior/v1.3.2/OrdinaryObstruction.lean}\\
 Restart & \path{696-restart-2026-12-01/codex/FirstFailure.lean}\\
 Restart & \path{696-restart-2026-12-01/codex/LeadClosure.lean}\\
 Restart & \path{696-restart-2026-12-01/codex/MarkerBudget.lean}\\
@@ -3045,21 +3050,24 @@ Restart & \path{696-restart-2026-12-01/reviews/right-clock-2026-12-01/ClockCheck
 \bibitem{base} X. Qiu, \emph{The BB(6) Holdout \#696: Machine-Checked
 Right-Boundary Safety, Global Progress, and Obstructions to Local
 Certificates},
-\href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{preprint} and
-\href{https://github.com/spacexun2/bb6-holdout-696/tree/009aae7f5a47b15c1b4020c433683840544fd27b}{commit \texttt{009aae7}}.
+\href{https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d}{Diderot preprint} and
+\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.3.2}{GitHub v1.3.2 (commit \texttt{009aae7})}.
 \bibitem{rank} X. Qiu, confined rank and raw no-bounded-run theorem,
 \href{https://github.com/spacexun2/bb6-holdout-696/blob/009aae7f5a47b15c1b4020c433683840544fd27b/696-campaign-2026-11-28T0426/NoBoundedRun.lean}{\texttt{NoBoundedRun.lean}}.
 \bibitem{gap} X. Qiu, \emph{BB(6) Holdout \#696 as an Exact Integer
 Gap Iteration},
-\href{https://projectdiderot.com/papers/5177d727-a9a5-4098-bcee-045e3302e8ca}{preprint}.
+\href{https://projectdiderot.com/papers/5177d727-a9a5-4098-bcee-045e3302e8ca}{Diderot preprint} and
+\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.2}{GitHub v1.4.2}.
 \bibitem{left} X. Qiu, \emph{An Anchored Left-Window Reduction and
 Two Locality Obstructions for BB(6) Holdout \#696},
-\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.2}{release v1.4.2}.
-\bibitem{explorer} Fractal Geometry Explorer, holdout 696,
+\href{https://projectdiderot.com/papers/8c176c80-9aa0-44ba-a656-009827765810}{Diderot preprint} and
+\href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.4.2}{GitHub v1.4.2}.
+\bibitem{explorer} Fractal Geometry Explorer, right-end analysis of holdout 696,
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662}{right-end analysis, PR 662} and
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/issues/661}{attribution, issue 661}.
-\bibitem{deepmind} Google DeepMind, two-sided stack reductions,
-\href{https://github.com/google-deepmind/cryptids/pull/55}{Cryptids PR 55}.
+\bibitem{deepmind} Google DeepMind, \emph{Cryptids}, two-sided stack reduction for holdout 696,
+\href{https://github.com/google-deepmind/cryptids/commit/0190be4d8e6361128fa18c4d279021cdf5df16f3}{commit \texttt{0190be4}},
+\href{https://github.com/google-deepmind/cryptids/blob/0190be4d8e6361128fa18c4d279021cdf5df16f3/BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_HHH0RB.lean\#L1292}{declaration \texttt{has\_stack\_reduction}}.
 \bibitem{parikh} R. J. Parikh, On context-free languages,
 \emph{J. ACM} 13 (1966), 570--581,
 \href{https://doi.org/10.1145/321356.321364}{DOI}.
@@ -3067,22 +3075,20 @@ Two Locality Obstructions for BB(6) Holdout \#696},
 Presburger formulas, and languages, \emph{Pacific J. Math.} 16
 (1966), 285--296,
 \href{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf}{publisher PDF}.
-\bibitem{ancestry} X. Qiu, \emph{Moving Right-Window Exclusions and Producer Ancestry for BB(6) Holdout 696},
+\bibitem{ancestry} X. Qiu, \emph{Right-Window Exclusion and Producer Ancestry for Busy Beaver Holdout 696},
 \href{https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.5.1}{release v1.5.1}.
-\bibitem{restart} See the left-window study in reference~\cite{left}.
-\bibitem{qiu} See the original right-boundary and progress study in reference~\cite{base}.
 \bibitem{explorertrip} Fractal Geometry Explorer, \texttt{Trip.lean} and \texttt{Token.lean},
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/51eea2e1bb7b763e17e8f470546b6b12f76cd447}{commit \texttt{51eea2e}}.
 \bibitem{explorerclip} Fractal Geometry Explorer,
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/663}{Deep segments stay far from all-110 words, PR 663}.
 \bibitem{explorergaps} Fractal Geometry Explorer, \texttt{Gaps.lean} and \texttt{XorLucas.lean}, at the commit cited in reference~\cite{explorertrip}.
+\bibitem{explorersufficient} Fractal Geometry Explorer, \emph{One Lemma Away}, holdout 696 entry, December 6, 2026,
+\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/f5c02c157bf25865b282c1c0482c0de9aedd2a28/holdouts/ONE_LEMMA_AWAY.md}{commit \texttt{f5c02c1}}.
 \bibitem{explorerpascal} Fractal Geometry Explorer, Pascal-depth note, status entry, and accompanying script, December 7, 2026,
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/8c4dad7bbdfa8227ba989a81ea19f6fca5d83fe1}{commit \texttt{8c4dad7}},
 merged in \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/855}{PR 855} on December 7, 2026, at \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/commit/9f50a95be5b644e148f6bab812c3a6014c8277b0}{commit \texttt{9f50a95}}.
 \bibitem{explorerleft} Fractal Geometry Explorer,
 \href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/658}{The left end is closed for any first-segment content, PR 658}.
-\bibitem{right} Fractal Geometry Explorer,
-\href{https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/662}{The right end followed exactly to depth 12,000, PR 662}.
 \end{thebibliography}
 
 \end{document}
