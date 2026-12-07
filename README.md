@@ -1,5 +1,12 @@
 # The BB(6) Holdout #696
 
+**Recommended starting point:** [Exact Dynamics and Partial Results for the BB(6) Holdout 696](consolidated-note/README.md) brings the exact iteration, right and left bounds, conditional column comparison, and limitations of local descriptions into one account. Blank-tape halting remains open. The four source papers remain available in their original form:
+
+- [Right-boundary safety and global progress](bb6-holdout-696.pdf)
+- [Exact integer gap iteration](gap-iteration-note/README.md)
+- [Anchored left-window reduction and locality obstructions](restart-note/README.md)
+- [Right-window exclusion and producer ancestry](ancestry-note/README.md)
+
 This repository accompanies *The BB(6) Holdout #696: Machine-Checked Right-Boundary Safety, Global Progress, and Obstructions to Local Certificates*, by **Xiang Qiu** (Independent researcher; GitHub: spacexun2).
 
 **[Diderot preprint (OA:e5fb9868)](https://projectdiderot.com/papers/e5fb9868-07dc-4812-a85e-e4446a493a7d)** · [Read the paper (PDF)](bb6-holdout-696.pdf)

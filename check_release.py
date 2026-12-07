@@ -9,7 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-TEXT = {".bbl", ".bib", ".cpp", ".inc", ".js", ".json", ".lean", ".log",
+TEXT = {".bbl", ".bib", ".bits", ".cpp", ".inc", ".js", ".json", ".lean", ".log",
         ".md", ".py", ".sha256", ".tex", ".tsv", ".txt", ""}
 HOST = re.compile("|".join((
     r"[A-Za-z]:[/\\]Users[/\\]",
@@ -93,8 +93,10 @@ def manifest(errors):
             errors.append(f"Duplicate manifest path: {name}")
         expected[name] = "".join(fields[-2:])
     note_sources = ROOT / "notes" / "lean"
+    ancestry_sources = ROOT / "ancestry-note" / "lean"
     actual = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in payload_files() if p.suffix == ".lean" and not p.is_relative_to(note_sources)}
+              for p in payload_files() if p.suffix == ".lean"
+              and not p.is_relative_to(note_sources) and not p.is_relative_to(ancestry_sources)}
     if len(expected) != 93 or len(actual) != 93:
         errors.append(f"Expected 93 Lean files, appendix has {len(expected)}, disk has {len(actual)}")
     for name in sorted(set(expected) | set(actual)):
@@ -123,6 +125,26 @@ def note_manifest(errors):
     for name in sorted(set(expected) | set(actual)):
         if expected.get(name) != actual.get(name):
             errors.append(f"Supplemental Lean SHA-256 mismatch or missing path: {name}")
+    return len(actual)
+
+
+def ancestry_manifest(errors):
+    folder = ROOT / "ancestry-note"
+    manifest_path = folder / "SHA256SUMS"
+    expected = {}
+    for line in manifest_path.read_text(encoding="ascii").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([\w./-]+)", line)
+        if not match or ".." in Path(match[2]).parts or match[2] in expected:
+            errors.append(f"Invalid ancestry manifest entry: {line}")
+            continue
+        expected[match[2]] = match[1]
+    actual = {p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in folder.rglob("*") if p.is_file() and p != manifest_path}
+    if not expected:
+        errors.append("The ancestry asset manifest is empty.")
+    for name in sorted(expected.keys() | actual.keys()):
+        if expected.get(name) != actual.get(name):
+            errors.append(f"Ancestry SHA-256 mismatch or missing path: {name}")
     return len(actual)
 
 
@@ -167,8 +189,19 @@ def scan(errors, require_pdf):
     try:
         import pymupdf
     except ImportError:
-        if require_pdf:
-            errors.append("Install PyMuPDF to use --pdf.")
+        try:
+            from pypdf import PdfReader
+        except ImportError:
+            if require_pdf:
+                errors.append("Install PyMuPDF or pypdf to use --pdf.")
+        else:
+            for file in pdf:
+                label = file.relative_to(ROOT).as_posix()
+                document = PdfReader(file)
+                pdf_pages += len(document.pages)
+                public_text(f"{label} metadata", str(document.metadata), errors)
+                for number, page in enumerate(document.pages, 1):
+                    public_text(f"{label} page {number}", page.extract_text(), errors)
     else:
         for file in pdf:
             label = file.relative_to(ROOT).as_posix()
@@ -182,8 +215,10 @@ def scan(errors, require_pdf):
     note_pdf = ROOT / "bb6-holdout-research-note.pdf"
     restart_pdf = ROOT / "restart-note" / "note.pdf"
     gap_pdf = ROOT / "gap-iteration-note" / "note.pdf"
-    if set(pdf) != {root_pdf, built_pdf, note_pdf, restart_pdf, gap_pdf}:
-        errors.append("Expected the two main-paper copies and the three research notes.")
+    ancestry_pdf = ROOT / "ancestry-note" / "main.pdf"
+    consolidated_pdf = ROOT / "consolidated-note" / "main.pdf"
+    if set(pdf) != {root_pdf, built_pdf, note_pdf, restart_pdf, gap_pdf, ancestry_pdf, consolidated_pdf}:
+        errors.append("Expected the two main-paper copies, the four note PDFs and consolidated paper.")
     elif root_pdf.read_bytes() != built_pdf.read_bytes():
         errors.append("The repository-root PDF differs from the built paper.")
     return text_count, link_count, pdf_pages
@@ -191,11 +226,12 @@ def scan(errors, require_pdf):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", action="store_true", help="require PyMuPDF and check PDF text")
+    parser.add_argument("--pdf", action="store_true", help="require PDF text checks (PyMuPDF or pypdf)")
     args = parser.parse_args()
     errors = []
     lean_files = manifest(errors)
     note_files = note_manifest(errors)
+    ancestry_files = ancestry_manifest(errors)
     texts, links, pages = scan(errors, args.pdf)
     if errors:
         print("\n".join(errors), file=sys.stderr)
@@ -203,13 +239,14 @@ def main():
         return 1
     print(f"Lean hashes: {lean_files}/{lean_files} match paper/app-artifacts.tex.")
     print(f"Supplemental Lean hashes: {note_files}/{note_files} match notes/lean.sha256.")
+    print(f"Ancestry assets: {ancestry_files}/{ancestry_files} match ancestry-note/SHA256SUMS.")
     print(f"Relative links: {links} resolved.")
     print(f"Forbidden text: 0 matches across {texts} files.")
     print("Main paper PDF copies: byte-identical.")
     if pages:
         print(f"PDF: {pages} pages checked, 0 forbidden matches.")
     else:
-        print("PDF text scan skipped (PyMuPDF unavailable); use --pdf to require it.")
+        print("PDF text scan skipped (PyMuPDF and pypdf unavailable); use --pdf to require it.")
     print("Release verification passed.")
     return 0
 
